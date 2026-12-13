@@ -528,17 +528,27 @@
                 <div class="flex items-center gap-3 text-red-600">
                     <div class="p-2.5 bg-red-100 rounded-xl">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
                         </svg>
                     </div>
                     <div>
-                        <h3 class="text-base font-bold text-slate-900">Zerar todos os dados do painel?</h3>
-                        <p class="text-xs text-slate-500">Esta ação limpará a memória local e voltará para 0 registros.</p>
+                        <h3 class="text-base font-bold text-slate-900">Confirmação de Segurança</h3>
+                        <p class="text-xs text-slate-500">Digite a senha de autorização para zerar o painel.</p>
                     </div>
                 </div>
                 <p class="text-xs text-slate-600 leading-relaxed">
-                    Todos os PDVs carregados no cache deste navegador serão removidos imediatamente para você subir uma nova base limpa.
+                    Todos os PDVs carregados na memória e no cache local serão apagados e o painel voltará para <strong>0 registros</strong>.
                 </p>
+                <div class="space-y-1.5">
+                    <label for="resetPasswordInput" class="block text-xs font-bold text-slate-700">Senha de Autorização:</label>
+                    <input id="resetPasswordInput" type="password" inputmode="numeric" autocomplete="off" placeholder="Digite a senha para liberar..." class="w-full px-3.5 py-2.5 text-sm font-mono tracking-widest bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500/30 focus:border-red-500">
+                    <p id="resetPasswordError" class="hidden text-xs font-semibold text-red-600 flex items-center gap-1 pt-0.5">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                        <span>Senha incorreta. Ação bloqueada.</span>
+                    </p>
+                </div>
                 <div class="flex items-center justify-end gap-2.5 pt-2">
                     <button id="btnCancelReset" type="button" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl cursor-pointer">
                         Cancelar
@@ -1306,10 +1316,21 @@
             document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
             document.getElementById('btnReloadGithubJson').addEventListener('click', () => fetchGithubJsonData(false));
 
-            // Botão Zerar Tudo (0) com modal de confirmação
-            document.getElementById('btnResetAll').addEventListener('click', () => openModal('confirmResetModal'));
-            document.getElementById('btnCancelReset').addEventListener('click', () => closeModal('confirmResetModal'));
-            document.getElementById('btnConfirmReset').addEventListener('click', () => {
+            // Botão Zerar Tudo (0) com validação de senha (995000)
+            const RESET_SECRET = '995000';
+            const resetPwdInput = document.getElementById('resetPasswordInput');
+            const resetPwdError = document.getElementById('resetPasswordError');
+
+            function executeProtectedReset() {
+                const typedPassword = (resetPwdInput.value || '').trim();
+                if (typedPassword !== RESET_SECRET) {
+                    resetPwdError.classList.remove('hidden');
+                    resetPwdInput.classList.add('border-red-500', 'bg-red-50/40');
+                    resetPwdInput.focus();
+                    resetPwdInput.select();
+                    return;
+                }
+
                 recordsList = [];
                 SAVED_STATE = null;
                 localStorage.removeItem(STORAGE_KEY);
@@ -1321,8 +1342,31 @@
                 updateHeaderMetadata('Base 100% zerada — pronta para nova carga', 'Base Zerada (0)');
                 renderAll();
                 closeModal('confirmResetModal');
-                showToast('Painel 100% zerado! Pronto para subir os dados novamente.', 'info');
+                showToast('Senha confirmada! Painel 100% zerado e pronto para nova carga.', 'info');
+            }
+
+            document.getElementById('btnResetAll').addEventListener('click', () => {
+                resetPwdInput.value = '';
+                resetPwdError.classList.add('hidden');
+                resetPwdInput.classList.remove('border-red-500', 'bg-red-50/40');
+                openModal('confirmResetModal');
+                setTimeout(() => resetPwdInput.focus(), 50);
             });
+
+            resetPwdInput.addEventListener('input', () => {
+                resetPwdError.classList.add('hidden');
+                resetPwdInput.classList.remove('border-red-500', 'bg-red-50/40');
+            });
+
+            resetPwdInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    executeProtectedReset();
+                }
+            });
+
+            document.getElementById('btnCancelReset').addEventListener('click', () => closeModal('confirmResetModal'));
+            document.getElementById('btnConfirmReset').addEventListener('click', executeProtectedReset);
 
             // Filtros da Tabela e KPIs Clicáveis
             document.querySelectorAll('.status-pill').forEach(btn => {
