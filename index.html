@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoramento de Atualização de Sistemas - PDVs OXXO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Cabeçalho Principal -->
+    <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+                <!-- Identidade OXXO & Título -->
+                <div class="flex items-center gap-3.5">
+                    <div class="bg-[#E30613] px-3 py-2 rounded-xl shadow-lg flex items-center justify-center shrink-0 border-2 border-[#FFCC00]">
+                        <span class="font-black text-[#FFCC00] text-sm tracking-tighter leading-none">OXXO</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">Monitoramento de Atualização de Sistemas - PDVs OXXO</h1>
+                            <span id="dataSourceBadge" class="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-slate-800 text-amber-300 border border-amber-400/30 rounded-full">
+                                Base Zerada (0)
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-0.5 flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                            <span id="lastUpdateText">Aguardando primeira carga de dados</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Botões de Ação -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="btnOpenImportModal" type="button" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs px-3.5 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+                        </svg>
+                        <span>Alimentar / Atualizar</span>
+                    </button>
+
+                    <button id="btnExportJson" type="button" title="Baixa o arquivo dados.json para subir no repositório do GitHub Pages" class="inline-flex items-center gap-1.5 bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs px-3.5 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                        </svg>
+                        <span>Exportar dados.json (GitHub)</span>
+                    </button>
+
+                    <button id="btnOpenGithubGuide" type="button" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-xs px-3 py-2.5 rounded-xl border border-slate-700 transition-all cursor-pointer">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                        </svg>
+                        <span>Guia GitHub</span>
+                    </button>
+
+                    <button id="btnSaveHtml" type="button" title="Salva uma cópia offline deste HTML já com os dados atuais embutidos" class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-xs px-3 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
+                        <span>Salvar HTML</span>
+                    </button>
+
+                    <button id="btnExportCsv" type="button" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs px-3 py-2.5 rounded-xl border border-slate-700 transition-all cursor-pointer">
+                        <span>CSV</span>
+                    </button>
+
+                    <button id="btnResetAll" type="button" title="Apaga todos os dados salvos no navegador e zera o painel" class="inline-flex items-center gap-1.5 bg-red-600/20 hover:bg-red-600 text-red-300 hover:text-white font-semibold text-xs px-3 py-2.5 rounded-xl border border-red-500/40 transition-all cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                        </svg>
+                        <span>Zerar Tudo (0)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Barra de Progresso Geral -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <div>
+                    <h2 class="text-sm font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#E30613] inline-block"></span>
+                        Progresso Consolidado da Rede (<span id="progressScopeLabel">Todos os PDVs</span>)
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Chave composta única Loja + PDV • Sincronizável via GitHub Pages (dados.json)</p>
+                </div>
+                <div class="text-right">
+                    <span id="progressPercentage" class="text-2xl font-extrabold text-emerald-600">0%</span>
+                    <span id="progressFraction" class="text-xs font-medium text-slate-500 block">0 de 0 PDVs concluídos</span>
+                </div>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-4 overflow-hidden p-0.5 border border-slate-200/80 flex gap-0.5">
+                <div id="progressBarComplete" class="bg-emerald-500 h-full rounded-l-full transition-all duration-500" style="width: 0%" title="Concluídas (100% OK)"></div>
+                <div id="progressBarInProgress" class="bg-blue-500 h-full transition-all duration-500" style="width: 0%" title="Em Andamento / Lib OK"></div>
+                <div id="progressBarPending" class="bg-amber-400 h-full rounded-r-full transition-all duration-500" style="width: 0%" title="Pendentes Gerais"></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mt-2.5 text-[11px] font-medium text-slate-600">
+                <div class="flex flex-wrap items-center gap-4">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Concluídas 100% OK</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> Em Andamento / Lib OK</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Pendentes Gerais</span>
+                </div>
+                <span id="pdvSplitSummary" class="text-slate-500 font-semibold">PDV 01: 0 • PDV 02: 0</span>
+            </div>
+        </section>
+
+        <!-- 4 Cards de KPI Clicáveis -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- KPI 1: Total de PDVs Monitorados -->
+            <div id="kpiCardAll" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-slate-400 transition-all cursor-pointer">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total de PDVs</span>
+                    <div class="p-2 bg-slate-100 text-slate-700 rounded-xl">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-3 flex items-baseline gap-2">
+                    <span id="kpiTotalPdvs" class="text-3xl font-extrabold text-slate-900">0</span>
+                    <span class="text-xs text-slate-500">caixas únicos</span>
+                </div>
+                <p id="kpiTotalSubtitle" class="text-xs text-slate-400 mt-1.5">0 PDV 01 + 0 PDV 02</p>
+            </div>
+
+            <!-- KPI 2: Concluídas 100% OK -->
+            <div id="kpiCardComplete" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-emerald-400 transition-all cursor-pointer">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Concluídas (100% OK)</span>
+                    <div class="p-2 bg-emerald-50 text-emerald-600 rounded-xl">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-3 flex items-baseline gap-2">
+                    <span id="kpiCompleteCount" class="text-3xl font-extrabold text-emerald-600">0</span>
+                    <span id="kpiCompletePct" class="text-xs font-semibold text-emerald-600">0.0%</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1.5">Lib + Codfon &amp; Módulo OK</p>
+            </div>
+
+            <!-- KPI 3: Em Andamento / Lib OK -->
+            <div id="kpiCardInProgress" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-blue-400 transition-all cursor-pointer">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Em Andamento (Lib OK)</span>
+                    <div class="p-2 bg-blue-50 text-blue-600 rounded-xl">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-3 flex items-baseline gap-2">
+                    <span id="kpiInProgressCount" class="text-3xl font-extrabold text-blue-600">0</span>
+                    <span id="kpiInProgressPct" class="text-xs font-semibold text-blue-600">0.0%</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1.5">Lib OK • Aguardando Codfon/Mód.</p>
+            </div>
+
+            <!-- KPI 4: Pendentes Gerais -->
+            <div id="kpiCardPending" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-amber-400 transition-all cursor-pointer">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-amber-600">Pendentes Gerais</span>
+                    <div class="p-2 bg-amber-50 text-amber-600 rounded-xl">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-3 flex items-baseline gap-2">
+                    <span id="kpiPendingCount" class="text-3xl font-extrabold text-amber-600">0</span>
+                    <span id="kpiPendingPct" class="text-xs font-semibold text-amber-600">0.0%</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1.5">Aguardando Lib, Codfon e Módulo</p>
+            </div>
+        </section>
+
+        <!-- 2 Gráficos Interativos (Chart.js) -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- Gráfico 1: Rosca - Distribuição por Status -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        Distribuição por Status (Rosca)
+                    </h3>
+                    <span id="chartStatusBadge" class="text-[11px] font-medium text-slate-400">0 PDVs</span>
+                </div>
+                <div class="relative h-64 w-full flex-1 flex items-center justify-center">
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Gráfico 2: Barras - Distribuição por Versão de Lib -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-[#E30613]"></span>
+                        Distribuição por Versão de Lib (Barras)
+                    </h3>
+                    <span class="text-[11px] font-medium text-slate-400">Agrupado por ZLIB / ATULIB</span>
+                </div>
+                <div class="relative h-64 w-full flex-1 flex items-center justify-center">
+                    <canvas id="libVersionChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Filtros e Tabela Detalhada -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <!-- Barra de Filtros -->
+            <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-50/80 space-y-3">
+                <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+                    <!-- Filtro por Status -->
+                    <div class="flex flex-wrap items-center gap-1.5" id="statusFilterButtons">
+                        <button type="button" data-status="ALL" class="status-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white shadow-sm transition-all cursor-pointer">
+                            Todos (0)
+                        </button>
+                        <button type="button" data-status="COMPLETE" class="status-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 transition-all cursor-pointer">
+                            Concluída (0)
+                        </button>
+                        <button type="button" data-status="IN_PROGRESS" class="status-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-blue-50 hover:text-blue-700 transition-all cursor-pointer">
+                            Em Andamento (0)
+                        </button>
+                        <button type="button" data-status="PENDING" class="status-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-amber-50 hover:text-amber-700 transition-all cursor-pointer">
+                            Pendente Geral (0)
+                        </button>
+                    </div>
+
+                    <!-- Busca, PDV e Pendência Específica -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <!-- Busca por código de loja -->
+                        <div class="relative flex-1 sm:w-48">
+                            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                            <input id="searchInput" type="text" placeholder="Buscar loja (ex: 224)..." class="w-full pl-9 pr-3 py-2 text-xs bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500/30 focus:border-red-500">
+                        </div>
+
+                        <!-- Filtro por PDV -->
+                        <select id="filterPdv" class="px-3 py-2 text-xs font-semibold bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500/30">
+                            <option value="ALL">Todos os PDVs</option>
+                            <option value="1">PDV 01</option>
+                            <option value="2">PDV 02</option>
+                        </select>
+
+                        <!-- Filtro por Pendência Específica -->
+                        <select id="filterPendingTag" class="px-3 py-2 text-xs bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500/30">
+                            <option value="ALL">Pendência: Todas</option>
+                            <option value="MODULOPHP">MODULOPHP</option>
+                            <option value="VERSAO_LIB">VERSAO_LIB</option>
+                            <option value="VERSAO_INTERFACE_PDV">VERSAO_INTERFACE_PDV</option>
+                            <option value="VERSAO">VERSAO</option>
+                        </select>
+
+                        <button id="btnClearFilters" type="button" class="px-3 py-2 text-xs font-medium text-slate-600 hover:text-red-600 bg-white border border-slate-200 rounded-xl transition-colors cursor-pointer">
+                            Limpar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pt-1">
+                    <span id="tableCountInfo">Exibindo 0 de 0 registros</span>
+                    <button id="btnReloadGithubJson" type="button" class="text-sky-600 hover:text-sky-800 font-medium underline transition-colors cursor-pointer">
+                        Sincronizar agora com ./dados.json (GitHub)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Estado Vazio Amigável (Exibido quando 0 lojas) -->
+            <div id="emptyStateContainer" class="p-12 text-center space-y-4">
+                <div class="w-16 h-16 mx-auto bg-slate-100 text-slate-400 rounded-2xl flex items-center justify-center border border-slate-200">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
+                    </svg>
+                </div>
+                <div class="max-w-md mx-auto space-y-1.5">
+                    <h3 class="text-base font-bold text-slate-800">Nenhum dado carregado no painel</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        A base está <strong>100% zerada</strong>. Clique abaixo para colar as saídas do terminal/SQL (Libs Atualizadas, Codfon &amp; Módulo OK ou Lojas Pendentes).
+                    </p>
+                </div>
+                <div class="pt-1 flex flex-wrap items-center justify-center gap-3">
+                    <button id="btnEmptyStateImport" type="button" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs px-5 py-3 rounded-xl shadow-sm transition-all cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+                        </svg>
+                        <span>Alimentar Primeiros Dados</span>
+                    </button>
+                    <button id="btnEmptyStateGithub" type="button" class="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs px-4 py-3 rounded-xl border border-slate-300 transition-all cursor-pointer">
+                        <span>Como compartilhar no GitHub Pages?</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabela com Rolagem Suave -->
+            <div id="tableWrapper" class="hidden overflow-x-auto max-h-[560px] overflow-y-auto scroll-smooth">
+                <table class="w-full text-left border-collapse">
+                    <thead class="sticky top-0 z-10 bg-slate-100 border-b border-slate-200 shadow-xs">
+                        <tr class="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                            <th data-sort="storeId" class="sort-header py-3.5 px-4 cursor-pointer hover:text-slate-900 select-none">
+                                Loja <span class="text-slate-400">↕</span>
+                            </th>
+                            <th data-sort="pdv" class="sort-header py-3.5 px-4 text-center cursor-pointer hover:text-slate-900 select-none">
+                                PDV <span class="text-slate-400">↕</span>
+                            </th>
+                            <th data-sort="statusOrder" class="sort-header py-3.5 px-4 cursor-pointer hover:text-slate-900 select-none">
+                                Status <span class="text-slate-400">↕</span>
+                            </th>
+                            <th data-sort="systemVersion" class="sort-header py-3.5 px-4 cursor-pointer hover:text-slate-900 select-none">
+                                Versão Sistema <span class="text-slate-400">↕</span>
+                            </th>
+                            <th data-sort="libVersion" class="sort-header py-3.5 px-4 cursor-pointer hover:text-slate-900 select-none">
+                                Versão Lib <span class="text-slate-400">↕</span>
+                            </th>
+                            <th class="py-3.5 px-4">Interface PDV</th>
+                            <th class="py-3.5 px-4">Módulo PHP</th>
+                            <th class="py-3.5 px-4">Pendências</th>
+                        </tr>
+                    </thead>
+                    <tbody id="storesTableBody" class="divide-y divide-slate-100 text-xs">
+                        <!-- Renderizado via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <span>REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A. — OXXO</span>
+            <span>Chave Única Loja-PDV • Sincronização via GitHub Pages (dados.json)</span>
+        </div>
+    </footer>
+
+    <!-- Modal 1: Alimentar / Atualizar Dados -->
+    <div id="importModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl overflow-hidden my-8">
+            <!-- Cabeçalho Modal -->
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="bg-emerald-500/20 p-2 rounded-lg text-emerald-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold">Alimentar / Atualizar Dados</h3>
+                        <p class="text-xs text-slate-400">Chave composta Loja + PDV. Repetições exatas na mesma etapa são ignoradas automaticamente.</p>
+                    </div>
+                </div>
+                <button id="btnCloseImportModalTop" type="button" class="text-slate-400 hover:text-white p-1.5 rounded-lg transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Corpo Modal -->
+            <div class="p-6 space-y-5 max-h-[78vh] overflow-y-auto">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Selecione a etapa correspondente ao relatório colado:</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <button type="button" data-tab="LIBS" class="import-tab-btn flex items-center gap-2.5 p-3 rounded-xl border-2 border-blue-600 bg-blue-50/70 text-left transition-all cursor-pointer">
+                            <span class="w-3 h-3 rounded-full bg-blue-600 shrink-0"></span>
+                            <div>
+                                <span class="block text-xs font-bold text-blue-900">1. Libs Atualizadas</span>
+                                <span class="block text-[11px] text-blue-700">Promove Pendente → Lib OK</span>
+                            </div>
+                        </button>
+
+                        <button type="button" data-tab="CODFON" class="import-tab-btn flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:bg-emerald-50/40 text-left transition-all cursor-pointer">
+                            <span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span>
+                            <div>
+                                <span class="block text-xs font-bold text-slate-800">2. Codfon &amp; Módulo OK</span>
+                                <span class="block text-[11px] text-slate-500">Promove PDV → 100% Concluída</span>
+                            </div>
+                        </button>
+
+                        <button type="button" data-tab="PENDING" class="import-tab-btn flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:bg-amber-50/40 text-left transition-all cursor-pointer">
+                            <span class="w-3 h-3 rounded-full bg-amber-500 shrink-0"></span>
+                            <div>
+                                <span class="block text-xs font-bold text-slate-800">3. Lojas Pendentes</span>
+                                <span class="block text-[11px] text-slate-500">Adiciona novos PDVs pendentes</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Painel 1: Libs Atualizadas -->
+                <div id="tabPanelLIBS" class="import-tab-panel space-y-2">
+                    <div class="flex items-center justify-between flex-wrap gap-1">
+                        <label for="inputLibs" class="text-xs font-bold text-blue-800">1. Libs Atualizadas (cole as linhas abaixo):</label>
+                        <span class="text-[11px] text-slate-500">Atualiza versões do PDV e muda status Pendente → Em Andamento (Lib OK)</span>
+                    </div>
+                    <textarea id="inputLibs" rows="8" placeholder="Cole aqui a saída de Libs Atualizadas (PDV 1, PDV 2, etc.)...&#10;Ex: 224&#9;REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.&#9;1&#9;ZMAN_1_X_X_834g&#9;ZLIB_1_0_161&#9;1.14.179.150-25303&#9;2_14_182_158_25337&#9;VERSAO_LIB | VERSAO_INTERFACE_PDV | MODULOPHP" class="w-full p-3.5 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"></textarea>
+                </div>
+
+                <!-- Painel 2: Codfon & Módulo OK -->
+                <div id="tabPanelCODFON" class="import-tab-panel hidden space-y-2">
+                    <div class="flex items-center justify-between flex-wrap gap-1">
+                        <label for="inputCodfon" class="text-xs font-bold text-emerald-800">2. Codfon &amp; Módulo OK (cole as linhas abaixo):</label>
+                        <span class="text-[11px] text-slate-500">Atualiza versões do PDV e promove status para Concluída (100% OK)</span>
+                    </div>
+                    <textarea id="inputCodfon" rows="8" placeholder="Cole aqui a saída de Codfon & Módulo OK...&#10;Ex: 224&#9;REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.&#9;1&#9;ZMAN_1_X_X_834g&#9;ZLIB_1_0_161&#9;1.14.179.150-25303&#9;2_14_182_158_25337&#9;VERSAO_LIB | VERSAO_INTERFACE_PDV | MODULOPHP" class="w-full p-3.5 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"></textarea>
+                </div>
+
+                <!-- Painel 3: Lojas Pendentes -->
+                <div id="tabPanelPENDING" class="import-tab-panel hidden space-y-2">
+                    <div class="flex items-center justify-between flex-wrap gap-1">
+                        <label for="inputPending" class="text-xs font-bold text-amber-800">3. Lojas Pendentes (cole as linhas abaixo):</label>
+                        <span class="text-[11px] text-slate-500">Adiciona apenas pares Loja+PDV inéditos; repetidos são ignorados</span>
+                    </div>
+                    <textarea id="inputPending" rows="8" placeholder="Cole aqui a saída de Lojas Pendentes (PDV 01 ou PDV 02)...&#10;Ex: 2&#9;REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.&#9;2&#9;ZMAN_1_X_X_834g&#9;ZLIB_1_0_155&#9;1.14.189.159-26258-oxxo-v1.1&#9;2_14_190_162c_26258&#9;VERSAO_INTERFACE_PDV" class="w-full p-3.5 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500"></textarea>
+                </div>
+
+                <!-- Regras -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-start gap-3">
+                    <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>
+                    </svg>
+                    <div class="text-xs text-slate-600 space-y-1">
+                        <p class="font-semibold text-slate-800">Regras de Processamento Automático:</p>
+                        <ul class="list-disc list-inside space-y-0.5 text-[11px]">
+                            <li>Você pode colar dados nas <strong>3 abas de uma só vez</strong> antes de clicar em Processar.</li>
+                            <li><strong>PDV 01 e PDV 02:</strong> São armazenados separadamente pela chave composta <code>Loja-PDV</code>.</li>
+                            <li><strong>Anti-duplicidade:</strong> Pares <code>Loja-PDV</code> já registrados na mesma etapa são ignorados automaticamente.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rodapé Modal -->
+            <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <span id="modalFilledBadge" class="text-xs font-medium text-slate-500">Nenhuma linha detectada ainda</span>
+                <div class="flex items-center gap-3">
+                    <button id="btnCloseImportModalBottom" type="button" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 bg-white border border-slate-300 rounded-xl transition-colors cursor-pointer">
+                        Cancelar
+                    </button>
+                    <button id="btnProcessImport" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 rounded-xl shadow-sm transition-all cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        <span>Processar &amp; Atualizar Painel</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Guia GitHub Pages (Hospedagem Pública e Compartilhamento via dados.json) -->
+    <div id="githubGuideModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden my-8">
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="bg-sky-500/20 p-2 rounded-lg text-sky-400">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold">Como Publicar no GitHub Pages (Acesso de Qualquer Máquina)</h3>
+                        <p class="text-xs text-slate-400">Sincronização automática da base via arquivo <code class="text-sky-300">dados.json</code></p>
+                    </div>
+                </div>
+                <button id="btnCloseGithubGuideTop" type="button" class="text-slate-400 hover:text-white p-1.5 rounded-lg transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4 text-xs text-slate-700">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                    <span class="inline-block px-2 py-0.5 rounded-md bg-slate-900 text-white font-bold text-[11px]">Passo 1 — Criar Repositório no GitHub</span>
+                    <p class="leading-relaxed">
+                        Acesse <strong>github.com</strong>, crie um repositório público (ex.: <code>painel-atualizacao-oxxo</code>), renomeie este arquivo HTML para <strong><code>index.html</code></strong> e faça upload dele no repositório.
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                    <span class="inline-block px-2 py-0.5 rounded-md bg-slate-900 text-white font-bold text-[11px]">Passo 2 — Ativar o GitHub Pages</span>
+                    <p class="leading-relaxed">
+                        No repositório, vá em <strong>Settings → Pages</strong>, selecione a branch <strong><code>main</code></strong> (pasta <code>/root</code>) e clique em <strong>Save</strong>. O GitHub gerará um link público (ex.: <code>https://seuusuario.github.io/painel-atualizacao-oxxo/</code>) acessível de qualquer máquina.
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-1.5">
+                    <span class="inline-block px-2 py-0.5 rounded-md bg-sky-700 text-white font-bold text-[11px]">Passo 3 — Atualizar Dados para Toda a Equipe (dados.json)</span>
+                    <p class="leading-relaxed">
+                        Sempre que você alimentar novas lojas no painel, clique no botão azul <strong>"Exportar dados.json (GitHub)"</strong> no topo e faça upload/substitua o arquivo <strong><code>dados.json</code></strong> na mesma pasta do <code>index.html</code> no GitHub. Assim que qualquer pessoa abrir o link, o painel lerá o <code>dados.json</code> automaticamente!
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex justify-end">
+                <button id="btnCloseGithubGuideBottom" type="button" class="px-5 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-xl cursor-pointer">
+                    Entendi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Confirmação de Zerar Tudo (Sem alert/confirm nativo) -->
+    <div id="confirmResetModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+            <div class="p-6 space-y-4">
+                <div class="flex items-center gap-3 text-red-600">
+                    <div class="p-2.5 bg-red-100 rounded-xl">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Zerar todos os dados do painel?</h3>
+                        <p class="text-xs text-slate-500">Esta ação limpará a memória local e voltará para 0 registros.</p>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Todos os PDVs carregados no cache deste navegador serão removidos imediatamente para você subir uma nova base limpa.
+                </p>
+                <div class="flex items-center justify-end gap-2.5 pt-2">
+                    <button id="btnCancelReset" type="button" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl cursor-pointer">
+                        Cancelar
+                    </button>
+                    <button id="btnConfirmReset" type="button" class="px-4 py-2 text-xs font-bold text-white bg-red-600 hover:bg-red-500 rounded-xl shadow-sm cursor-pointer">
+                        Sim, Zerar Tudo (0)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Container de Toasts -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-md"></div>
+
+    <!-- Estado Embutido (Inicia 100% ZERADO) -->
+    <script id="embedded-data-script">
+        let SAVED_STATE = null;
+    </script>
+
+    <!-- Lógica Principal -->
+    <script>
+        const STORAGE_KEY = 'oxxo_dashboard_pdvs_clean_v5';
+
+        // Estado Global da Aplicação (Inicia 100% ZERADO = [])
+        let recordsList = [];
+        let dataSourceLabel = 'Base Zerada (0)';
+        let filters = {
+            status: 'ALL',
+            pdv: 'ALL',
+            pendingTag: 'ALL',
+            search: ''
+        };
+        let sortConfig = {
+            key: 'storeId',
+            dir: 'asc'
+        };
+
+        let statusChartInstance = null;
+        let libVersionChartInstance = null;
+
+        // =========================================================================
+        // PARSER DE LINHAS (Suporta Tabulação e Espaços Múltiplos)
+        // =========================================================================
+        function parseRawLines(rawText) {
+            if (!rawText || typeof rawText !== 'string') return [];
+            const lines = rawText.split(/\r?\n/);
+            const parsed = [];
+
+            for (let line of lines) {
+                const trimmed = line.trim();
+                if (!trimmed) continue;
+
+                // Divide por TAB ou 2+ espaços
+                let cols = trimmed.includes('\t')
+                    ? trimmed.split('\t').map(c => c.trim())
+                    : trimmed.split(/\s{2,}/).map(c => c.trim());
+
+                // Fallback caso venha separado por espaço simples
+                if (cols.length < 5) {
+                    const tokens = trimmed.split(/\s+/);
+                    const storeNum = parseInt(tokens[0], 10);
+                    if (isNaN(storeNum)) continue;
+
+                    const pdvIdx = tokens.findIndex((t, idx) => idx > 0 && /^\d{1,2}$/.test(t));
+                    if (pdvIdx !== -1 && tokens.length >= pdvIdx + 5) {
+                        cols = [
+                            tokens[0],
+                            tokens.slice(1, pdvIdx).join(' '),
+                            tokens[pdvIdx],
+                            tokens[pdvIdx + 1],
+                            tokens[pdvIdx + 2],
+                            tokens[pdvIdx + 3],
+                            tokens[pdvIdx + 4],
+                            tokens.slice(pdvIdx + 5).join(' ')
+                        ];
+                    }
+                }
+
+                const storeId = parseInt(cols[0], 10);
+                if (isNaN(storeId)) continue;
+
+                // Detecta coluna do PDV (1, 2, etc.)
+                let pdv = '1';
+                let offset = 0;
+                if (cols[2] && /^\d{1,2}$/.test(cols[2])) {
+                    pdv = String(parseInt(cols[2], 10));
+                    offset = 0;
+                } else if (cols[1] && /^\d{1,2}$/.test(cols[1])) {
+                    pdv = String(parseInt(cols[1], 10));
+                    offset = -1;
+                }
+
+                const company = offset === 0 ? (cols[1] || 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.') : 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.';
+                const systemVersion = cols[3 + offset] || '-';
+                const libVersion = cols[4 + offset] || '-';
+                const interfacePdv = cols[5 + offset] || '-';
+                const modulePhp = cols[6 + offset] || '-';
+                const rawPending = cols[7 + offset] || '';
+
+                const pendingTags = rawPending
+                    .split('|')
+                    .map(t => t.trim())
+                    .filter(Boolean);
+
+                parsed.push({
+                    key: `${storeId}-${pdv}`,
+                    storeId,
+                    pdv,
+                    company,
+                    systemVersion,
+                    libVersion,
+                    interfacePdv,
+                    modulePhp,
+                    pendingTags
+                });
+            }
+            return parsed;
+        }
+
+        // =========================================================================
+        // MOTOR DE PROCESSAMENTO E TRANSIÇÃO DE STATUS (CHAVE LOJA + PDV)
+        // =========================================================================
+        function applyBatchData(existingRecords, libsText, codfonText, pendingText) {
+            const map = new Map();
+            existingRecords.forEach(item => {
+                map.set(item.key, { ...item });
+            });
+
+            let addedCount = 0;
+            let promotedCount = 0;
+            let ignoredDuplicates = 0;
+
+            // 1. Processa Pendentes Gerais (Adiciona somente se Loja+PDV ainda não existir)
+            const pendingParsed = parseRawLines(pendingText);
+            const seenPendingInBatch = new Set();
+            for (const row of pendingParsed) {
+                if (seenPendingInBatch.has(row.key)) {
+                    ignoredDuplicates++;
+                    continue;
+                }
+                seenPendingInBatch.add(row.key);
+
+                if (map.has(row.key)) {
+                    ignoredDuplicates++;
+                } else {
+                    map.set(row.key, {
+                        ...row,
+                        status: 'PENDING',
+                        statusOrder: 3
+                    });
+                    addedCount++;
+                }
+            }
+
+            // 2. Processa Libs Atualizadas (Promove Pendente -> Em Andamento ou cria como Lib OK)
+            const libsParsed = parseRawLines(libsText);
+            const seenLibsInBatch = new Set();
+            for (const row of libsParsed) {
+                if (seenLibsInBatch.has(row.key)) {
+                    ignoredDuplicates++;
+                    continue;
+                }
+                seenLibsInBatch.add(row.key);
+
+                const current = map.get(row.key);
+                if (!current) {
+                    map.set(row.key, {
+                        ...row,
+                        status: 'IN_PROGRESS',
+                        statusOrder: 2
+                    });
+                    addedCount++;
+                } else if (current.status === 'PENDING') {
+                    map.set(row.key, {
+                        ...row,
+                        status: 'IN_PROGRESS',
+                        statusOrder: 2
+                    });
+                    promotedCount++;
+                } else {
+                    // Já estava em Lib OK ou Concluída -> ignora repetição
+                    ignoredDuplicates++;
+                }
+            }
+
+            // 3. Processa Codfon & Módulo OK (Promove Pendente / Lib OK -> Concluída 100% OK)
+            const codfonParsed = parseRawLines(codfonText);
+            const seenCodfonInBatch = new Set();
+            for (const row of codfonParsed) {
+                if (seenCodfonInBatch.has(row.key)) {
+                    ignoredDuplicates++;
+                    continue;
+                }
+                seenCodfonInBatch.add(row.key);
+
+                const current = map.get(row.key);
+                if (!current) {
+                    map.set(row.key, {
+                        ...row,
+                        status: 'COMPLETE',
+                        statusOrder: 1
+                    });
+                    addedCount++;
+                } else if (current.status !== 'COMPLETE') {
+                    map.set(row.key, {
+                        ...row,
+                        status: 'COMPLETE',
+                        statusOrder: 1
+                    });
+                    promotedCount++;
+                } else {
+                    // Já estava Concluída -> ignora repetição
+                    ignoredDuplicates++;
+                }
+            }
+
+            return {
+                records: Array.from(map.values()),
+                addedCount,
+                promotedCount,
+                ignoredDuplicates
+            };
+        }
+
+        // =========================================================================
+        // PERSISTÊNCIA (GitHub Pages dados.json -> SAVED_STATE -> localStorage)
+        // =========================================================================
+        function saveToLocalStorage() {
+            try {
+                const payload = {
+                    updatedAt: new Date().toLocaleString('pt-BR'),
+                    records: recordsList
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            } catch (e) {
+                console.warn('Erro ao salvar no localStorage:', e);
+            }
+        }
+
+        function updateHeaderMetadata(timestampText, badgeLabel) {
+            const lastUpdateEl = document.getElementById('lastUpdateText');
+            const badgeEl = document.getElementById('dataSourceBadge');
+            if (lastUpdateEl && timestampText) {
+                lastUpdateEl.textContent = timestampText;
+            }
+            if (badgeEl && badgeLabel) {
+                badgeEl.textContent = badgeLabel;
+            }
+        }
+
+        async function fetchGithubJsonData(silent = true) {
+            try {
+                const response = await fetch('./dados.json?t=' + Date.now(), { cache: 'no-store' });
+                if (!response.ok) return false;
+                const data = await response.json();
+                if (data && Array.isArray(data.records)) {
+                    recordsList = data.records;
+                    saveToLocalStorage();
+                    updateHeaderMetadata(
+                        `Sincronizado via GitHub (dados.json) em ${data.updatedAt || new Date().toLocaleString('pt-BR')}`,
+                        `GitHub JSON (${recordsList.length})`
+                    );
+                    renderAll();
+                    if (!silent) {
+                        showToast(`Sincronizado com ./dados.json (${recordsList.length} PDVs carregados)!`, 'success');
+                    }
+                    return true;
+                }
+            } catch (err) {
+                if (!silent) {
+                    showToast('Arquivo ./dados.json não encontrado neste diretório (modo local ativo).', 'info');
+                }
+            }
+            return false;
+        }
+
+        async function loadInitialData() {
+            // 1. Verifica se há estado embutido via botão "Salvar HTML"
+            if (SAVED_STATE && Array.isArray(SAVED_STATE.records)) {
+                recordsList = SAVED_STATE.records;
+                updateHeaderMetadata(
+                    `Atualizado em ${SAVED_STATE.updatedAt || 'HTML Salvo'}`,
+                    `HTML Offline (${recordsList.length})`
+                );
+                renderAll();
+                return;
+            }
+
+            // 2. Verifica se existe dados.json no servidor (GitHub Pages)
+            const loadedFromGithub = await fetchGithubJsonData(true);
+            if (loadedFromGithub) return;
+
+            // 3. Verifica localStorage do navegador
+            try {
+                const savedRaw = localStorage.getItem(STORAGE_KEY);
+                if (savedRaw) {
+                    const parsed = JSON.parse(savedRaw);
+                    if (parsed && Array.isArray(parsed.records)) {
+                        recordsList = parsed.records;
+                        updateHeaderMetadata(
+                            recordsList.length > 0 ? `Salvo localmente em ${parsed.updatedAt}` : 'Base 100% zerada — pronta para carga',
+                            recordsList.length > 0 ? `Cache Local (${recordsList.length})` : 'Base Zerada (0)'
+                        );
+                        renderAll();
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.warn('Erro ao ler localStorage:', e);
+            }
+
+            // 4. Inicia 100% ZERADO (0 registros)
+            recordsList = [];
+            updateHeaderMetadata('Base 100% zerada — clique em "Alimentar / Atualizar" para começar', 'Base Zerada (0)');
+            renderAll();
+        }
+
+        // =========================================================================
+        // RENDERIZAÇÃO DE KPIs, GRÁFICOS E TABELA
+        // =========================================================================
+        function renderAll() {
+            renderKPIsAndProgress();
+            renderCharts();
+            renderTable();
+        }
+
+        function renderKPIsAndProgress() {
+            const pdvFilter = filters.pdv;
+            const scoped = pdvFilter === 'ALL'
+                ? recordsList
+                : recordsList.filter(r => r.pdv === pdvFilter);
+
+            const total = scoped.length;
+            const complete = scoped.filter(r => r.status === 'COMPLETE').length;
+            const inProgress = scoped.filter(r => r.status === 'IN_PROGRESS').length;
+            const pending = scoped.filter(r => r.status === 'PENDING').length;
+
+            const pctComplete = total > 0 ? ((complete / total) * 100) : 0;
+            const pctInProgress = total > 0 ? ((inProgress / total) * 100) : 0;
+            const pctPending = total > 0 ? ((pending / total) * 100) : 0;
+
+            document.getElementById('progressScopeLabel').textContent =
+                pdvFilter === 'ALL' ? 'Todos os PDVs' : `PDV 0${pdvFilter}`;
+            document.getElementById('progressPercentage').textContent = `${pctComplete.toFixed(1)}%`;
+            document.getElementById('progressFraction').textContent = `${complete} de ${total} PDVs concluídos`;
+
+            document.getElementById('progressBarComplete').style.width = `${pctComplete}%`;
+            document.getElementById('progressBarInProgress').style.width = `${pctInProgress}%`;
+            document.getElementById('progressBarPending').style.width = `${pctPending}%`;
+
+            const pdv1Total = recordsList.filter(r => r.pdv === '1').length;
+            const pdv2Total = recordsList.filter(r => r.pdv === '2').length;
+            document.getElementById('pdvSplitSummary').textContent = `PDV 01: ${pdv1Total} • PDV 02: ${pdv2Total}`;
+
+            document.getElementById('kpiTotalPdvs').textContent = total;
+            document.getElementById('kpiTotalSubtitle').textContent = `${pdv1Total} PDV 01 + ${pdv2Total} PDV 02`;
+
+            document.getElementById('kpiCompleteCount').textContent = complete;
+            document.getElementById('kpiCompletePct').textContent = `${pctComplete.toFixed(1)}%`;
+
+            document.getElementById('kpiInProgressCount').textContent = inProgress;
+            document.getElementById('kpiInProgressPct').textContent = `${pctInProgress.toFixed(1)}%`;
+
+            document.getElementById('kpiPendingCount').textContent = pending;
+            document.getElementById('kpiPendingPct').textContent = `${pctPending.toFixed(1)}%`;
+
+            // Atualiza contadores dos botões de filtro
+            const pills = document.querySelectorAll('.status-pill');
+            pills.forEach(btn => {
+                const st = btn.getAttribute('data-status');
+                if (st === 'ALL') btn.textContent = `Todos (${total})`;
+                if (st === 'COMPLETE') btn.textContent = `Concluída (${complete})`;
+                if (st === 'IN_PROGRESS') btn.textContent = `Em Andamento (${inProgress})`;
+                if (st === 'PENDING') btn.textContent = `Pendente Geral (${pending})`;
+            });
+
+            document.getElementById('chartStatusBadge').textContent = `${total} PDVs`;
+        }
+
+        function renderCharts() {
+            const pdvFilter = filters.pdv;
+            const scoped = pdvFilter === 'ALL'
+                ? recordsList
+                : recordsList.filter(r => r.pdv === pdvFilter);
+
+            const complete = scoped.filter(r => r.status === 'COMPLETE').length;
+            const inProgress = scoped.filter(r => r.status === 'IN_PROGRESS').length;
+            const pending = scoped.filter(r => r.status === 'PENDING').length;
+
+            // Gráfico 1: Rosca (Distribuição por Status)
+            const ctxStatus = document.getElementById('statusChart').getContext('2d');
+            if (statusChartInstance) statusChartInstance.destroy();
+
+            const hasData = scoped.length > 0;
+            statusChartInstance = new Chart(ctxStatus, {
+                type: 'doughnut',
+                data: {
+                    labels: hasData
+                        ? ['Concluídas (100% OK)', 'Em Andamento (Lib OK)', 'Pendentes Gerais']
+                        : ['Sem dados carregados'],
+                    datasets: [{
+                        data: hasData ? [complete, inProgress, pending] : [1],
+                        backgroundColor: hasData ? ['#10b981', '#3b82f6', '#f59e0b'] : ['#e2e8f0'],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '66%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { boxWidth: 12, font: { size: 11, family: 'Inter' } }
+                        },
+                        tooltip: {
+                            enabled: hasData
+                        }
+                    }
+                }
+            });
+
+            // Gráfico 2: Barras (Distribuição por Versão de Lib)
+            const libCounts = {};
+            scoped.forEach(item => {
+                const lib = item.libVersion || 'Desconhecida';
+                libCounts[lib] = (libCounts[lib] || 0) + 1;
+            });
+
+            const sortedLibs = Object.entries(libCounts)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 8);
+
+            const ctxLib = document.getElementById('libVersionChart').getContext('2d');
+            if (libVersionChartInstance) libVersionChartInstance.destroy();
+
+            libVersionChartInstance = new Chart(ctxLib, {
+                type: 'bar',
+                data: {
+                    labels: sortedLibs.length > 0 ? sortedLibs.map(x => x[0]) : ['Nenhuma Lib'],
+                    datasets: [{
+                        label: 'Qtd. PDVs',
+                        data: sortedLibs.length > 0 ? sortedLibs.map(x => x[1]) : [0],
+                        backgroundColor: sortedLibs.map(([libName]) =>
+                            libName.includes('161') ? '#10b981' : '#E30613'
+                        ),
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { precision: 0, font: { size: 11 } },
+                            grid: { color: '#f1f5f9' }
+                        },
+                        x: {
+                            ticks: { font: { size: 10 } },
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderTable() {
+            const emptyState = document.getElementById('emptyStateContainer');
+            const tableWrapper = document.getElementById('tableWrapper');
+            const tbody = document.getElementById('storesTableBody');
+
+            if (recordsList.length === 0) {
+                emptyState.classList.remove('hidden');
+                tableWrapper.classList.add('hidden');
+                document.getElementById('tableCountInfo').textContent = 'Exibindo 0 de 0 registros';
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            tableWrapper.classList.remove('hidden');
+
+            // Filtra registros
+            let filtered = recordsList.filter(item => {
+                if (filters.status !== 'ALL' && item.status !== filters.status) return false;
+                if (filters.pdv !== 'ALL' && item.pdv !== filters.pdv) return false;
+                if (filters.pendingTag !== 'ALL' && !item.pendingTags.includes(filters.pendingTag)) return false;
+                if (filters.search) {
+                    const q = filters.search.toLowerCase();
+                    const matchStore = String(item.storeId).includes(q);
+                    const matchKey = item.key.toLowerCase().includes(q);
+                    const matchLib = (item.libVersion || '').toLowerCase().includes(q);
+                    if (!matchStore && !matchKey && !matchLib) return false;
+                }
+                return true;
+            });
+
+            // Ordenação
+            filtered.sort((a, b) => {
+                let valA = a[sortConfig.key];
+                let valB = b[sortConfig.key];
+                if (typeof valA === 'string') valA = valA.toLowerCase();
+                if (typeof valB === 'string') valB = valB.toLowerCase();
+
+                if (valA < valB) return sortConfig.dir === 'asc' ? -1 : 1;
+                if (valA > valB) return sortConfig.dir === 'asc' ? 1 : -1;
+                return a.storeId - b.storeId || Number(a.pdv) - Number(b.pdv);
+            });
+
+            document.getElementById('tableCountInfo').textContent =
+                `Exibindo ${filtered.length} de ${recordsList.length} registros`;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="py-10 text-center text-slate-500 text-xs">
+                            Nenhum PDV encontrado com os filtros atuais.
+                        </td>
+                    </tr>`;
+                return;
+            }
+
+            const rowsHtml = filtered.map(item => {
+                let statusBadge = '';
+                if (item.status === 'COMPLETE') {
+                    statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Concluída 100%</span>`;
+                } else if (item.status === 'IN_PROGRESS') {
+                    statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800 border border-blue-200">Em Andamento (Lib OK)</span>`;
+                } else {
+                    statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200">Pendente Geral</span>`;
+                }
+
+                const pdvBadge = item.pdv === '1'
+                    ? `<span class="px-2 py-0.5 rounded-md font-mono font-bold text-[11px] bg-slate-800 text-white">PDV 01</span>`
+                    : `<span class="px-2 py-0.5 rounded-md font-mono font-bold text-[11px] bg-amber-500 text-slate-900">PDV 02</span>`;
+
+                const pendingBadges = item.pendingTags.length > 0
+                    ? item.pendingTags.map(tag => `<span class="inline-block px-1.5 py-0.5 mr-1 mb-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200 font-mono text-[10px]">${tag}</span>`).join('')
+                    : `<span class="text-slate-400 italic">Nenhuma</span>`;
+
+                return `
+                    <tr class="hover:bg-slate-50/90 transition-colors">
+                        <td class="py-3 px-4 font-bold text-slate-900 font-mono">${item.storeId}</td>
+                        <td class="py-3 px-4 text-center">${pdvBadge}</td>
+                        <td class="py-3 px-4">${statusBadge}</td>
+                        <td class="py-3 px-4 font-mono text-slate-700">${item.systemVersion}</td>
+                        <td class="py-3 px-4 font-mono font-semibold ${item.libVersion.includes('161') ? 'text-emerald-700' : 'text-slate-700'}">${item.libVersion}</td>
+                        <td class="py-3 px-4 font-mono text-slate-600">${item.interfacePdv}</td>
+                        <td class="py-3 px-4 font-mono text-slate-600">${item.modulePhp}</td>
+                        <td class="py-3 px-4">${pendingBadges}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            tbody.innerHTML = rowsHtml;
+        }
+
+        // =========================================================================
+        // NOTIFICAÇÕES TOAST & EXPORTAÇÕES (dados.json, HTML Offline, CSV)
+        // =========================================================================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const colors = {
+                success: 'bg-emerald-900 text-white border-emerald-700',
+                info: 'bg-slate-900 text-white border-slate-700',
+                warning: 'bg-amber-900 text-white border-amber-700'
+            };
+            const toast = document.createElement('div');
+            toast.className = `${colors[type] || colors.info} border px-4 py-3 rounded-xl shadow-xl text-xs font-medium flex items-center justify-between gap-3 transition-all`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 4500);
+        }
+
+        function downloadFile(content, filename, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function exportGithubJson() {
+            const payload = {
+                company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.',
+                updatedAt: new Date().toLocaleString('pt-BR'),
+                totalPdvs: recordsList.length,
+                records: recordsList
+            };
+            downloadFile(JSON.stringify(payload, null, 2), 'dados.json', 'application/json;charset=utf-8;');
+            showToast('Arquivo dados.json baixado! Suba-o na mesma pasta do index.html no GitHub.', 'success');
+        }
+
+        function saveStandaloneHtml() {
+            const payload = {
+                updatedAt: new Date().toLocaleString('pt-BR'),
+                records: recordsList
+            };
+            const docClone = document.documentElement.cloneNode(true);
+            const embeddedScript = docClone.querySelector('#embedded-data-script');
+            if (embeddedScript) {
+                embeddedScript.textContent = `\n        let SAVED_STATE = ${JSON.stringify(payload)};\n    `;
+            }
+            const fullHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+            downloadFile(fullHtml, 'index.html', 'text/html;charset=utf-8;');
+            showToast('Arquivo index.html baixado com os dados embutidos!', 'success');
+        }
+
+        function exportCsv() {
+            if (recordsList.length === 0) {
+                showToast('Não há dados para exportar em CSV.', 'warning');
+                return;
+            }
+            const header = ['Loja', 'PDV', 'Status', 'Versao_Sistema', 'Versao_Lib', 'Interface_PDV', 'Modulo_PHP', 'Pendencias'];
+            const lines = recordsList.map(r => {
+                const statusLabel = r.status === 'COMPLETE' ? 'Concluida' : (r.status === 'IN_PROGRESS' ? 'Em Andamento' : 'Pendente Geral');
+                return [
+                    r.storeId,
+                    r.pdv,
+                    statusLabel,
+                    r.systemVersion,
+                    r.libVersion,
+                    r.interfacePdv,
+                    r.modulePhp,
+                    `"${r.pendingTags.join(' | ')}"`
+                ].join(';');
+            });
+            const csvContent = '\uFEFF' + [header.join(';'), ...lines].join('\n');
+            downloadFile(csvContent, 'relatorio_atualizacao_lojas_oxxo.csv', 'text/csv;charset=utf-8;');
+            showToast('Relatório CSV exportado com sucesso!', 'success');
+        }
+
+        // =========================================================================
+        // CONTROLE DE MODAIS E EVENTOS DA INTERFACE
+        // =========================================================================
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        function switchImportTab(tabName) {
+            document.querySelectorAll('.import-tab-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-tab') === tabName;
+                btn.className = isSelected
+                    ? 'import-tab-btn flex items-center gap-2.5 p-3 rounded-xl border-2 border-blue-600 bg-blue-50/70 text-left transition-all cursor-pointer'
+                    : 'import-tab-btn flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left transition-all cursor-pointer';
+            });
+
+            document.querySelectorAll('.import-tab-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            const activePanel = document.getElementById(`tabPanel${tabName}`);
+            if (activePanel) activePanel.classList.remove('hidden');
+        }
+
+        function updateModalLineCounter() {
+            const cLibs = parseRawLines(document.getElementById('inputLibs').value).length;
+            const cCodfon = parseRawLines(document.getElementById('inputCodfon').value).length;
+            const cPending = parseRawLines(document.getElementById('inputPending').value).length;
+            const total = cLibs + cCodfon + cPending;
+
+            const badge = document.getElementById('modalFilledBadge');
+            if (total === 0) {
+                badge.textContent = 'Nenhuma linha detectada ainda';
+            } else {
+                badge.textContent = `Detectadas: ${cLibs} Libs • ${cCodfon} Codfon/Mód. • ${cPending} Pendentes`;
+            }
+        }
+
+        function setStatusFilter(newStatus) {
+            filters.status = newStatus;
+            document.querySelectorAll('.status-pill').forEach(btn => {
+                const isSelected = btn.getAttribute('data-status') === newStatus;
+                btn.className = isSelected
+                    ? 'status-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white shadow-sm transition-all cursor-pointer'
+                    : 'status-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all cursor-pointer';
+            });
+            renderTable();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Carrega base inicial (100% zerada por padrão)
+            loadInitialData();
+
+            // Botões de abrir/fechar Modal Importação
+            document.getElementById('btnOpenImportModal').addEventListener('click', () => openModal('importModal'));
+            document.getElementById('btnEmptyStateImport').addEventListener('click', () => openModal('importModal'));
+            document.getElementById('btnCloseImportModalTop').addEventListener('click', () => closeModal('importModal'));
+            document.getElementById('btnCloseImportModalBottom').addEventListener('click', () => closeModal('importModal'));
+
+            // Abas do Modal Importação
+            document.querySelectorAll('.import-tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => switchImportTab(btn.getAttribute('data-tab')));
+            });
+
+            // Contadores ao digitar/colar nos textareas
+            ['inputLibs', 'inputCodfon', 'inputPending'].forEach(id => {
+                document.getElementById(id).addEventListener('input', updateModalLineCounter);
+            });
+
+            // Processar Importação
+            document.getElementById('btnProcessImport').addEventListener('click', () => {
+                const libsVal = document.getElementById('inputLibs').value;
+                const codfonVal = document.getElementById('inputCodfon').value;
+                const pendingVal = document.getElementById('inputPending').value;
+
+                if (!libsVal.trim() && !codfonVal.trim() && !pendingVal.trim()) {
+                    showToast('Cole pelo menos uma lista antes de processar.', 'warning');
+                    return;
+                }
+
+                const result = applyBatchData(recordsList, libsVal, codfonVal, pendingVal);
+                recordsList = result.records;
+                SAVED_STATE = null;
+                saveToLocalStorage();
+
+                const nowStr = new Date().toLocaleString('pt-BR');
+                updateHeaderMetadata(`Atualizado em ${nowStr}`, `Base Ativa (${recordsList.length} PDVs)`);
+
+                // Limpa campos e fecha modal
+                document.getElementById('inputLibs').value = '';
+                document.getElementById('inputCodfon').value = '';
+                document.getElementById('inputPending').value = '';
+                updateModalLineCounter();
+                closeModal('importModal');
+
+                renderAll();
+                showToast(
+                    `Concluído! +${result.addedCount} novos PDVs, ${result.promotedCount} atualizados, ${result.ignoredDuplicates} repetidos ignorados.`,
+                    'success'
+                );
+            });
+
+            // Botões Guia GitHub
+            document.getElementById('btnOpenGithubGuide').addEventListener('click', () => openModal('githubGuideModal'));
+            document.getElementById('btnEmptyStateGithub').addEventListener('click', () => openModal('githubGuideModal'));
+            document.getElementById('btnCloseGithubGuideTop').addEventListener('click', () => closeModal('githubGuideModal'));
+            document.getElementById('btnCloseGithubGuideBottom').addEventListener('click', () => closeModal('githubGuideModal'));
+
+            // Botões Exportação & Sincronização
+            document.getElementById('btnExportJson').addEventListener('click', exportGithubJson);
+            document.getElementById('btnSaveHtml').addEventListener('click', saveStandaloneHtml);
+            document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
+            document.getElementById('btnReloadGithubJson').addEventListener('click', () => fetchGithubJsonData(false));
+
+            // Botão Zerar Tudo (0) com modal de confirmação
+            document.getElementById('btnResetAll').addEventListener('click', () => openModal('confirmResetModal'));
+            document.getElementById('btnCancelReset').addEventListener('click', () => closeModal('confirmResetModal'));
+            document.getElementById('btnConfirmReset').addEventListener('click', () => {
+                recordsList = [];
+                SAVED_STATE = null;
+                localStorage.removeItem(STORAGE_KEY);
+                filters = { status: 'ALL', pdv: 'ALL', pendingTag: 'ALL', search: '' };
+                document.getElementById('searchInput').value = '';
+                document.getElementById('filterPdv').value = 'ALL';
+                document.getElementById('filterPendingTag').value = 'ALL';
+                setStatusFilter('ALL');
+                updateHeaderMetadata('Base 100% zerada — pronta para nova carga', 'Base Zerada (0)');
+                renderAll();
+                closeModal('confirmResetModal');
+                showToast('Painel 100% zerado! Pronto para subir os dados novamente.', 'info');
+            });
+
+            // Filtros da Tabela e KPIs Clicáveis
+            document.querySelectorAll('.status-pill').forEach(btn => {
+                btn.addEventListener('click', () => setStatusFilter(btn.getAttribute('data-status')));
+            });
+            document.getElementById('kpiCardAll').addEventListener('click', () => setStatusFilter('ALL'));
+            document.getElementById('kpiCardComplete').addEventListener('click', () => setStatusFilter('COMPLETE'));
+            document.getElementById('kpiCardInProgress').addEventListener('click', () => setStatusFilter('IN_PROGRESS'));
+            document.getElementById('kpiCardPending').addEventListener('click', () => setStatusFilter('PENDING'));
+
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                filters.search = e.target.value;
+                renderTable();
+            });
+
+            document.getElementById('filterPdv').addEventListener('change', (e) => {
+                filters.pdv = e.target.value;
+                renderAll();
+            });
+
+            document.getElementById('filterPendingTag').addEventListener('change', (e) => {
+                filters.pendingTag = e.target.value;
+                renderTable();
+            });
+
+            document.getElementById('btnClearFilters').addEventListener('click', () => {
+                filters = { status: 'ALL', pdv: 'ALL', pendingTag: 'ALL', search: '' };
+                document.getElementById('searchInput').value = '';
+                document.getElementById('filterPdv').value = 'ALL';
+                document.getElementById('filterPendingTag').value = 'ALL';
+                setStatusFilter('ALL');
+                renderAll();
+            });
+
+            // Ordenação nas colunas
+            document.querySelectorAll('.sort-header').forEach(th => {
+                th.addEventListener('click', () => {
+                    const key = th.getAttribute('data-sort');
+                    if (sortConfig.key === key) {
+                        sortConfig.dir = sortConfig.dir === 'asc' ? 'desc' : 'asc';
+                    } else {
+                        sortConfig.key = key;
+                        sortConfig.dir = 'asc';
+                    }
+                    renderTable();
+                });
+            });
+
+            // Fechar modais clicando fora ou com ESC
+            ['importModal', 'githubGuideModal', 'confirmResetModal'].forEach(modalId => {
+                const el = document.getElementById(modalId);
+                el.addEventListener('click', (e) => {
+                    if (e.target === el) closeModal(modalId);
+                });
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeModal('importModal');
+                    closeModal('githubGuideModal');
+                    closeModal('confirmResetModal');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
