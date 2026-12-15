@@ -1,6 +1,6 @@
 {
   "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-  "updatedAt": "14/12/2026, 17:18:19",
+  "updatedAt": "15/12/2026, 08:29:38",
   "totalPdvs": 1525,
   "records": [
     {
@@ -57,14 +57,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "3-2",
@@ -160,14 +160,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "14-2",
@@ -220,14 +220,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "16-2",
@@ -251,14 +251,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "20-2",
@@ -380,14 +380,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "29-2",
@@ -546,14 +546,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "41-2",
@@ -646,15 +646,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
-      "modulePhp": "2_14_182_158b_25363",
+      "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
-        "VERSAO_INTERFACE_PDV",
-        "MODULOPHP"
+        "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "48-2",
@@ -745,14 +744,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "57-2",
@@ -1077,14 +1076,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "71-2",
@@ -1374,14 +1373,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "82-2",
@@ -1441,14 +1440,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "85-2",
@@ -1793,14 +1792,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "98-2",
@@ -2116,17 +2115,15 @@
       "storeId": 109,
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_155",
-      "interfacePdv": "1.14.179.150-25303",
-      "modulePhp": "2_14_182_158b_25363",
+      "systemVersion": "ZMAN_1_X_X_834g",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
+      "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
-        "VERSAO",
-        "VERSAO_INTERFACE_PDV",
-        "MODULOPHP"
+        "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "109-2",
@@ -2283,14 +2280,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "114-2",
@@ -2314,14 +2311,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "115-2",
@@ -2492,14 +2489,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "122-2",
@@ -2525,14 +2522,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "123-2",
@@ -2651,14 +2648,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "127-2",
@@ -3057,14 +3054,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "141-2",
@@ -3151,14 +3148,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "144-2",
@@ -3218,15 +3215,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
-      "modulePhp": "2_14_181_157b_25315",
+      "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
-        "VERSAO_INTERFACE_PDV",
-        "MODULOPHP"
+        "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "146-2",
@@ -3374,14 +3370,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "151-2",
@@ -3405,15 +3401,15 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "152-2",
@@ -3475,13 +3471,12 @@
       "systemVersion": "ZMAN_1_X_X_834g",
       "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
-      "modulePhp": "2_14_182_158_25337",
+      "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
-        "VERSAO_INTERFACE_PDV",
-        "MODULOPHP"
+        "VERSAO_INTERFACE_PDV"
       ],
-      "status": "IN_PROGRESS",
-      "statusOrder": 2
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "155-2",
@@ -3507,15 +3502,15 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "157-2",
@@ -3577,13 +3572,12 @@
       "systemVersion": "ZMAN_1_X_X_834g",
       "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
-      "modulePhp": "2_14_182_158_25337",
+      "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
-        "VERSAO_INTERFACE_PDV",
-        "MODULOPHP"
+        "VERSAO_INTERFACE_PDV"
       ],
-      "status": "IN_PROGRESS",
-      "statusOrder": 2
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "159-2",
@@ -3705,14 +3699,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "164-2",
@@ -3769,14 +3763,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "166-2",
@@ -4029,14 +4023,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "176-2",
@@ -4424,15 +4418,15 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "193-2",
@@ -4488,14 +4482,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "195-2",
@@ -4587,15 +4581,15 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "198-2",
@@ -4749,14 +4743,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "203-2",
@@ -4874,15 +4868,15 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "209-2",
@@ -4955,14 +4949,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "212-2",
@@ -5202,14 +5196,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "222-2",
@@ -6238,17 +6232,15 @@
       "storeId": 264,
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "systemVersion": "TZMN_1_X_X_822c",
+      "systemVersion": "ZMAN_1_X_X_834g",
       "libVersion": "ZLIB_1_0_161",
-      "interfacePdv": "1.14.179.150-25303",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
-        "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "IN_PROGRESS",
-      "statusOrder": 2
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "264-2",
@@ -7180,17 +7172,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "LIB_ZLIB_1_0_128_",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158b_25363",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "306-2",
@@ -11047,17 +11038,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "LIB_ZLIB_1_0_128_",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158b_25363",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "470-2",
@@ -11350,17 +11340,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "479-2",
@@ -11454,17 +11443,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158b_25363",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "482-2",
@@ -11632,17 +11620,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "487-2",
@@ -11668,14 +11655,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "488-2",
@@ -11835,16 +11822,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_155",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "494-2",
@@ -12008,17 +11995,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "499-2",
@@ -12044,17 +12030,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "500-2",
@@ -12286,17 +12271,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "507-2",
@@ -12500,17 +12484,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "514-2",
@@ -12536,17 +12519,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "515-2",
@@ -12643,17 +12625,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "519-2",
@@ -12679,17 +12660,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "520-2",
@@ -12715,17 +12695,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "521-2",
@@ -12959,17 +12938,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "528-2",
@@ -13171,17 +13149,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "534-2",
@@ -13278,17 +13255,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "537-2",
@@ -13526,14 +13502,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "544-2",
@@ -14045,17 +14021,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "562-2",
@@ -14152,17 +14127,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "565-2",
@@ -14188,17 +14162,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "566-2",
@@ -14260,17 +14233,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "568-2",
@@ -14296,17 +14268,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "569-2",
@@ -14431,17 +14402,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "573-2",
@@ -14645,17 +14615,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "AtuLib:desconhecida",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "579-2",
@@ -14717,17 +14686,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "581-2",
@@ -14789,14 +14757,14 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_155",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_190_162c_26258",
       "pendingTags": [
         "VERSAO_INTERFACE_PDV"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "COMPLETE",
+      "statusOrder": 1
     },
     {
       "key": "583-2",
@@ -14891,17 +14859,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "586-2",
@@ -15070,17 +15037,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "592-2",
@@ -15177,17 +15143,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.179.150-25303",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "595-2",
@@ -15389,17 +15354,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "602-2",
@@ -15425,17 +15389,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "AtuLib:desconhecida",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158b_25363",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "604-2",
@@ -15707,17 +15670,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158b_25363",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "612-2",
@@ -15743,16 +15705,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_155",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "613-2",
@@ -15777,16 +15739,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_155",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "614-2",
@@ -15883,17 +15845,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "LIB_ZLIB_1_0_128_",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158b_25363",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "617-2",
@@ -15953,17 +15914,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "619-2",
@@ -15989,16 +15949,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_155",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "620-2",
@@ -16024,16 +15984,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_155",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "621-2",
@@ -16268,17 +16228,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "628-2",
@@ -16481,17 +16440,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "635-2",
@@ -16762,16 +16720,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_155",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "643-2",
@@ -17116,17 +17074,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "654-2",
@@ -17152,17 +17109,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "655-2",
@@ -17188,16 +17144,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_155",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "656-2",
@@ -17399,17 +17355,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "LIB_ZLIB_1_0_128_",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158b_25363",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "662-2",
@@ -17471,17 +17426,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "664-2",
@@ -17683,17 +17637,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "670-2",
@@ -17754,17 +17707,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "672-2",
@@ -17790,17 +17742,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "673-2",
@@ -17861,17 +17812,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "675-2",
@@ -18037,17 +17987,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "680-2",
@@ -18144,17 +18093,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "685-2",
@@ -18252,16 +18200,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_155",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "688-2",
@@ -18464,17 +18412,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "695-2",
@@ -18606,17 +18553,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "699-2",
@@ -18750,17 +18696,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "703-2",
@@ -18786,17 +18731,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "704-2",
@@ -19034,17 +18978,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "714-2",
@@ -19141,17 +19084,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "717-2",
@@ -19388,17 +19330,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "724-2",
@@ -19601,17 +19542,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "734-2",
@@ -19951,17 +19891,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "745-2",
@@ -20058,17 +19997,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "LIB_ZLIB_1_0_128_",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158b_25363",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "748-2",
@@ -20094,17 +20032,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "749-2",
@@ -20271,16 +20208,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_155",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "755-2",
@@ -20407,17 +20344,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "759-2",
@@ -20513,17 +20449,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "762-2",
@@ -20937,17 +20872,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "774-2",
@@ -20972,17 +20906,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "775-2",
@@ -21008,16 +20941,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_155",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "776-2",
@@ -21148,17 +21081,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "780-2",
@@ -21467,17 +21399,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "789-2",
@@ -21677,17 +21608,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "795-2",
@@ -21748,17 +21678,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "797-2",
@@ -21890,17 +21819,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "801-2",
@@ -22100,17 +22028,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "807-2",
@@ -22136,17 +22063,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "808-2",
@@ -22314,17 +22240,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "813-2",
@@ -22422,17 +22347,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158b_25363",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "816-2",
@@ -22494,17 +22418,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.189.160-26264",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "818-2",
@@ -22960,17 +22883,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
+      "libVersion": "ZLIB_1_0_161",
+      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
       "modulePhp": "2_14_182_158_25337",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "831-2",
@@ -23347,17 +23269,16 @@
       "pdv": "1",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "LIB_ZLIB_1_0_128_",
+      "libVersion": "ZLIB_1_0_161",
       "interfacePdv": "1.14.179.150-25303",
       "modulePhp": "2_14_182_158b_25363",
       "pendingTags": [
         "VERSAO",
-        "VERSAO_LIB",
         "VERSAO_INTERFACE_PDV",
         "MODULOPHP"
       ],
-      "status": "PENDING",
-      "statusOrder": 3
+      "status": "IN_PROGRESS",
+      "statusOrder": 2
     },
     {
       "key": "842-2",
