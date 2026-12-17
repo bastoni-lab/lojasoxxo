@@ -93,6 +93,22 @@
     <!-- Conteúdo Principal -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
+        <!-- Navegação Principal entre Abas: Ativas vs Inativas -->
+        <nav class="flex flex-wrap items-center gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm w-fit">
+            <button id="mainTabActiveBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm transition-all cursor-pointer">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>Painel de Atualização (Somente Ativas)</span>
+            </button>
+            <button id="mainTabInactiveBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-red-50 hover:text-red-700 transition-all cursor-pointer">
+                <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                <span>Lojas Inativas (flg_ativo = 'N')</span>
+                <span id="inactiveTabBadge" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-red-100 text-red-700 border border-red-200">0</span>
+            </button>
+        </nav>
+
+        <!-- ABA 1: PAINEL DE ATUALIZAÇÃO (SOMENTE ATIVAS) -->
+        <div id="viewActiveDashboard" class="space-y-6">
+
         <!-- Barra de Progresso Geral -->
         <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
@@ -123,8 +139,8 @@
             </div>
         </section>
 
-        <!-- 4 Cards de KPI Clicáveis -->
-        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- 5 Cards de KPI Clicáveis (Somente Ativas + Card Informativo de Inativas) -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             <!-- KPI 1: Total de PDVs Monitorados -->
             <div id="kpiCardAll" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-slate-400 transition-all cursor-pointer">
                 <div class="flex items-center justify-between">
@@ -191,6 +207,23 @@
                     <span id="kpiPendingPct" class="text-xs font-semibold text-amber-600">0.0%</span>
                 </div>
                 <p class="text-xs text-slate-400 mt-1.5">Aguardando Lib, Codfon e Módulo</p>
+            </div>
+
+            <!-- KPI 5: Informativo de Lojas Inativas no Cadastro -->
+            <div id="kpiCardInactiveInfo" class="bg-red-50/60 rounded-2xl border border-red-200 p-5 shadow-sm hover:border-red-400 transition-all cursor-pointer">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-red-700">Lojas Inativas</span>
+                    <div class="p-2 bg-red-100 text-red-600 rounded-xl">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-3 flex items-baseline gap-2">
+                    <span id="kpiInactiveCount" class="text-3xl font-extrabold text-red-600">0</span>
+                    <span class="text-xs font-semibold text-red-500">flg_ativo='N'</span>
+                </div>
+                <p class="text-xs text-red-500/80 mt-1.5">Fora da fila • Ver aba Inativas →</p>
             </div>
         </section>
 
@@ -343,6 +376,66 @@
                 </table>
             </div>
         </section>
+        </div> <!-- Fim Aba 1 -->
+
+        <!-- ABA 2: LOJAS INATIVAS (flg_ativo = 'N') -->
+        <section id="viewInactiveStores" class="hidden space-y-4">
+            <div class="bg-white rounded-2xl border border-red-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="p-3 bg-red-100 text-red-600 rounded-2xl">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                            <span>Lojas Inativas no Cadastro (TAB_LOJA)</span>
+                            <span class="px-2 py-0.5 text-[10px] font-bold uppercase bg-red-100 text-red-700 border border-red-200 rounded-full">flg_ativo = 'N'</span>
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Estas lojas <strong>não entram</strong> na fila de atualização, nos KPIs de progresso nem nas importações de Libs/Codfon.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="text-right">
+                        <span id="inactiveHeaderCount" class="text-2xl font-extrabold text-red-600">0</span>
+                        <span class="block text-[11px] font-medium text-slate-500">lojas inativas</span>
+                    </div>
+                    <button id="btnExportInactiveCsv" type="button" class="inline-flex items-center gap-1.5 bg-red-600 hover:bg-red-500 text-white font-semibold text-xs px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
+                        <span>Exportar Inativas (CSV)</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-4 border-b border-slate-200 bg-slate-50/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="relative flex-1 max-w-md">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <input id="inactiveSearchInput" type="text" placeholder="Buscar por código, nome da loja ou CNPJ..." class="w-full pl-9 pr-3 py-2 text-xs bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500/30 focus:border-red-500">
+                    </div>
+                    <span id="inactiveTableCountInfo" class="text-xs font-medium text-slate-500">Exibindo 0 de 0 lojas inativas</span>
+                </div>
+
+                <div class="overflow-x-auto max-h-[560px] overflow-y-auto scroll-smooth">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="sticky top-0 z-10 bg-slate-100 border-b border-slate-200">
+                            <tr class="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                                <th class="py-3.5 px-4">Código</th>
+                                <th class="py-3.5 px-4">Nome / Fantasia</th>
+                                <th class="py-3.5 px-4">Razão Social</th>
+                                <th class="py-3.5 px-4">CNPJ</th>
+                                <th class="py-3.5 px-4 text-center">Status</th>
+                                <th class="py-3.5 px-4">Data Alteração / Inativação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inactiveTableBody" class="divide-y divide-slate-100 text-xs">
+                            <!-- Renderizado via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Rodapé -->
@@ -380,7 +473,7 @@
             <div class="p-6 space-y-5 max-h-[78vh] overflow-y-auto">
                 <div>
                     <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Selecione a etapa correspondente ao relatório colado:</label>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
                         <button type="button" data-tab="LIBS" class="import-tab-btn flex items-center gap-2.5 p-3 rounded-xl border-2 border-blue-600 bg-blue-50/70 text-left transition-all cursor-pointer">
                             <span class="w-3 h-3 rounded-full bg-blue-600 shrink-0"></span>
                             <div>
@@ -402,6 +495,14 @@
                             <div>
                                 <span class="block text-xs font-bold text-slate-800">3. Lojas Pendentes</span>
                                 <span class="block text-[11px] text-slate-500">Adiciona novos PDVs pendentes</span>
+                            </div>
+                        </button>
+
+                        <button type="button" data-tab="TABLOJA" class="import-tab-btn flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:bg-red-50/40 text-left transition-all cursor-pointer">
+                            <span class="w-3 h-3 rounded-full bg-red-600 shrink-0"></span>
+                            <div>
+                                <span class="block text-xs font-bold text-slate-800">4. Cadastro TAB_LOJA</span>
+                                <span class="block text-[11px] text-slate-500">Ativas (S) / Inativas (N)</span>
                             </div>
                         </button>
                     </div>
@@ -434,6 +535,15 @@
                     <textarea id="inputPending" rows="8" placeholder="Cole aqui a saída de Lojas Pendentes (PDV 01 ou PDV 02)...&#10;Ex: 2&#9;REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.&#9;2&#9;ZMAN_1_X_X_834g&#9;ZLIB_1_0_155&#9;1.14.189.159-26258-oxxo-v1.1&#9;2_14_190_162c_26258&#9;VERSAO_INTERFACE_PDV" class="w-full p-3.5 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500"></textarea>
                 </div>
 
+                <!-- Painel 4: Cadastro TAB_LOJA (Ativas/Inativas) -->
+                <div id="tabPanelTABLOJA" class="import-tab-panel hidden space-y-2">
+                    <div class="flex items-center justify-between flex-wrap gap-1">
+                        <label for="inputTabLoja" class="text-xs font-bold text-red-800">4. Cadastro TAB_LOJA (cole o resultado do SELECT abaixo):</label>
+                        <span class="text-[11px] text-slate-500">Colunas: Loja, Razão Social, Nome, CNPJ, flg_ativo (S/N), Data</span>
+                    </div>
+                    <textarea id="inputTabLoja" rows="8" placeholder="Cole aqui a saída do SELECT da TAB_LOJA...&#10;Ex: 735&#9;&#9;&#9;&#9;N&#9;2025-02-06 00:00:00.000&#10;382&#9;REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.&#9;1100737 OXXO TEGON&#9;26563652042122&#9;S&#9;2026-12-02 23:01:10.000" class="w-full p-3.5 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500/30 focus:border-red-500"></textarea>
+                </div>
+
                 <!-- Regras -->
                 <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-start gap-3">
                     <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -442,7 +552,8 @@
                     <div class="text-xs text-slate-600 space-y-1">
                         <p class="font-semibold text-slate-800">Regras de Processamento Automático:</p>
                         <ul class="list-disc list-inside space-y-0.5 text-[11px]">
-                            <li>Você pode colar dados nas <strong>3 abas de uma só vez</strong> antes de clicar em Processar.</li>
+                            <li>Você pode colar dados nas <strong>4 abas de uma só vez</strong> antes de clicar em Processar.</li>
+                            <li><strong>Lojas Inativas (flg_ativo = 'N'):</strong> São automaticamente ignoradas nas abas de Libs, Codfon e Pendentes.</li>
                             <li><strong>PDV 01 e PDV 02:</strong> São armazenados separadamente pela chave composta <code>Loja-PDV</code>.</li>
                             <li><strong>Anti-duplicidade:</strong> Pares <code>Loja-PDV</code> já registrados na mesma etapa são ignorados automaticamente.</li>
                         </ul>
@@ -571,10 +682,86 @@
 
     <!-- Lógica Principal -->
     <script>
-        const STORAGE_KEY = 'oxxo_dashboard_pdvs_clean_v5';
+        const STORAGE_KEY = 'oxxo_dashboard_pdvs_clean_v6';
 
-        // Estado Global da Aplicação (Inicia 100% ZERADO = [])
+        // Pré-carga inicial da TAB_LOJA (Todas as 65 lojas inativas extraídas do SELECT do usuário)
+        const TAB_LOJA_INICIAL = [
+            { storeId: 735, company: '', name: '', cnpj: '', flgAtivo: 'N', updatedAt: '2025-02-06 00:00:00.000' },
+            { storeId: 330, company: '', name: '1104515 OXXO CHICO NOBRE', cnpj: '', flgAtivo: 'N', updatedAt: '2023-01-16 00:00:00.000' },
+            { storeId: 101, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1090321 SELECT GASPARINI', cnpj: '26563652009001', flgAtivo: 'N', updatedAt: '2026-01-30 16:33:51.925' },
+            { storeId: 731, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.', name: '1112722 OXXO FUTS', cnpj: 'NULL', flgAtivo: 'N', updatedAt: '2025-02-26 00:00:00.000' },
+            { storeId: 19, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1086060 SELECT ELOY CHAVES', cnpj: '26563652001795', flgAtivo: 'N', updatedAt: '2026-03-12 13:07:41.000' },
+            { storeId: 31, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1086561 SELECT PAIS GALEGO', cnpj: '26563652002252', flgAtivo: 'N', updatedAt: '2025-05-20 00:00:00.000' },
+            { storeId: 12, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1085660 SELECT MONTEMOS', cnpj: '26563652002171', flgAtivo: 'N', updatedAt: '2026-01-30 16:33:51.925' },
+            { storeId: 9, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1085655 SELECT SAO LONGUINHO', cnpj: '26563652001442', flgAtivo: 'N', updatedAt: '2026-05-15 08:33:43.000' },
+            { storeId: 10, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1085656 SELECT RR CAMPINAS', cnpj: '26563652005278', flgAtivo: 'N', updatedAt: '2026-03-12 13:07:11.000' },
+            { storeId: 11, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1085657 SELECT MADIA', cnpj: '26563652001523', flgAtivo: 'N', updatedAt: '2026-05-27 11:17:50.000' },
+            { storeId: 33, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1086563 SELECT RODICAR', cnpj: '26563652009184', flgAtivo: 'N', updatedAt: '2026-01-30 16:33:51.925' },
+            { storeId: 58, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1087872 SELECT ITALIA', cnpj: '26563652005782', flgAtivo: 'N', updatedAt: '2026-03-12 13:06:31.000' },
+            { storeId: 45, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1087455 SELECT ESTONIA 3', cnpj: '26563652004620', flgAtivo: 'N', updatedAt: '2026-03-12 13:04:32.000' },
+            { storeId: 106, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1090603 SELECT ECO VERGUEIRO', cnpj: '26563652009346', flgAtivo: 'N', updatedAt: '2025-05-20 00:00:00.000' },
+            { storeId: 214, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1095518 SELECT ITAHYE', cnpj: '26563652021710', flgAtivo: 'N', updatedAt: '2026-03-12 13:05:11.000' },
+            { storeId: 67, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1088725 SELECT JARDIM SHOPPING', cnpj: '26563652003577', flgAtivo: 'N', updatedAt: '2026-03-12 13:05:51.000' },
+            { storeId: 55, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1087816 SELECT COLINAS VERDES', cnpj: '26563652014773', flgAtivo: 'N', updatedAt: '2026-01-30 16:33:51.925' },
+            { storeId: 42, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1087435 SELECT ESTONIA 4', cnpj: '26563652003062', flgAtivo: 'N', updatedAt: '2026-03-12 13:08:11.000' },
+            { storeId: 46, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1087466 SELECT TOA TOA', cnpj: '26563652003658', flgAtivo: 'N', updatedAt: '2026-01-30 16:33:51.925' },
+            { storeId: 187, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.', name: '1094871 DARK STORE CONSOLACAO', cnpj: '26563652020749', flgAtivo: 'N', updatedAt: '2025-03-28 00:00:00.000' },
+            { storeId: 5, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.', name: '1055094 SELECT TRE FRATELLI', cnpj: '26563652020404', flgAtivo: 'N', updatedAt: '2025-07-14 00:00:00.000' },
+            { storeId: 634, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.', name: '1114887 OXXO SILVIA', cnpj: '0', flgAtivo: 'N', updatedAt: '2025-07-15 14:37:18.000' },
+            { storeId: 603, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.', name: '1107198 OXXO TANQUEJAPAO', cnpj: '', flgAtivo: 'N', updatedAt: '2025-02-26 00:00:00.000' },
+            { storeId: 44, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1087454 SELECT JORDANOPOLIS', cnpj: '26563652003739', flgAtivo: 'N', updatedAt: '2026-09-25 21:35:53.000' },
+            { storeId: 27, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1086365 SELECT VM RODRIGUES', cnpj: '26563652001876', flgAtivo: 'N', updatedAt: '2025-05-20 00:00:00.000' },
+            { storeId: 50, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1087725 SELECT ESTONIA 2', cnpj: '43447044000410', flgAtivo: 'N', updatedAt: '2026-01-30 16:33:51.925' },
+            { storeId: 177, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.', name: '1094475 SELECT CARDEAL', cnpj: '26563652017799', flgAtivo: 'N', updatedAt: '2025-03-28 00:00:00.000' },
+            { storeId: 556, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.', name: '1106546 OXXO MARQUESA REAL', cnpj: '', flgAtivo: 'N', updatedAt: '2025-02-26 00:00:00.000' },
+            { storeId: 43, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1087449 SELECT MARINA', cnpj: '26563652003305', flgAtivo: 'N', updatedAt: '2026-01-30 16:33:51.925' },
+            { storeId: 732, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.', name: '1112732 OXXO GENERAL MARTINS', cnpj: '09344301000107', flgAtivo: 'N', updatedAt: '2025-10-17 08:17:22.000' },
+            { storeId: 34, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1086742 SELECT ESTONIA 1', cnpj: '26563652003143', flgAtivo: 'N', updatedAt: '2026-03-12 13:08:01.000' },
+            { storeId: 473, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.', name: '1103783 OXXO FAUSTOLO', cnpj: '26563652049216', flgAtivo: 'N', updatedAt: '2025-04-17 00:00:00.000' },
+            { storeId: 184, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1094817 DARK STORE ARTESIANA', cnpj: '26563652020234', flgAtivo: 'N', updatedAt: '2025-03-28 00:00:00.000' },
+            { storeId: 133, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.', name: '1093509 SELECT PET A1', cnpj: '26563652019813', flgAtivo: 'N', updatedAt: '2026-05-27 11:17:47.000' },
+            { storeId: 459, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1104105 SELECT NOVA PROGRESSO', cnpj: '26563652047191', flgAtivo: 'N', updatedAt: '2026-03-12 13:08:40.000' },
+            { storeId: 36, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1086745 SELECT VOLPE HV SANTO ANTON', cnpj: '26563652002503', flgAtivo: 'N', updatedAt: '2026-01-30 16:33:51.925' },
+            { storeId: 52, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1087739 SELECT ESTONIA 5', cnpj: '26563652004891', flgAtivo: 'N', updatedAt: '2026-03-12 13:08:20.000' },
+            { storeId: 63, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1088286 SELECT CANTINHO DO CEU', cnpj: '26563652006169', flgAtivo: 'N', updatedAt: '2026-01-30 16:33:51.925' },
+            { storeId: 35, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1086744 SELECT MURAKI', cnpj: '26563652004700', flgAtivo: 'N', updatedAt: '2026-01-30 16:33:51.925' },
+            { storeId: 61, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1088270 SELECT GRANDE SP', cnpj: '26563652009931', flgAtivo: 'N', updatedAt: '2026-03-12 13:08:30.000' },
+            { storeId: 60, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1088249 SELECT PORTAL DO PARQUE', cnpj: '26563652006320', flgAtivo: 'N', updatedAt: '2026-03-12 13:06:11.000' },
+            { storeId: 83, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1089538 SELECT REDE N', cnpj: '26563652009699', flgAtivo: 'N', updatedAt: '2026-03-12 13:07:31.000' },
+            { storeId: 111, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1092188 SELECT MALTA 07', cnpj: '26563652010514', flgAtivo: 'N', updatedAt: '2026-01-30 16:33:51.925' },
+            { storeId: 94, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1090046 SELECT AZZOLINI', cnpj: '26563652005510', flgAtivo: 'N', updatedAt: '2025-05-20 00:00:00.000' },
+            { storeId: 7, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.', name: '1085528 SELECT LINC SOROCABA', cnpj: '02089358000168', flgAtivo: 'N', updatedAt: '2024-08-21 00:00:00.000' },
+            { storeId: 153, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1093943 SELECT ITALIANOS', cnpj: '26563652016121', flgAtivo: 'N', updatedAt: '2026-03-12 13:05:31.000' },
+            { storeId: 245, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1096606 DARK STORE LUZITANIA', cnpj: '26563652024493', flgAtivo: 'N', updatedAt: '2025-03-28 00:00:00.000' },
+            { storeId: 134, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1093516 SELECT REIVILO', cnpj: '26563652014854', flgAtivo: 'N', updatedAt: '2025-05-20 00:00:00.000' },
+            { storeId: 490, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.', name: '1105084 OXXO ALPINA', cnpj: '', flgAtivo: 'N', updatedAt: '2023-10-31 00:00:00.000' },
+            { storeId: 337, company: '', name: '', cnpj: '', flgAtivo: 'N', updatedAt: '2023-01-18 00:00:00.000' },
+            { storeId: 53, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1087809 SELECT LUMA', cnpj: '26563652006401', flgAtivo: 'N', updatedAt: '2026-03-12 13:06:41.000' },
+            { storeId: 120, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1092582 SELECT RECREIO OURO', cnpj: '26563652008889', flgAtivo: 'N', updatedAt: '2026-03-12 13:06:51.000' },
+            { storeId: 95, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1090047 SELECT AVATAR', cnpj: '26563652013882', flgAtivo: 'N', updatedAt: '2026-01-30 16:33:51.925' },
+            { storeId: 169, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.', name: '1094376 SELECT INVICTO', cnpj: '26563652015079', flgAtivo: 'N', updatedAt: '2026-07-13 11:31:36.000' },
+            { storeId: 601, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.', name: '1107168 OXXO GUAIBE', cnpj: '11111111111111', flgAtivo: 'N', updatedAt: '2025-09-25 10:24:38.000' },
+            { storeId: 412, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.', name: '1101936 OXXO OPALA', cnpj: '00000000000000', flgAtivo: 'N', updatedAt: '2024-04-23 00:00:00.000' },
+            { storeId: 13, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1085718 SELECT A6', cnpj: '26563652000470', flgAtivo: 'N', updatedAt: '2025-05-20 00:00:00.000' },
+            { storeId: 28, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1086366 SELECT VARZEA PAULISTA', cnpj: '26563652001957', flgAtivo: 'N', updatedAt: '2025-07-14 00:00:00.000' },
+            { storeId: 91, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1089871 SELECT MARQUES DE POMBAL', cnpj: '26563652007300', flgAtivo: 'N', updatedAt: '2025-05-20 00:00:00.000' },
+            { storeId: 49, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1087714 SELECT HELENA HYAKOYA', cnpj: '26563652005006', flgAtivo: 'N', updatedAt: '2025-05-20 00:00:00.000' },
+            { storeId: 8, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1085654 SELECT PROGRESSO', cnpj: '26563652001019', flgAtivo: 'N', updatedAt: '2025-05-20 00:00:00.000' },
+            { storeId: 554, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.', name: '1106533 OXXO FELIXBRAS', cnpj: '', flgAtivo: 'N', updatedAt: '2024-06-17 00:00:00.000' },
+            { storeId: 17, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1085864 SELECT GRUMARI', cnpj: '26563652001361', flgAtivo: 'N', updatedAt: '2026-01-30 16:33:51.925' },
+            { storeId: 30, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1086555 SELECT PONTE SECA', cnpj: '26563652002414', flgAtivo: 'N', updatedAt: '2026-01-30 16:33:51.925' },
+            { storeId: 32, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1086562 SELECT EMIGRANTES', cnpj: '26563652008617', flgAtivo: 'N', updatedAt: '2026-01-30 16:33:51.925' },
+            { storeId: 4, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1049279 SELECT JAU', cnpj: '26563652003496', flgAtivo: 'N', updatedAt: '2026-03-12 13:06:01.000' },
+            { storeId: 6, company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA', name: '1061701 SELECT VO JOAO', cnpj: '26563652000209', flgAtivo: 'N', updatedAt: '2026-06-08 11:58:25.000' }
+        ];
+
+        // Estado Global da Aplicação
         let recordsList = [];
+        let tabLojaMap = new Map();
+        TAB_LOJA_INICIAL.forEach(item => tabLojaMap.set(item.storeId, { ...item }));
+
+        let activeMainTab = 'ACTIVE'; // 'ACTIVE' ou 'INACTIVE'
+        let inactiveSearchQuery = '';
         let dataSourceLabel = 'Base Zerada (0)';
         let filters = {
             status: 'ALL',
@@ -591,9 +778,9 @@
         let libVersionChartInstance = null;
 
         // =========================================================================
-        // PARSER DE LINHAS (Suporta Tabulação e Espaços Múltiplos)
+        // PARSER DA TAB_LOJA (SELECT: Loja, Razão Social, Nome, CNPJ, flg_ativo, Data)
         // =========================================================================
-        function parseRawLines(rawText) {
+        function parseTabLojaLines(rawText) {
             if (!rawText || typeof rawText !== 'string') return [];
             const lines = rawText.split(/\r?\n/);
             const parsed = [];
@@ -602,90 +789,72 @@
                 const trimmed = line.trim();
                 if (!trimmed) continue;
 
-                // Divide por TAB ou 2+ espaços
-                let cols = trimmed.includes('\t')
+                const cols = trimmed.includes('\t')
                     ? trimmed.split('\t').map(c => c.trim())
                     : trimmed.split(/\s{2,}/).map(c => c.trim());
-
-                // Fallback caso venha separado por espaço simples
-                if (cols.length < 5) {
-                    const tokens = trimmed.split(/\s+/);
-                    const storeNum = parseInt(tokens[0], 10);
-                    if (isNaN(storeNum)) continue;
-
-                    const pdvIdx = tokens.findIndex((t, idx) => idx > 0 && /^\d{1,2}$/.test(t));
-                    if (pdvIdx !== -1 && tokens.length >= pdvIdx + 5) {
-                        cols = [
-                            tokens[0],
-                            tokens.slice(1, pdvIdx).join(' '),
-                            tokens[pdvIdx],
-                            tokens[pdvIdx + 1],
-                            tokens[pdvIdx + 2],
-                            tokens[pdvIdx + 3],
-                            tokens[pdvIdx + 4],
-                            tokens.slice(pdvIdx + 5).join(' ')
-                        ];
-                    }
-                }
 
                 const storeId = parseInt(cols[0], 10);
                 if (isNaN(storeId)) continue;
 
-                // Detecta coluna do PDV (1, 2, etc.)
-                let pdv = '1';
-                let offset = 0;
-                if (cols[2] && /^\d{1,2}$/.test(cols[2])) {
-                    pdv = String(parseInt(cols[2], 10));
-                    offset = 0;
-                } else if (cols[1] && /^\d{1,2}$/.test(cols[1])) {
-                    pdv = String(parseInt(cols[1], 10));
-                    offset = -1;
-                }
+                let flgIdx = cols.findIndex((c, i) => i >= 2 && (c.toUpperCase() === 'S' || c.toUpperCase() === 'N'));
+                if (flgIdx === -1) continue;
 
-                const company = offset === 0 ? (cols[1] || 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.') : 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.';
-                const systemVersion = cols[3 + offset] || '-';
-                const libVersion = cols[4 + offset] || '-';
-                const interfacePdv = cols[5 + offset] || '-';
-                const modulePhp = cols[6 + offset] || '-';
-                const rawPending = cols[7 + offset] || '';
+                const flgAtivo = cols[flgIdx].toUpperCase();
+                const company = cols[1] || '';
+                const name = cols[2] || '';
+                const cnpj = flgIdx > 3 ? (cols[3] || '') : '';
+                const updatedAt = cols[flgIdx + 1] || '';
 
-                const pendingTags = rawPending
-                    .split('|')
-                    .map(t => t.trim())
-                    .filter(Boolean);
-
-                parsed.push({
-                    key: `${storeId}-${pdv}`,
-                    storeId,
-                    pdv,
-                    company,
-                    systemVersion,
-                    libVersion,
-                    interfacePdv,
-                    modulePhp,
-                    pendingTags
-                });
+                parsed.push({ storeId, company, name, cnpj, flgAtivo, updatedAt });
             }
             return parsed;
+        }
+
+        function isStoreInactive(storeId) {
+            const info = tabLojaMap.get(storeId);
+            return info && info.flgAtivo === 'N';
+        }
+
+        function getInactiveStoresList() {
+            return Array.from(tabLojaMap.values())
+                .filter(item => item.flgAtivo === 'N')
+                .sort((a, b) => a.storeId - b.storeId);
         }
 
         // =========================================================================
         // MOTOR DE PROCESSAMENTO E TRANSIÇÃO DE STATUS (CHAVE LOJA + PDV)
         // =========================================================================
-        function applyBatchData(existingRecords, libsText, codfonText, pendingText) {
+        function applyBatchData(existingRecords, libsText, codfonText, pendingText, tabLojaText = '') {
+            let tabLojaUpdated = 0;
+            if (tabLojaText && tabLojaText.trim()) {
+                const parsedTab = parseTabLojaLines(tabLojaText);
+                for (const item of parsedTab) {
+                    tabLojaMap.set(item.storeId, item);
+                    tabLojaUpdated++;
+                }
+            }
+
             const map = new Map();
             existingRecords.forEach(item => {
-                map.set(item.key, { ...item });
+                // Remove da fila ativa qualquer loja que agora esteja marcada como INATIVA
+                if (!isStoreInactive(item.storeId)) {
+                    map.set(item.key, { ...item });
+                }
             });
 
             let addedCount = 0;
             let promotedCount = 0;
             let ignoredDuplicates = 0;
+            let ignoredInactive = 0;
 
-            // 1. Processa Pendentes Gerais (Adiciona somente se Loja+PDV ainda não existir)
+            // 1. Processa Pendentes Gerais (Adiciona somente se ATIVA e Loja+PDV ainda não existir)
             const pendingParsed = parseRawLines(pendingText);
             const seenPendingInBatch = new Set();
             for (const row of pendingParsed) {
+                if (isStoreInactive(row.storeId)) {
+                    ignoredInactive++;
+                    continue;
+                }
                 if (seenPendingInBatch.has(row.key)) {
                     ignoredDuplicates++;
                     continue;
@@ -704,10 +873,14 @@
                 }
             }
 
-            // 2. Processa Libs Atualizadas (Promove Pendente -> Em Andamento ou cria como Lib OK)
+            // 2. Processa Libs Atualizadas (Ignora INATIVAS; promove Pendente -> Em Andamento)
             const libsParsed = parseRawLines(libsText);
             const seenLibsInBatch = new Set();
             for (const row of libsParsed) {
+                if (isStoreInactive(row.storeId)) {
+                    ignoredInactive++;
+                    continue;
+                }
                 if (seenLibsInBatch.has(row.key)) {
                     ignoredDuplicates++;
                     continue;
@@ -730,15 +903,18 @@
                     });
                     promotedCount++;
                 } else {
-                    // Já estava em Lib OK ou Concluída -> ignora repetição
                     ignoredDuplicates++;
                 }
             }
 
-            // 3. Processa Codfon & Módulo OK (Promove Pendente / Lib OK -> Concluída 100% OK)
+            // 3. Processa Codfon & Módulo OK (Ignora INATIVAS; promove -> Concluída 100% OK)
             const codfonParsed = parseRawLines(codfonText);
             const seenCodfonInBatch = new Set();
             for (const row of codfonParsed) {
+                if (isStoreInactive(row.storeId)) {
+                    ignoredInactive++;
+                    continue;
+                }
                 if (seenCodfonInBatch.has(row.key)) {
                     ignoredDuplicates++;
                     continue;
@@ -761,7 +937,6 @@
                     });
                     promotedCount++;
                 } else {
-                    // Já estava Concluída -> ignora repetição
                     ignoredDuplicates++;
                 }
             }
@@ -770,7 +945,9 @@
                 records: Array.from(map.values()),
                 addedCount,
                 promotedCount,
-                ignoredDuplicates
+                ignoredDuplicates,
+                ignoredInactive,
+                tabLojaUpdated
             };
         }
 
@@ -781,7 +958,8 @@
             try {
                 const payload = {
                     updatedAt: new Date().toLocaleString('pt-BR'),
-                    records: recordsList
+                    records: recordsList,
+                    tabLoja: Array.from(tabLojaMap.values())
                 };
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
             } catch (e) {
@@ -806,7 +984,11 @@
                 if (!response.ok) return false;
                 const data = await response.json();
                 if (data && Array.isArray(data.records)) {
-                    recordsList = data.records;
+                    recordsList = data.records.filter(r => !isStoreInactive(r.storeId));
+                    if (Array.isArray(data.tabLoja) && data.tabLoja.length > 0) {
+                        data.tabLoja.forEach(item => tabLojaMap.set(item.storeId, item));
+                        recordsList = recordsList.filter(r => !isStoreInactive(r.storeId));
+                    }
                     saveToLocalStorage();
                     updateHeaderMetadata(
                         `Sincronizado via GitHub (dados.json) em ${data.updatedAt || new Date().toLocaleString('pt-BR')}`,
@@ -868,387 +1050,107 @@
         }
 
         // =========================================================================
-        // RENDERIZAÇÃO DE KPIs, GRÁFICOS E TABELA
+        // RENDERIZAÇÃO DE KPIs, GRÁFICOS, TABELA ATIVA E ABA INATIVAS
         // =========================================================================
         function renderAll() {
             renderKPIsAndProgress();
             renderCharts();
             renderTable();
+            renderInactiveTable();
         }
 
-        function renderKPIsAndProgress() {
-            const pdvFilter = filters.pdv;
-            const scoped = pdvFilter === 'ALL'
-                ? recordsList
-                : recordsList.filter(r => r.pdv === pdvFilter);
+        function renderInactiveTable() {
+            const allInactive = getInactiveStoresList();
+            const badge = document.getElementById('inactiveTabBadge');
+            const headerCount = document.getElementById('inactiveHeaderCount');
+            const kpiCount = document.getElementById('kpiInactiveCount');
+            if (badge) badge.textContent = allInactive.length;
+            if (headerCount) headerCount.textContent = allInactive.length;
+            if (kpiCount) kpiCount.textContent = allInactive.length;
 
-            const total = scoped.length;
-            const complete = scoped.filter(r => r.status === 'COMPLETE').length;
-            const inProgress = scoped.filter(r => r.status === 'IN_PROGRESS').length;
-            const pending = scoped.filter(r => r.status === 'PENDING').length;
-
-            const pctComplete = total > 0 ? ((complete / total) * 100) : 0;
-            const pctInProgress = total > 0 ? ((inProgress / total) * 100) : 0;
-            const pctPending = total > 0 ? ((pending / total) * 100) : 0;
-
-            document.getElementById('progressScopeLabel').textContent =
-                pdvFilter === 'ALL' ? 'Todos os PDVs' : `PDV 0${pdvFilter}`;
-            document.getElementById('progressPercentage').textContent = `${pctComplete.toFixed(1)}%`;
-            document.getElementById('progressFraction').textContent = `${complete} de ${total} PDVs concluídos`;
-
-            document.getElementById('progressBarComplete').style.width = `${pctComplete}%`;
-            document.getElementById('progressBarInProgress').style.width = `${pctInProgress}%`;
-            document.getElementById('progressBarPending').style.width = `${pctPending}%`;
-
-            const pdv1Total = recordsList.filter(r => r.pdv === '1').length;
-            const pdv2Total = recordsList.filter(r => r.pdv === '2').length;
-            document.getElementById('pdvSplitSummary').textContent = `PDV 01: ${pdv1Total} • PDV 02: ${pdv2Total}`;
-
-            document.getElementById('kpiTotalPdvs').textContent = total;
-            document.getElementById('kpiTotalSubtitle').textContent = `${pdv1Total} PDV 01 + ${pdv2Total} PDV 02`;
-
-            document.getElementById('kpiCompleteCount').textContent = complete;
-            document.getElementById('kpiCompletePct').textContent = `${pctComplete.toFixed(1)}%`;
-
-            document.getElementById('kpiInProgressCount').textContent = inProgress;
-            document.getElementById('kpiInProgressPct').textContent = `${pctInProgress.toFixed(1)}%`;
-
-            document.getElementById('kpiPendingCount').textContent = pending;
-            document.getElementById('kpiPendingPct').textContent = `${pctPending.toFixed(1)}%`;
-
-            // Atualiza contadores dos botões de filtro
-            const pills = document.querySelectorAll('.status-pill');
-            pills.forEach(btn => {
-                const st = btn.getAttribute('data-status');
-                if (st === 'ALL') btn.textContent = `Todos (${total})`;
-                if (st === 'COMPLETE') btn.textContent = `Concluída (${complete})`;
-                if (st === 'IN_PROGRESS') btn.textContent = `Em Andamento (${inProgress})`;
-                if (st === 'PENDING') btn.textContent = `Pendente Geral (${pending})`;
+            const q = (inactiveSearchQuery || '').trim().toLowerCase();
+            const filtered = allInactive.filter(item => {
+                if (!q) return true;
+                return String(item.storeId).includes(q)
+                    || (item.name || '').toLowerCase().includes(q)
+                    || (item.cnpj || '').toLowerCase().includes(q)
+                    || (item.company || '').toLowerCase().includes(q);
             });
 
-            document.getElementById('chartStatusBadge').textContent = `${total} PDVs`;
-        }
+            const infoEl = document.getElementById('inactiveTableCountInfo');
+            if (infoEl) infoEl.textContent = `Exibindo ${filtered.length} de ${allInactive.length} lojas inativas`;
 
-        function renderCharts() {
-            const pdvFilter = filters.pdv;
-            const scoped = pdvFilter === 'ALL'
-                ? recordsList
-                : recordsList.filter(r => r.pdv === pdvFilter);
-
-            const complete = scoped.filter(r => r.status === 'COMPLETE').length;
-            const inProgress = scoped.filter(r => r.status === 'IN_PROGRESS').length;
-            const pending = scoped.filter(r => r.status === 'PENDING').length;
-
-            // Gráfico 1: Rosca (Distribuição por Status)
-            const ctxStatus = document.getElementById('statusChart').getContext('2d');
-            if (statusChartInstance) statusChartInstance.destroy();
-
-            const hasData = scoped.length > 0;
-            statusChartInstance = new Chart(ctxStatus, {
-                type: 'doughnut',
-                data: {
-                    labels: hasData
-                        ? ['Concluídas (100% OK)', 'Em Andamento (Lib OK)', 'Pendentes Gerais']
-                        : ['Sem dados carregados'],
-                    datasets: [{
-                        data: hasData ? [complete, inProgress, pending] : [1],
-                        backgroundColor: hasData ? ['#10b981', '#3b82f6', '#f59e0b'] : ['#e2e8f0'],
-                        borderWidth: 2,
-                        borderColor: '#ffffff'
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: '66%',
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: { boxWidth: 12, font: { size: 11, family: 'Inter' } }
-                        },
-                        tooltip: {
-                            enabled: hasData
-                        }
-                    }
-                }
-            });
-
-            // Gráfico 2: Barras (Distribuição por Versão de Lib)
-            const libCounts = {};
-            scoped.forEach(item => {
-                const lib = item.libVersion || 'Desconhecida';
-                libCounts[lib] = (libCounts[lib] || 0) + 1;
-            });
-
-            const sortedLibs = Object.entries(libCounts)
-                .sort((a, b) => b[1] - a[1])
-                .slice(0, 8);
-
-            const ctxLib = document.getElementById('libVersionChart').getContext('2d');
-            if (libVersionChartInstance) libVersionChartInstance.destroy();
-
-            libVersionChartInstance = new Chart(ctxLib, {
-                type: 'bar',
-                data: {
-                    labels: sortedLibs.length > 0 ? sortedLibs.map(x => x[0]) : ['Nenhuma Lib'],
-                    datasets: [{
-                        label: 'Qtd. PDVs',
-                        data: sortedLibs.length > 0 ? sortedLibs.map(x => x[1]) : [0],
-                        backgroundColor: sortedLibs.map(([libName]) =>
-                            libName.includes('161') ? '#10b981' : '#E30613'
-                        ),
-                        borderRadius: 6
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { display: false }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            ticks: { precision: 0, font: { size: 11 } },
-                            grid: { color: '#f1f5f9' }
-                        },
-                        x: {
-                            ticks: { font: { size: 10 } },
-                            grid: { display: false }
-                        }
-                    }
-                }
-            });
-        }
-
-        function renderTable() {
-            const emptyState = document.getElementById('emptyStateContainer');
-            const tableWrapper = document.getElementById('tableWrapper');
-            const tbody = document.getElementById('storesTableBody');
-
-            if (recordsList.length === 0) {
-                emptyState.classList.remove('hidden');
-                tableWrapper.classList.add('hidden');
-                document.getElementById('tableCountInfo').textContent = 'Exibindo 0 de 0 registros';
-                return;
-            }
-
-            emptyState.classList.add('hidden');
-            tableWrapper.classList.remove('hidden');
-
-            // Filtra registros
-            let filtered = recordsList.filter(item => {
-                if (filters.status !== 'ALL' && item.status !== filters.status) return false;
-                if (filters.pdv !== 'ALL' && item.pdv !== filters.pdv) return false;
-                if (filters.pendingTag !== 'ALL' && !item.pendingTags.includes(filters.pendingTag)) return false;
-                if (filters.search) {
-                    const q = filters.search.toLowerCase();
-                    const matchStore = String(item.storeId).includes(q);
-                    const matchKey = item.key.toLowerCase().includes(q);
-                    const matchLib = (item.libVersion || '').toLowerCase().includes(q);
-                    if (!matchStore && !matchKey && !matchLib) return false;
-                }
-                return true;
-            });
-
-            // Ordenação
-            filtered.sort((a, b) => {
-                let valA = a[sortConfig.key];
-                let valB = b[sortConfig.key];
-                if (typeof valA === 'string') valA = valA.toLowerCase();
-                if (typeof valB === 'string') valB = valB.toLowerCase();
-
-                if (valA < valB) return sortConfig.dir === 'asc' ? -1 : 1;
-                if (valA > valB) return sortConfig.dir === 'asc' ? 1 : -1;
-                return a.storeId - b.storeId || Number(a.pdv) - Number(b.pdv);
-            });
-
-            document.getElementById('tableCountInfo').textContent =
-                `Exibindo ${filtered.length} de ${recordsList.length} registros`;
+            const tbody = document.getElementById('inactiveTableBody');
+            if (!tbody) return;
 
             if (filtered.length === 0) {
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="8" class="py-10 text-center text-slate-500 text-xs">
-                            Nenhum PDV encontrado com os filtros atuais.
-                        </td>
-                    </tr>`;
+                tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-500 text-xs">Nenhuma loja inativa encontrada.</td></tr>`;
                 return;
             }
 
-            const rowsHtml = filtered.map(item => {
-                let statusBadge = '';
-                if (item.status === 'COMPLETE') {
-                    statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Concluída 100%</span>`;
-                } else if (item.status === 'IN_PROGRESS') {
-                    statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800 border border-blue-200">Em Andamento (Lib OK)</span>`;
-                } else {
-                    statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200">Pendente Geral</span>`;
-                }
-
-                const pdvBadge = item.pdv === '1'
-                    ? `<span class="px-2 py-0.5 rounded-md font-mono font-bold text-[11px] bg-slate-800 text-white">PDV 01</span>`
-                    : `<span class="px-2 py-0.5 rounded-md font-mono font-bold text-[11px] bg-amber-500 text-slate-900">PDV 02</span>`;
-
-                const pendingBadges = item.pendingTags.length > 0
-                    ? item.pendingTags.map(tag => `<span class="inline-block px-1.5 py-0.5 mr-1 mb-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200 font-mono text-[10px]">${tag}</span>`).join('')
-                    : `<span class="text-slate-400 italic">Nenhuma</span>`;
-
-                return `
-                    <tr class="hover:bg-slate-50/90 transition-colors">
-                        <td class="py-3 px-4 font-bold text-slate-900 font-mono">${item.storeId}</td>
-                        <td class="py-3 px-4 text-center">${pdvBadge}</td>
-                        <td class="py-3 px-4">${statusBadge}</td>
-                        <td class="py-3 px-4 font-mono text-slate-700">${item.systemVersion}</td>
-                        <td class="py-3 px-4 font-mono font-semibold ${item.libVersion.includes('161') ? 'text-emerald-700' : 'text-slate-700'}">${item.libVersion}</td>
-                        <td class="py-3 px-4 font-mono text-slate-600">${item.interfacePdv}</td>
-                        <td class="py-3 px-4 font-mono text-slate-600">${item.modulePhp}</td>
-                        <td class="py-3 px-4">${pendingBadges}</td>
-                    </tr>
-                `;
-            }).join('');
-
-            tbody.innerHTML = rowsHtml;
+            tbody.innerHTML = filtered.map(item => `
+                <tr class="hover:bg-red-50/40 transition-colors">
+                    <td class="py-3 px-4 font-bold font-mono text-slate-900">${item.storeId}</td>
+                    <td class="py-3 px-4 font-semibold text-slate-800">${item.name || '<span class="text-slate-400 italic">Sem nome</span>'}</td>
+                    <td class="py-3 px-4 text-slate-600">${item.company || '-'}</td>
+                    <td class="py-3 px-4 font-mono text-slate-600">${item.cnpj && item.cnpj !== 'NULL' ? item.cnpj : '-'}</td>
+                    <td class="py-3 px-4 text-center"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700 border border-red-200">INATIVA (N)</span></td>
+                    <td class="py-3 px-4 font-mono text-slate-500">${item.updatedAt || '-'}</td>
+                </tr>
+            `).join('');
         }
 
-        // =========================================================================
-        // NOTIFICAÇÕES TOAST & EXPORTAÇÕES (dados.json, HTML Offline, CSV)
-        // =========================================================================
-        function showToast(message, type = 'success') {
-            const container = document.getElementById('toastContainer');
-            const colors = {
-                success: 'bg-emerald-900 text-white border-emerald-700',
-                info: 'bg-slate-900 text-white border-slate-700',
-                warning: 'bg-amber-900 text-white border-amber-700'
-            };
-            const toast = document.createElement('div');
-            toast.className = `${colors[type] || colors.info} border px-4 py-3 rounded-xl shadow-xl text-xs font-medium flex items-center justify-between gap-3 transition-all`;
-            toast.innerHTML = `<span>${message}</span>`;
-            container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                setTimeout(() => toast.remove(), 300);
-            }, 4500);
-        }
-
-        function downloadFile(content, filename, mimeType) {
-            const blob = new Blob([content], { type: mimeType });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = filename;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        }
-
-        function exportGithubJson() {
-            const payload = {
-                company: 'REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.',
-                updatedAt: new Date().toLocaleString('pt-BR'),
-                totalPdvs: recordsList.length,
-                records: recordsList
-            };
-            downloadFile(JSON.stringify(payload, null, 2), 'dados.json', 'application/json;charset=utf-8;');
-            showToast('Arquivo dados.json baixado! Suba-o na mesma pasta do index.html no GitHub.', 'success');
-        }
-
-        function saveStandaloneHtml() {
-            const payload = {
-                updatedAt: new Date().toLocaleString('pt-BR'),
-                records: recordsList
-            };
-            const docClone = document.documentElement.cloneNode(true);
-            const embeddedScript = docClone.querySelector('#embedded-data-script');
-            if (embeddedScript) {
-                embeddedScript.textContent = `\n        let SAVED_STATE = ${JSON.stringify(payload)};\n    `;
-            }
-            const fullHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
-            downloadFile(fullHtml, 'index.html', 'text/html;charset=utf-8;');
-            showToast('Arquivo index.html baixado com os dados embutidos!', 'success');
-        }
-
-        function exportCsv() {
-            if (recordsList.length === 0) {
-                showToast('Não há dados para exportar em CSV.', 'warning');
+        function exportInactiveCsv() {
+            const list = getInactiveStoresList();
+            if (list.length === 0) {
+                showToast('Não há lojas inativas para exportar.', 'warning');
                 return;
             }
-            const header = ['Loja', 'PDV', 'Status', 'Versao_Sistema', 'Versao_Lib', 'Interface_PDV', 'Modulo_PHP', 'Pendencias'];
-            const lines = recordsList.map(r => {
-                const statusLabel = r.status === 'COMPLETE' ? 'Concluida' : (r.status === 'IN_PROGRESS' ? 'Em Andamento' : 'Pendente Geral');
-                return [
-                    r.storeId,
-                    r.pdv,
-                    statusLabel,
-                    r.systemVersion,
-                    r.libVersion,
-                    r.interfacePdv,
-                    r.modulePhp,
-                    `"${r.pendingTags.join(' | ')}"`
-                ].join(';');
-            });
-            const csvContent = '\uFEFF' + [header.join(';'), ...lines].join('\n');
-            downloadFile(csvContent, 'relatorio_atualizacao_lojas_oxxo.csv', 'text/csv;charset=utf-8;');
-            showToast('Relatório CSV exportado com sucesso!', 'success');
+            const header = ['Codigo_Loja', 'Nome_Fantasia', 'Razao_Social', 'CNPJ', 'Flg_Ativo', 'Data_Alteracao'];
+            const lines = list.map(r => [
+                r.storeId,
+                `"${(r.name || '').replace(/"/g, '""')}"`,
+                `"${(r.company || '').replace(/"/g, '""')}"`,
+                r.cnpj || '',
+                'N',
+                r.updatedAt || ''
+            ].join(';'));
+            downloadFile('\uFEFF' + [header.join(';'), ...lines].join('\n'), 'lojas_inativas_oxxo.csv', 'text/csv;charset=utf-8;');
+            showToast('Relatório de lojas inativas exportado em CSV!', 'success');
         }
 
-        // =========================================================================
-        // CONTROLE DE MODAIS E EVENTOS DA INTERFACE
-        // =========================================================================
-        function openModal(id) {
-            const el = document.getElementById(id);
-            if (!el) return;
-            el.classList.remove('hidden');
-            el.classList.add('flex');
+        function switchMainTab(tab) {
+            activeMainTab = tab;
+            const activeView = document.getElementById('viewActiveDashboard');
+            const inactiveView = document.getElementById('viewInactiveStores');
+            const activeBtn = document.getElementById('mainTabActiveBtn');
+            const inactiveBtn = document.getElementById('mainTabInactiveBtn');
+
+            if (tab === 'ACTIVE') {
+                activeView.classList.remove('hidden');
+                inactiveView.classList.add('hidden');
+                activeBtn.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm transition-all cursor-pointer';
+                inactiveBtn.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-red-50 hover:text-red-700 transition-all cursor-pointer';
+            } else {
+                activeView.classList.add('hidden');
+                inactiveView.classList.remove('hidden');
+                activeBtn.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all cursor-pointer';
+                inactiveBtn.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-red-600 text-white shadow-sm transition-all cursor-pointer';
+            }
         }
-
-        function closeModal(id) {
-            const el = document.getElementById(id);
-            if (!el) return;
-            el.classList.add('hidden');
-            el.classList.remove('flex');
-        }
-
-        function switchImportTab(tabName) {
-            document.querySelectorAll('.import-tab-btn').forEach(btn => {
-                const isSelected = btn.getAttribute('data-tab') === tabName;
-                btn.className = isSelected
-                    ? 'import-tab-btn flex items-center gap-2.5 p-3 rounded-xl border-2 border-blue-600 bg-blue-50/70 text-left transition-all cursor-pointer'
-                    : 'import-tab-btn flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left transition-all cursor-pointer';
-            });
-
-            document.querySelectorAll('.import-tab-panel').forEach(panel => {
-                panel.classList.add('hidden');
-            });
-            const activePanel = document.getElementById(`tabPanel${tabName}`);
-            if (activePanel) activePanel.classList.remove('hidden');
-        }
-
         function updateModalLineCounter() {
             const cLibs = parseRawLines(document.getElementById('inputLibs').value).length;
             const cCodfon = parseRawLines(document.getElementById('inputCodfon').value).length;
             const cPending = parseRawLines(document.getElementById('inputPending').value).length;
-            const total = cLibs + cCodfon + cPending;
+            const cTabLoja = parseTabLojaLines(document.getElementById('inputTabLoja').value).length;
+            const total = cLibs + cCodfon + cPending + cTabLoja;
 
             const badge = document.getElementById('modalFilledBadge');
             if (total === 0) {
                 badge.textContent = 'Nenhuma linha detectada ainda';
             } else {
-                badge.textContent = `Detectadas: ${cLibs} Libs • ${cCodfon} Codfon/Mód. • ${cPending} Pendentes`;
+                badge.textContent = `Detectadas: ${cLibs} Libs • ${cCodfon} Codfon • ${cPending} Pendentes • ${cTabLoja} TAB_LOJA`;
             }
-        }
-
-        function setStatusFilter(newStatus) {
-            filters.status = newStatus;
-            document.querySelectorAll('.status-pill').forEach(btn => {
-                const isSelected = btn.getAttribute('data-status') === newStatus;
-                btn.className = isSelected
-                    ? 'status-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white shadow-sm transition-all cursor-pointer'
-                    : 'status-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all cursor-pointer';
-            });
-            renderTable();
         }
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -1267,22 +1169,33 @@
             });
 
             // Contadores ao digitar/colar nos textareas
-            ['inputLibs', 'inputCodfon', 'inputPending'].forEach(id => {
+            ['inputLibs', 'inputCodfon', 'inputPending', 'inputTabLoja'].forEach(id => {
                 document.getElementById(id).addEventListener('input', updateModalLineCounter);
             });
+
+            // Navegação entre Aba Ativas e Aba Inativas
+            document.getElementById('mainTabActiveBtn').addEventListener('click', () => switchMainTab('ACTIVE'));
+            document.getElementById('mainTabInactiveBtn').addEventListener('click', () => switchMainTab('INACTIVE'));
+            document.getElementById('kpiCardInactiveInfo').addEventListener('click', () => switchMainTab('INACTIVE'));
+            document.getElementById('inactiveSearchInput').addEventListener('input', (e) => {
+                inactiveSearchQuery = e.target.value;
+                renderInactiveTable();
+            });
+            document.getElementById('btnExportInactiveCsv').addEventListener('click', exportInactiveCsv);
 
             // Processar Importação
             document.getElementById('btnProcessImport').addEventListener('click', () => {
                 const libsVal = document.getElementById('inputLibs').value;
                 const codfonVal = document.getElementById('inputCodfon').value;
                 const pendingVal = document.getElementById('inputPending').value;
+                const tabLojaVal = document.getElementById('inputTabLoja').value;
 
-                if (!libsVal.trim() && !codfonVal.trim() && !pendingVal.trim()) {
+                if (!libsVal.trim() && !codfonVal.trim() && !pendingVal.trim() && !tabLojaVal.trim()) {
                     showToast('Cole pelo menos uma lista antes de processar.', 'warning');
                     return;
                 }
 
-                const result = applyBatchData(recordsList, libsVal, codfonVal, pendingVal);
+                const result = applyBatchData(recordsList, libsVal, codfonVal, pendingVal, tabLojaVal);
                 recordsList = result.records;
                 SAVED_STATE = null;
                 saveToLocalStorage();
@@ -1294,12 +1207,15 @@
                 document.getElementById('inputLibs').value = '';
                 document.getElementById('inputCodfon').value = '';
                 document.getElementById('inputPending').value = '';
+                document.getElementById('inputTabLoja').value = '';
                 updateModalLineCounter();
                 closeModal('importModal');
 
                 renderAll();
+                const inativasMsg = result.ignoredInactive > 0 ? `, ${result.ignoredInactive} lojas inativas ignoradas` : '';
+                const tabMsg = result.tabLojaUpdated > 0 ? `, ${result.tabLojaUpdated} cadastros TAB_LOJA` : '';
                 showToast(
-                    `Concluído! +${result.addedCount} novos PDVs, ${result.promotedCount} atualizados, ${result.ignoredDuplicates} repetidos ignorados.`,
+                    `Concluído! +${result.addedCount} novos PDVs, ${result.promotedCount} atualizados, ${result.ignoredDuplicates} repetidos${inativasMsg}${tabMsg}.`,
                     'success'
                 );
             });
