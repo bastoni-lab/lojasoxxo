@@ -10,39 +10,21 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
-        try {
-            if (typeof tailwind !== 'undefined') {
-                tailwind.config = {
-                    theme: {
-                        extend: {
-                            fontFamily: {
-                                sans: ['Inter', 'system-ui', 'sans-serif'],
-                            }
-                        }
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
                     }
-                };
+                }
             }
-        } catch (e) {
-            console.warn('Tailwind config fallback:', e);
         }
     </script>
-    <style>
-        /* Fallback seguro de layout caso o CDN do Tailwind falhe */
-        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; margin: 0; background: #f8fafc; color: #1e293b; }
-        .hidden { display: none !important; }
-        .flex { display: flex; }
-        .items-center { align-items: center; }
-        .justify-center { justify-content: center; }
-        .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); z-index: 9999; padding: 1rem; overflow-y: auto; }
-    </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
-    <!-- Input oculto para Importar JSON -->
-    <input id="inputImportJsonFile" type="file" accept=".json,application/json" class="hidden" onchange="window.handleImportJsonFile(event)">
-
     <!-- Cabeçalho Principal -->
-    <header class="bg-[#0F172A] text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+    <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
                 <!-- Identidade OXXO & Título -->
@@ -66,38 +48,38 @@
                     </div>
                 </div>
 
-                <!-- Botões de Ação no Topo -->
+                <!-- Botões de Ação -->
                 <div class="flex flex-wrap items-center gap-2">
-                    <button id="btnOpenImportModal" type="button" onclick="window.abrirModalAlimentar()" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs px-3.5 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
+                    <button id="btnOpenImportModal" type="button" onclick="window.openModal('importModal')" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs px-3.5 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
                         </svg>
                         <span>Alimentar / Atualizar Dados</span>
                     </button>
 
-                    <button id="btnImportJson" type="button" onclick="window.triggerImportarJSON()" title="Carrega um arquivo dados.json salvo anteriormente no seu computador" class="inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-3.5 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
-                        </svg>
-                        <span>Importar JSON</span>
-                    </button>
-
-                    <button id="btnExportJson" type="button" onclick="window.exportarDadosJSON()" title="Baixa o arquivo dados.json para subir no repositório do GitHub Pages" class="inline-flex items-center gap-1.5 bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs px-3.5 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
+                    <button id="btnExportJson" type="button" title="Baixa o arquivo dados.json para subir no repositório do GitHub Pages" class="inline-flex items-center gap-1.5 bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs px-3.5 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                         </svg>
-                        <span>Exportar dados.json</span>
+                        <span>Exportar dados.json (GitHub)</span>
                     </button>
 
-                    <button id="btnExportCsv" type="button" onclick="window.exportarCSVAtivas()" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs px-3 py-2.5 rounded-xl border border-slate-700 transition-all cursor-pointer">
+                    <button id="btnExportCsv" type="button" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs px-3 py-2.5 rounded-xl border border-slate-700 transition-all cursor-pointer">
                         <span>Exportar CSV</span>
                     </button>
 
-                    <button id="btnSaveHtml" type="button" onclick="window.salvarHTMLOffline()" title="Salva uma cópia offline deste HTML já com os dados atuais embutidos" class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-xs px-3 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
+                    <button id="btnSaveHtml" type="button" title="Salva uma cópia offline deste HTML já com os dados atuais embutidos" class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-xs px-3 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
                         <span>Salvar HTML</span>
                     </button>
 
-                    <button id="btnResetAll" type="button" onclick="window.abrirModalReset()" title="Apaga todos os dados salvos (protegido por senha)" class="inline-flex items-center gap-1.5 bg-[#DC2626]/20 hover:bg-[#DC2626] text-red-300 hover:text-white font-semibold text-xs px-3 py-2.5 rounded-xl border border-red-500/40 transition-all cursor-pointer">
+                    <button id="btnOpenGithubGuide" type="button" onclick="window.openModal('githubGuideModal')" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-[#FACC15] font-semibold text-xs px-3 py-2.5 rounded-xl border border-slate-700 transition-all cursor-pointer">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                        </svg>
+                        <span>Guia GitHub</span>
+                    </button>
+
+                    <button id="btnResetAll" type="button" title="Apaga todos os dados salvos no navegador e zera o painel (protegido por senha)" class="inline-flex items-center gap-1.5 bg-[#DC2626]/20 hover:bg-[#DC2626] text-red-300 hover:text-white font-semibold text-xs px-3 py-2.5 rounded-xl border border-red-500/40 transition-all cursor-pointer">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
                         </svg>
@@ -111,20 +93,22 @@
     <!-- Conteúdo Principal -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-        <!-- Navegação entre Abas Principais -->
+        <!-- Navegação Principal entre Abas: Ativas vs Inativas -->
         <nav class="flex flex-wrap items-center gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm w-fit">
-            <button id="mainTabActiveBtn" type="button" onclick="window.switchMainTab('ACTIVE')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#0F172A] text-white shadow-sm transition-all cursor-pointer">
+            <button id="mainTabActiveBtn" type="button" onclick="window.switchMainTab('ACTIVE')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm transition-all cursor-pointer">
                 <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                 <span>Painel de Atualização (Somente Ativas)</span>
             </button>
             <button id="mainTabInactiveBtn" type="button" onclick="window.switchMainTab('INACTIVE')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-red-50 hover:text-red-700 transition-all cursor-pointer">
                 <span class="w-2 h-2 rounded-full bg-[#DC2626]"></span>
-                <span>Lojas Inativas (flg_ativo = 'N')</span>
+                <span>Lojas Inativas (flg_ativo = N)</span>
                 <span id="inactiveTabBadge" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-red-100 text-red-700 border border-red-200">0</span>
             </button>
         </nav>
 
-        <!-- ABA 1: PAINEL DE ATUALIZAÇÃO (SOMENTE ATIVAS) -->
+        <!-- ================================================================ -->
+        <!-- ABA 1: PAINEL DE ATUALIZAÇÃO (SOMENTE ATIVAS)                    -->
+        <!-- ================================================================ -->
         <div id="viewActiveDashboard" class="space-y-6">
 
             <!-- Barra de Progresso Geral -->
@@ -135,33 +119,33 @@
                             <span class="w-2.5 h-2.5 rounded-full bg-[#DC2626] inline-block"></span>
                             Progresso Consolidado da Rede (<span id="progressScopeLabel">Todos os PDVs</span>)
                         </h2>
-                        <p class="text-xs text-slate-500 mt-0.5">Chave composta única <code>id-pdv</code> • Sincronização via <code>./dados.json</code> (GitHub Pages)</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Chave composta única Loja-PDV • Sincronizável via GitHub Pages (./dados.json)</p>
                     </div>
                     <div class="text-right">
-                        <span id="progressPercentage" class="text-2xl font-extrabold text-emerald-600">0.0%</span>
+                        <span id="progressPercentage" class="text-2xl font-extrabold text-emerald-600">0%</span>
                         <span id="progressFraction" class="text-xs font-medium text-slate-500 block">0 de 0 PDVs concluídos</span>
                     </div>
                 </div>
-                <div class="w-full bg-slate-100 rounded-full h-4 overflow-hidden p-0.5 border border-slate-200 flex gap-0.5">
+                <div class="w-full bg-slate-100 rounded-full h-4 overflow-hidden p-0.5 border border-slate-200/80 flex gap-0.5">
                     <div id="progressBarComplete" class="bg-emerald-500 h-full rounded-l-full transition-all duration-500" style="width: 0%" title="Concluídas (100% OK)"></div>
-                    <div id="progressBarInProgress" class="bg-blue-500 h-full transition-all duration-500" style="width: 0%" title="Em Andamento (Lib OK)"></div>
+                    <div id="progressBarInProgress" class="bg-blue-500 h-full transition-all duration-500" style="width: 0%" title="Em Andamento / Lib OK"></div>
                     <div id="progressBarPending" class="bg-amber-400 h-full rounded-r-full transition-all duration-500" style="width: 0%" title="Pendentes Gerais"></div>
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-3 mt-2.5 text-[11px] font-medium text-slate-600">
                     <div class="flex flex-wrap items-center gap-4">
                         <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Concluídas 100% OK</span>
-                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> Em Andamento (Lib OK)</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> Em Andamento / Lib OK</span>
                         <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Pendentes Gerais</span>
                     </div>
                     <span id="pdvSplitSummary" class="text-slate-500 font-semibold">PDV 01: 0 • PDV 02: 0</span>
                 </div>
             </section>
 
-            <!-- 4 KPIs Clicáveis + 1 Card Informativo de Inativas -->
+            <!-- 5 Cards de KPI Clicáveis (4 de Ativas + 1 Informativo de Inativas) -->
             <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                <div id="kpiCardAll" onclick="window.setStatusFilter('ALL')" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-slate-400 transition-all cursor-pointer">
+                <div id="kpiCardAll" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-slate-400 transition-all cursor-pointer">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total PDVs Ativos</span>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total de PDVs Ativos</span>
                         <div class="p-2 bg-slate-100 text-slate-700 rounded-xl">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
@@ -175,21 +159,13 @@
                     <p id="kpiTotalSubtitle" class="text-xs text-slate-400 mt-1.5">0 PDV 01 + 0 PDV 02</p>
                 </div>
 
-                <div id="kpiCardComplete" onclick="window.setStatusFilter('COMPLETE')" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-emerald-400 transition-all cursor-pointer">
-                    <div class="flex items-center justify-between gap-2">
+                <div id="kpiCardComplete" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-emerald-400 transition-all cursor-pointer">
+                    <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Concluídas (100% OK)</span>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" onclick="window.exportarCSVPorStatus('COMPLETE', event)" title="Exportar somente lojas Concluídas (CSV)" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-bold bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 transition-all cursor-pointer">
-                                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-                                </svg>
-                                <span>CSV</span>
-                            </button>
-                            <div class="p-2 bg-emerald-50 text-emerald-600 rounded-xl">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
-                                </svg>
-                            </div>
+                        <div class="p-2 bg-emerald-50 text-emerald-600 rounded-xl">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
                         </div>
                     </div>
                     <div class="mt-3 flex items-baseline gap-2">
@@ -199,21 +175,13 @@
                     <p class="text-xs text-slate-400 mt-1.5">Lib + Codfon &amp; Módulo OK</p>
                 </div>
 
-                <div id="kpiCardInProgress" onclick="window.setStatusFilter('IN_PROGRESS')" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-blue-400 transition-all cursor-pointer">
-                    <div class="flex items-center justify-between gap-2">
+                <div id="kpiCardInProgress" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-blue-400 transition-all cursor-pointer">
+                    <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Em Andamento (Lib OK)</span>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" onclick="window.exportarCSVPorStatus('IN_PROGRESS', event)" title="Exportar somente lojas Em Andamento / Lib OK (CSV)" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-bold bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-200 transition-all cursor-pointer">
-                                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-                                </svg>
-                                <span>CSV</span>
-                            </button>
-                            <div class="p-2 bg-blue-50 text-blue-600 rounded-xl">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
-                                </svg>
-                            </div>
+                        <div class="p-2 bg-blue-50 text-blue-600 rounded-xl">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                            </svg>
                         </div>
                     </div>
                     <div class="mt-3 flex items-baseline gap-2">
@@ -223,21 +191,13 @@
                     <p class="text-xs text-slate-400 mt-1.5">Lib OK • Aguardando Codfon/Mód.</p>
                 </div>
 
-                <div id="kpiCardPending" onclick="window.setStatusFilter('PENDING')" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-amber-400 transition-all cursor-pointer">
-                    <div class="flex items-center justify-between gap-2">
+                <div id="kpiCardPending" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-amber-400 transition-all cursor-pointer">
+                    <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold uppercase tracking-wider text-amber-600">Pendentes Gerais</span>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" onclick="window.exportarCSVPorStatus('PENDING', event)" title="Exportar somente lojas Pendentes Gerais (CSV)" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-bold bg-amber-50 hover:bg-amber-500 text-amber-700 hover:text-white border border-amber-200 transition-all cursor-pointer">
-                                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-                                </svg>
-                                <span>CSV</span>
-                            </button>
-                            <div class="p-2 bg-amber-50 text-amber-600 rounded-xl">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
-                                </svg>
-                            </div>
+                        <div class="p-2 bg-amber-50 text-amber-600 rounded-xl">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                            </svg>
                         </div>
                     </div>
                     <div class="mt-3 flex items-baseline gap-2">
@@ -249,7 +209,7 @@
 
                 <div id="kpiCardInactiveInfo" onclick="window.switchMainTab('INACTIVE')" class="bg-red-50/70 rounded-2xl border border-red-200 p-5 shadow-sm hover:border-red-400 transition-all cursor-pointer">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-red-700">Lojas Inativas no Cadastro (N)</span>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-red-700">Lojas Inativas</span>
                         <div class="p-2 bg-red-100 text-[#DC2626] rounded-xl">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
@@ -260,11 +220,11 @@
                         <span id="kpiInactiveCount" class="text-3xl font-extrabold text-[#DC2626]">0</span>
                         <span class="text-xs font-semibold text-red-500">flg_ativo='N'</span>
                     </div>
-                    <p class="text-xs text-red-600/80 mt-1.5">Fora da fila • Ver Aba 2 →</p>
+                    <p class="text-xs text-red-600/80 mt-1.5">Fora da fila • Ver aba Inativas →</p>
                 </div>
             </section>
 
-            <!-- 2 Gráficos Chart.js -->
+            <!-- 2 Gráficos Interativos (Chart.js) -->
             <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
                     <div class="flex items-center justify-between mb-3">
@@ -276,7 +236,6 @@
                     </div>
                     <div class="relative h-64 w-full flex-1 flex items-center justify-center">
                         <canvas id="statusChart"></canvas>
-                        <p id="statusChartFallback" class="hidden text-xs text-slate-400">Gráfico indisponível (Chart.js offline).</p>
                     </div>
                 </div>
 
@@ -284,13 +243,12 @@
                     <div class="flex items-center justify-between mb-3">
                         <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-2">
                             <span class="w-2 h-2 rounded-full bg-[#DC2626]"></span>
-                            Distribuição por Versão de Lib (Barras)
+                            Distribuição por Versão de Lib / PDV (Barras)
                         </h3>
                         <span class="text-[11px] font-medium text-slate-400">Agrupado por ZLIB / ATULIB</span>
                     </div>
                     <div class="relative h-64 w-full flex-1 flex items-center justify-center">
                         <canvas id="libVersionChart"></canvas>
-                        <p id="libChartFallback" class="hidden text-xs text-slate-400">Gráfico indisponível (Chart.js offline).</p>
                     </div>
                 </div>
             </section>
@@ -300,16 +258,16 @@
                 <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-50/80 space-y-3">
                     <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
                         <div class="flex flex-wrap items-center gap-1.5" id="statusFilterButtons">
-                            <button type="button" data-status="ALL" onclick="window.setStatusFilter('ALL')" class="status-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#0F172A] text-white shadow-sm transition-all cursor-pointer">
+                            <button type="button" data-status="ALL" class="status-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white shadow-sm transition-all cursor-pointer">
                                 Todos (0)
                             </button>
-                            <button type="button" data-status="COMPLETE" onclick="window.setStatusFilter('COMPLETE')" class="status-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 transition-all cursor-pointer">
+                            <button type="button" data-status="COMPLETE" class="status-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 transition-all cursor-pointer">
                                 Concluída (0)
                             </button>
-                            <button type="button" data-status="IN_PROGRESS" onclick="window.setStatusFilter('IN_PROGRESS')" class="status-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-blue-50 hover:text-blue-700 transition-all cursor-pointer">
+                            <button type="button" data-status="IN_PROGRESS" class="status-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-blue-50 hover:text-blue-700 transition-all cursor-pointer">
                                 Em Andamento (0)
                             </button>
-                            <button type="button" data-status="PENDING" onclick="window.setStatusFilter('PENDING')" class="status-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-amber-50 hover:text-amber-700 transition-all cursor-pointer">
+                            <button type="button" data-status="PENDING" class="status-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-amber-50 hover:text-amber-700 transition-all cursor-pointer">
                                 Pendente Geral (0)
                             </button>
                         </div>
@@ -336,7 +294,7 @@
                                 <option value="VERSAO">VERSAO</option>
                             </select>
 
-                            <button id="btnClearFilters" type="button" onclick="window.limparFiltros()" class="px-3 py-2 text-xs font-medium text-slate-600 hover:text-red-600 bg-white border border-slate-200 rounded-xl transition-colors cursor-pointer">
+                            <button id="btnClearFilters" type="button" class="px-3 py-2 text-xs font-medium text-slate-600 hover:text-red-600 bg-white border border-slate-200 rounded-xl transition-colors cursor-pointer">
                                 Limpar
                             </button>
                         </div>
@@ -344,13 +302,13 @@
 
                     <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pt-1">
                         <span id="tableCountInfo">Exibindo 0 de 0 registros</span>
-                        <button id="btnReloadGithubJson" type="button" onclick="window.sincronizarGithub(false)" class="text-sky-600 hover:text-sky-800 font-medium underline transition-colors cursor-pointer">
+                        <button id="btnReloadGithubJson" type="button" class="text-sky-600 hover:text-sky-800 font-medium underline transition-colors cursor-pointer">
                             Sincronizar agora com ./dados.json (GitHub)
                         </button>
                     </div>
                 </div>
 
-                <!-- Estado Vazio -->
+                <!-- Estado Vazio Amigável -->
                 <div id="emptyStateContainer" class="p-12 text-center space-y-4">
                     <div class="w-16 h-16 mx-auto bg-slate-100 text-slate-400 rounded-2xl flex items-center justify-center border border-slate-200">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -360,15 +318,18 @@
                     <div class="max-w-md mx-auto space-y-1.5">
                         <h3 class="text-base font-bold text-slate-800">Nenhum dado carregado no painel</h3>
                         <p class="text-xs text-slate-500 leading-relaxed">
-                            Clique em <strong>Alimentar / Atualizar Dados</strong> para colar suas saídas SQL ou em <strong>Importar JSON</strong> para restaurar um <code>dados.json</code> salvo anteriormente.
+                            Clique abaixo para colar as saídas do terminal/SQL (<strong>Libs Atualizadas</strong>, <strong>Codfon &amp; Módulo OK</strong>, <strong>Lojas Pendentes</strong> ou <strong>Cadastro TAB_LOJA</strong>).
                         </p>
                     </div>
                     <div class="pt-1 flex flex-wrap items-center justify-center gap-3">
-                        <button type="button" onclick="window.abrirModalAlimentar()" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs px-5 py-3 rounded-xl shadow-sm transition-all cursor-pointer">
+                        <button id="btnEmptyStateImport" type="button" onclick="window.openModal('importModal')" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs px-5 py-3 rounded-xl shadow-sm transition-all cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+                            </svg>
                             <span>Alimentar Primeiros Dados</span>
                         </button>
-                        <button type="button" onclick="window.triggerImportarJSON()" class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-5 py-3 rounded-xl shadow-sm transition-all cursor-pointer">
-                            <span>Importar dados.json</span>
+                        <button id="btnEmptyStateGithub" type="button" onclick="window.openModal('githubGuideModal')" class="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs px-4 py-3 rounded-xl border border-slate-300 transition-all cursor-pointer">
+                            <span>Como compartilhar no GitHub Pages?</span>
                         </button>
                     </div>
                 </div>
@@ -378,15 +339,14 @@
                     <table class="w-full text-left border-collapse">
                         <thead class="sticky top-0 z-10 bg-slate-100 border-b border-slate-200">
                             <tr class="text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                                <th data-sort="storeId" class="sort-header py-3.5 px-4 cursor-pointer hover:text-slate-900 select-none">Loja ↕</th>
-                                <th data-sort="pdv" class="sort-header py-3.5 px-4 text-center cursor-pointer hover:text-slate-900 select-none">PDV ↕</th>
-                                <th data-sort="statusOrder" class="sort-header py-3.5 px-4 cursor-pointer hover:text-slate-900 select-none">Status ↕</th>
-                                <th data-sort="systemVersion" class="sort-header py-3.5 px-4 cursor-pointer hover:text-slate-900 select-none">Versão Sistema ↕</th>
-                                <th data-sort="libVersion" class="sort-header py-3.5 px-4 cursor-pointer hover:text-slate-900 select-none">Versão Lib ↕</th>
+                                <th data-sort="storeId" class="sort-header py-3.5 px-4 cursor-pointer hover:text-slate-900 select-none">Loja <span class="text-slate-400">↕</span></th>
+                                <th data-sort="pdv" class="sort-header py-3.5 px-4 text-center cursor-pointer hover:text-slate-900 select-none">PDV <span class="text-slate-400">↕</span></th>
+                                <th data-sort="statusOrder" class="sort-header py-3.5 px-4 cursor-pointer hover:text-slate-900 select-none">Status <span class="text-slate-400">↕</span></th>
+                                <th data-sort="systemVersion" class="sort-header py-3.5 px-4 cursor-pointer hover:text-slate-900 select-none">Versão Sistema <span class="text-slate-400">↕</span></th>
+                                <th data-sort="libVersion" class="sort-header py-3.5 px-4 cursor-pointer hover:text-slate-900 select-none">Versão Lib <span class="text-slate-400">↕</span></th>
                                 <th class="py-3.5 px-4">Interface PDV</th>
                                 <th class="py-3.5 px-4">Módulo PHP</th>
                                 <th class="py-3.5 px-4">Pendências</th>
-                                <th class="py-3.5 px-4 text-center">Atualizada</th>
                             </tr>
                         </thead>
                         <tbody id="storesTableBody" class="divide-y divide-slate-100 text-xs"></tbody>
@@ -395,7 +355,9 @@
             </section>
         </div>
 
-        <!-- ABA 2: LOJAS INATIVAS (flg_ativo = 'N') -->
+        <!-- ================================================================ -->
+        <!-- ABA 2: LOJAS INATIVAS (flg_ativo = N)                            -->
+        <!-- ================================================================ -->
         <section id="viewInactiveStores" class="hidden space-y-4">
             <div class="bg-white rounded-2xl border border-red-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="flex items-center gap-3">
@@ -409,7 +371,7 @@
                             <span>Lojas Inativas no Cadastro (TAB_LOJA)</span>
                             <span class="px-2 py-0.5 text-[10px] font-bold uppercase bg-red-100 text-red-700 border border-red-200 rounded-full">flg_ativo = 'N'</span>
                         </h2>
-                        <p class="text-xs text-slate-500 mt-0.5">Estas lojas são <strong>automaticamente ignoradas</strong> nas importações de Libs, Codfon e Pendentes.</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Estas lojas <strong>não entram</strong> na fila de atualização, nos KPIs de progresso nem nas importações de Libs/Codfon.</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-3">
@@ -417,7 +379,7 @@
                         <span id="inactiveHeaderCount" class="text-2xl font-extrabold text-[#DC2626]">0</span>
                         <span class="block text-[11px] font-medium text-slate-500">lojas inativas</span>
                     </div>
-                    <button id="btnExportInactiveCsv" type="button" onclick="window.exportarCSVInativas()" class="inline-flex items-center gap-1.5 bg-[#DC2626] hover:bg-red-700 text-white font-semibold text-xs px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
+                    <button id="btnExportInactiveCsv" type="button" class="inline-flex items-center gap-1.5 bg-[#DC2626] hover:bg-red-700 text-white font-semibold text-xs px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
                         <span>Exportar Inativas (CSV)</span>
                     </button>
                 </div>
@@ -439,10 +401,10 @@
                         <thead class="sticky top-0 z-10 bg-slate-100 border-b border-slate-200">
                             <tr class="text-[11px] font-bold uppercase tracking-wider text-slate-600">
                                 <th class="py-3.5 px-4">Código</th>
-                                <th class="py-3.5 px-4">Nome da Loja</th>
+                                <th class="py-3.5 px-4">Nome / Razão Social</th>
                                 <th class="py-3.5 px-4">CNPJ</th>
-                                <th class="py-3.5 px-4 text-center">Status 'N'</th>
-                                <th class="py-3.5 px-4">Data de Alteração</th>
+                                <th class="py-3.5 px-4 text-center">Status</th>
+                                <th class="py-3.5 px-4">Data de Inativação / Alteração</th>
                             </tr>
                         </thead>
                         <tbody id="inactiveTableBody" class="divide-y divide-slate-100 text-xs"></tbody>
@@ -456,99 +418,193 @@
     <footer class="bg-white border-t border-slate-200 py-4 mt-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
             <span>REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A. — OXXO</span>
-            <span>Chave Única id-pdv • Suporte a JSON / CSV / HTML Offline</span>
+            <span>Chave Única Loja-PDV • Sincronização via GitHub Pages (./dados.json)</span>
         </div>
     </footer>
 
-    <!-- MODAL 1: ALIMENTAR / ATUALIZAR DADOS (4 ABAS) -->
-    <div id="importModal" class="hidden modal-backdrop items-center justify-center">
-        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl overflow-hidden my-6">
-            <div class="bg-[#0F172A] text-white px-6 py-4 flex items-center justify-between">
-                <div>
-                    <h3 class="text-base font-bold">Alimentar / Atualizar Dados</h3>
-                    <p class="text-xs text-slate-400">Chave composta <code>id-pdv</code> • Lojas inativas (<code>N</code>) e duplicidades são ignoradas automaticamente.</p>
+    <!-- ==================================================================== -->
+    <!-- MODAL 1: ALIMENTAR / ATUALIZAR DADOS (4 ABAS)                        -->
+    <!-- ==================================================================== -->
+    <div id="importModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl overflow-hidden my-8">
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="bg-emerald-500/20 p-2 rounded-lg text-emerald-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold">Alimentar / Atualizar Dados</h3>
+                        <p class="text-xs text-slate-400">Chave composta Loja-PDV. Repetições na mesma etapa e lojas inativas ('N') são ignoradas automaticamente.</p>
+                    </div>
                 </div>
-                <button type="button" onclick="window.fecharModalAlimentar()" class="text-slate-400 hover:text-white p-1.5 rounded-lg cursor-pointer">
+                <button id="btnCloseImportModalTop" type="button" onclick="window.closeModal('importModal')" class="text-slate-400 hover:text-white p-1.5 rounded-lg transition-colors cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
                     </svg>
                 </button>
             </div>
 
-            <div class="p-6 space-y-4 max-h-[76vh] overflow-y-auto">
-                <!-- Modo de Importação -->
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
-                    <span class="text-xs font-bold text-slate-700 uppercase tracking-wider">Modo de Carga:</span>
-                    <div class="flex flex-wrap items-center gap-4 text-xs">
-                        <label class="inline-flex items-center gap-2 font-semibold text-slate-800 cursor-pointer">
-                            <input type="radio" name="importMode" value="MERGE" checked class="accent-emerald-600">
-                            <span>Incrementar / Mesclar (Padrão)</span>
-                        </label>
-                        <label class="inline-flex items-center gap-2 font-semibold text-red-700 cursor-pointer">
-                            <input type="radio" name="importMode" value="REPLACE" class="accent-red-600">
-                            <span>Substituir Base Completa</span>
-                        </label>
+            <div class="p-6 space-y-5 max-h-[78vh] overflow-y-auto">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Selecione a etapa correspondente ao relatório colado:</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                        <button type="button" data-tab="LIBS" onclick="window.switchImportTab('LIBS')" class="import-tab-btn flex items-center gap-2.5 p-3 rounded-xl border-2 border-blue-600 bg-blue-50/70 text-left transition-all cursor-pointer">
+                            <span class="w-3 h-3 rounded-full bg-blue-600 shrink-0"></span>
+                            <div>
+                                <span class="block text-xs font-bold text-blue-900">1. Libs Atualizadas</span>
+                                <span class="block text-[11px] text-blue-700">Pendente → Lib OK</span>
+                            </div>
+                        </button>
+
+                        <button type="button" data-tab="CODFON" onclick="window.switchImportTab('CODFON')" class="import-tab-btn flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:bg-emerald-50/40 text-left transition-all cursor-pointer">
+                            <span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span>
+                            <div>
+                                <span class="block text-xs font-bold text-slate-800">2. Codfon &amp; Módulo OK</span>
+                                <span class="block text-[11px] text-slate-500">PDV → 100% Concluída</span>
+                            </div>
+                        </button>
+
+                        <button type="button" data-tab="PENDING" onclick="window.switchImportTab('PENDING')" class="import-tab-btn flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:bg-amber-50/40 text-left transition-all cursor-pointer">
+                            <span class="w-3 h-3 rounded-full bg-amber-500 shrink-0"></span>
+                            <div>
+                                <span class="block text-xs font-bold text-slate-800">3. Lojas Pendentes</span>
+                                <span class="block text-[11px] text-slate-500">Novos PDVs pendentes</span>
+                            </div>
+                        </button>
+
+                        <button type="button" data-tab="TABLOJA" onclick="window.switchImportTab('TABLOJA')" class="import-tab-btn flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-white hover:bg-red-50/40 text-left transition-all cursor-pointer">
+                            <span class="w-3 h-3 rounded-full bg-[#DC2626] shrink-0"></span>
+                            <div>
+                                <span class="block text-xs font-bold text-slate-800">4. Cadastro TAB_LOJA</span>
+                                <span class="block text-[11px] text-slate-500">Ativas (S) / Inativas (N)</span>
+                            </div>
+                        </button>
                     </div>
                 </div>
 
-                <!-- 4 Abas Internas -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-                    <button type="button" data-tab="LIBS" onclick="window.switchImportTab('LIBS')" class="import-tab-btn p-3 rounded-xl border-2 border-blue-600 bg-blue-50/70 text-left cursor-pointer">
-                        <span class="block text-xs font-bold text-blue-900">1. Libs Atualizadas</span>
-                        <span class="block text-[11px] text-blue-700">Pendente → Lib OK</span>
-                    </button>
-                    <button type="button" data-tab="CODFON" onclick="window.switchImportTab('CODFON')" class="import-tab-btn p-3 rounded-xl border border-slate-200 bg-white text-left cursor-pointer">
-                        <span class="block text-xs font-bold text-slate-800">2. Codfon &amp; Módulo OK</span>
-                        <span class="block text-[11px] text-slate-500">PDV → 100% OK</span>
-                    </button>
-                    <button type="button" data-tab="PENDING" onclick="window.switchImportTab('PENDING')" class="import-tab-btn p-3 rounded-xl border border-slate-200 bg-white text-left cursor-pointer">
-                        <span class="block text-xs font-bold text-slate-800">3. Lojas Pendentes</span>
-                        <span class="block text-[11px] text-slate-500">Novos PDVs pendentes</span>
-                    </button>
-                    <button type="button" data-tab="TABLOJA" onclick="window.switchImportTab('TABLOJA')" class="import-tab-btn p-3 rounded-xl border border-slate-200 bg-white text-left cursor-pointer">
-                        <span class="block text-xs font-bold text-slate-800">4. Cadastro TAB_LOJA</span>
-                        <span class="block text-[11px] text-slate-500">Ativas (S) / Inativas (N)</span>
-                    </button>
+                <!-- Painel 1: Libs Atualizadas -->
+                <div id="tabPanelLIBS" class="import-tab-panel space-y-2">
+                    <div class="flex items-center justify-between flex-wrap gap-1">
+                        <label for="inputLibs" class="text-xs font-bold text-blue-800">1. Libs Atualizadas (cole as linhas abaixo):</label>
+                        <span class="text-[11px] text-slate-500">Atualiza versões do PDV e promove Pendente → Em Andamento (Lib OK)</span>
+                    </div>
+                    <textarea id="inputLibs" rows="8" placeholder="Cole aqui a saída de Libs Atualizadas (separada por tabulação ou espaços múltiplos)...&#10;Ex: 224&#9;REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.&#9;1&#9;ZMAN_1_X_X_834g&#9;ZLIB_1_0_161&#9;1.14.179.150-25303&#9;2_14_182_158_25337&#9;VERSAO_LIB | VERSAO_INTERFACE_PDV | MODULOPHP" class="w-full p-3.5 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"></textarea>
                 </div>
 
-                <!-- Textareas -->
-                <div id="tabPanelLIBS" class="import-tab-panel space-y-1.5">
-                    <label for="inputLibs" class="text-xs font-bold text-blue-800">1. Libs Atualizadas (cole as linhas separadas por TAB ou espaços):</label>
-                    <textarea id="inputLibs" rows="8" placeholder="Ex: 224&#9;REDE INTEGRADA...&#9;1&#9;ZMAN_1_X_X_834g&#9;ZLIB_1_0_161&#9;1.14.179.150-25303&#9;2_14_182_158_25337&#9;VERSAO_LIB | MODULOPHP" class="w-full p-3 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30"></textarea>
+                <!-- Painel 2: Codfon & Módulo OK -->
+                <div id="tabPanelCODFON" class="import-tab-panel hidden space-y-2">
+                    <div class="flex items-center justify-between flex-wrap gap-1">
+                        <label for="inputCodfon" class="text-xs font-bold text-emerald-800">2. Codfon &amp; Módulo OK (cole as linhas abaixo):</label>
+                        <span class="text-[11px] text-slate-500">Atualiza versões do PDV e promove status para Concluída (100% OK)</span>
+                    </div>
+                    <textarea id="inputCodfon" rows="8" placeholder="Cole aqui a saída de Codfon & Módulo OK...&#10;Ex: 224&#9;REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.&#9;1&#9;ZMAN_1_X_X_834g&#9;ZLIB_1_0_161&#9;1.14.179.150-25303&#9;2_14_182_158_25337&#9;VERSAO_LIB | VERSAO_INTERFACE_PDV | MODULOPHP" class="w-full p-3.5 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"></textarea>
                 </div>
 
-                <div id="tabPanelCODFON" class="import-tab-panel hidden space-y-1.5">
-                    <label for="inputCodfon" class="text-xs font-bold text-emerald-800">2. Codfon &amp; Módulo OK (promove para Concluída 100% OK):</label>
-                    <textarea id="inputCodfon" rows="8" placeholder="Cole aqui as linhas de Codfon e Módulo OK..." class="w-full p-3 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30"></textarea>
+                <!-- Painel 3: Lojas Pendentes -->
+                <div id="tabPanelPENDING" class="import-tab-panel hidden space-y-2">
+                    <div class="flex items-center justify-between flex-wrap gap-1">
+                        <label for="inputPending" class="text-xs font-bold text-amber-800">3. Lojas Pendentes (cole as linhas abaixo):</label>
+                        <span class="text-[11px] text-slate-500">Adiciona apenas pares Loja-PDV inéditos e ativos; repetidos são ignorados</span>
+                    </div>
+                    <textarea id="inputPending" rows="8" placeholder="Cole aqui a saída de Lojas Pendentes (PDV 01 ou PDV 02)...&#10;Ex: 2&#9;REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.&#9;2&#9;ZMAN_1_X_X_834g&#9;ZLIB_1_0_155&#9;1.14.189.159-26258-oxxo-v1.1&#9;2_14_190_162c_26258&#9;VERSAO_INTERFACE_PDV" class="w-full p-3.5 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500"></textarea>
                 </div>
 
-                <div id="tabPanelPENDING" class="import-tab-panel hidden space-y-1.5">
-                    <label for="inputPending" class="text-xs font-bold text-amber-800">3. Lojas Pendentes (PDV 01 ou PDV 02):</label>
-                    <textarea id="inputPending" rows="8" placeholder="Cole aqui as linhas de Lojas Pendentes..." class="w-full p-3 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/30"></textarea>
+                <!-- Painel 4: Cadastro TAB_LOJA -->
+                <div id="tabPanelTABLOJA" class="import-tab-panel hidden space-y-2">
+                    <div class="flex items-center justify-between flex-wrap gap-1">
+                        <label for="inputTabLoja" class="text-xs font-bold text-red-800">4. Cadastro TAB_LOJA (cole o resultado do SELECT abaixo):</label>
+                        <span class="text-[11px] text-slate-500">Colunas: Loja, Razão Social, Nome, CNPJ, flg_ativo (S/N), Data</span>
+                    </div>
+                    <textarea id="inputTabLoja" rows="8" placeholder="Cole aqui a saída do SELECT da TAB_LOJA...&#10;Ex: 735&#9;&#9;&#9;&#9;N&#9;2025-02-06 00:00:00.000&#10;382&#9;REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.&#9;1100737 OXXO TEGON&#9;26563652042122&#9;S&#9;2026-12-02 23:01:10.000" class="w-full p-3.5 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500/30 focus:border-red-500"></textarea>
                 </div>
 
-                <div id="tabPanelTABLOJA" class="import-tab-panel hidden space-y-1.5">
-                    <label for="inputTabLoja" class="text-xs font-bold text-red-800">4. Cadastro TAB_LOJA (id, razão social, nome, cnpj, flg_ativo S/N, data):</label>
-                    <textarea id="inputTabLoja" rows="8" placeholder="Ex: 735&#9;&#9;&#9;&#9;N&#9;2025-02-06 00:00:00.000&#10;382&#9;REDE INTEGRADA...&#9;1100737 OXXO TEGON&#9;26563652042122&#9;S&#9;2026-12-02 23:01:10.000" class="w-full p-3 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500/30"></textarea>
+                <!-- Regras -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-start gap-3">
+                    <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>
+                    </svg>
+                    <div class="text-xs text-slate-600 space-y-1">
+                        <p class="font-semibold text-slate-800">Regras de Processamento Automático:</p>
+                        <ul class="list-disc list-inside space-y-0.5 text-[11px]">
+                            <li>Você pode colar dados nas <strong>4 abas de uma só vez</strong> antes de clicar em Processar.</li>
+                            <li><strong>Lojas Inativas (flg_ativo = 'N'):</strong> São automaticamente ignoradas nas abas de Libs, Codfon e Pendentes.</li>
+                            <li><strong>PDV 01 e PDV 02:</strong> Armazenados separadamente pela chave composta <code>Loja-PDV</code>.</li>
+                            <li><strong>Anti-duplicidade:</strong> Repetições exatas do mesmo par <code>Loja-PDV</code> na mesma etapa são ignoradas.</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
 
             <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
                 <span id="modalFilledBadge" class="text-xs font-medium text-slate-500">Nenhuma linha detectada ainda</span>
-                <div class="flex items-center gap-2.5">
-                    <button type="button" onclick="window.fecharModalAlimentar()" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-white border border-slate-300 rounded-xl cursor-pointer">
+                <div class="flex items-center gap-3">
+                    <button id="btnCloseImportModalBottom" type="button" onclick="window.closeModal('importModal')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 bg-white border border-slate-300 rounded-xl transition-colors cursor-pointer">
                         Cancelar
                     </button>
-                    <button type="button" onclick="window.processarImportacao()" class="px-5 py-2.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 rounded-xl shadow-sm cursor-pointer">
-                        Processar &amp; Atualizar Painel
+                    <button id="btnProcessImport" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 rounded-xl shadow-sm transition-all cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        <span>Processar &amp; Atualizar Painel</span>
                     </button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- MODAL 2: CONFIRMAÇÃO ZERAR TUDO (SENHA 995000) -->
-    <div id="confirmResetModal" class="hidden modal-backdrop items-center justify-center">
+    <!-- ==================================================================== -->
+    <!-- MODAL 2: GUIA GITHUB PAGES                                           -->
+    <!-- ==================================================================== -->
+    <div id="githubGuideModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden my-8">
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="bg-sky-500/20 p-2 rounded-lg text-sky-400">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold">Como Publicar no GitHub Pages</h3>
+                        <p class="text-xs text-slate-400">Sincronização automática via arquivo <code class="text-sky-300">./dados.json</code></p>
+                    </div>
+                </div>
+                <button id="btnCloseGithubGuideTop" type="button" onclick="window.closeModal('githubGuideModal')" class="text-slate-400 hover:text-white p-1.5 rounded-lg transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4 text-xs text-slate-700">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                    <span class="inline-block px-2 py-0.5 rounded-md bg-slate-900 text-white font-bold text-[11px]">Passo 1 — Subir o index.html</span>
+                    <p class="leading-relaxed">Renomeie este arquivo para <strong><code>index.html</code></strong> e envie para o seu repositório no GitHub (ex.: <code>bastoni-lab/lojasoxxo</code>).</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                    <span class="inline-block px-2 py-0.5 rounded-md bg-slate-900 text-white font-bold text-[11px]">Passo 2 — Ativar GitHub Pages</span>
+                    <p class="leading-relaxed">Em <strong>Settings → Pages</strong>, selecione a branch <strong><code>main</code></strong> (pasta <code>/root</code>) e salve.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-1.5">
+                    <span class="inline-block px-2 py-0.5 rounded-md bg-sky-700 text-white font-bold text-[11px]">Passo 3 — Atualizar dados para qualquer máquina</span>
+                    <p class="leading-relaxed">Após alimentar o painel, clique em <strong>"Exportar dados.json (GitHub)"</strong> e suba/substitua o arquivo <strong><code>dados.json</code></strong> na mesma pasta do <code>index.html</code> no repositório. Qualquer máquina que abrir o link lerá os dados automaticamente.</p>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex justify-end">
+                <button id="btnCloseGithubGuideBottom" type="button" onclick="window.closeModal('githubGuideModal')" class="px-5 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-xl cursor-pointer">
+                    Entendi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================================================================== -->
+    <!-- MODAL 3: CONFIRMAÇÃO ZERAR TUDO (SENHA 995000)                       -->
+    <!-- ==================================================================== -->
+    <div id="confirmResetModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
             <div class="p-6 space-y-4">
                 <div class="flex items-center gap-3 text-[#DC2626]">
@@ -559,20 +615,28 @@
                     </div>
                     <div>
                         <h3 class="text-base font-bold text-slate-900">Confirmação de Segurança</h3>
-                        <p class="text-xs text-slate-500">Digite a senha obrigatória para zerar o painel.</p>
+                        <p class="text-xs text-slate-500">Digite a senha de autorização para zerar o painel.</p>
                     </div>
                 </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Todos os PDVs carregados na memória e no cache local serão apagados e o painel voltará para <strong>0 registros</strong>.
+                </p>
                 <div class="space-y-1.5">
                     <label for="resetPasswordInput" class="block text-xs font-bold text-slate-700">Senha de Autorização:</label>
-                    <input id="resetPasswordInput" type="password" inputmode="numeric" autocomplete="off" placeholder="Digite a senha..." class="w-full px-3.5 py-2.5 text-sm font-mono tracking-widest bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500/30">
-                    <p id="resetPasswordError" class="hidden text-xs font-semibold text-[#DC2626]">Senha incorreta. Ação bloqueada.</p>
+                    <input id="resetPasswordInput" type="password" inputmode="numeric" autocomplete="off" placeholder="Digite a senha para liberar..." class="w-full px-3.5 py-2.5 text-sm font-mono tracking-widest bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500/30 focus:border-red-500">
+                    <p id="resetPasswordError" class="hidden text-xs font-semibold text-[#DC2626] flex items-center gap-1 pt-0.5">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                        <span>Senha incorreta. Ação bloqueada.</span>
+                    </p>
                 </div>
                 <div class="flex items-center justify-end gap-2.5 pt-2">
-                    <button type="button" onclick="window.fecharModalReset()" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl cursor-pointer">
+                    <button id="btnCancelReset" type="button" onclick="window.closeModal('confirmResetModal')" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl cursor-pointer">
                         Cancelar
                     </button>
-                    <button type="button" onclick="window.confirmarResetComSenha()" class="px-4 py-2 text-xs font-bold text-white bg-[#DC2626] hover:bg-red-700 rounded-xl shadow-sm cursor-pointer">
-                        Confirmar Reset (0)
+                    <button id="btnConfirmReset" type="button" class="px-4 py-2 text-xs font-bold text-white bg-[#DC2626] hover:bg-red-700 rounded-xl shadow-sm cursor-pointer">
+                        Sim, Zerar Tudo (0)
                     </button>
                 </div>
             </div>
@@ -580,32 +644,42 @@
     </div>
 
     <!-- Container de Toasts -->
-    <div id="toastContainer" class="fixed bottom-5 right-5 z-[10000] flex flex-col gap-2 max-w-md"></div>
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-md"></div>
 
     <!-- Estado Embutido (atualizado pelo botão Salvar HTML) -->
     <script id="embedded-data-script">
         window.SAVED_STATE = null;
     </script>
 
-    <!-- Script Principal Blindado -->
+    <!-- Lógica Principal Limpa e Autocontida -->
     <script>
         (function () {
             'use strict';
 
-            var STORAGE_KEY = 'oxxo_pdv_dashboard_v8';
-            var RESET_SECRET = '995000';
+            const STORAGE_KEY = 'oxxo_dashboard_pdvs_v7';
+            const RESET_SECRET = '995000';
 
-            var storesList = [];
-            var tabLojaMap = {};
-            var inactiveSearchQuery = '';
-            var filters = { status: 'ALL', pdv: 'ALL', pendingTag: 'ALL', search: '' };
-            var sortConfig = { key: 'storeId', dir: 'asc' };
+            // Estado Global da Aplicação
+            let recordsList = [];
+            let tabLojaMap = new Map();
+            let activeMainTab = 'ACTIVE';
+            let inactiveSearchQuery = '';
+            let filters = {
+                status: 'ALL',
+                pdv: 'ALL',
+                pendingTag: 'ALL',
+                search: ''
+            };
+            let sortConfig = {
+                key: 'storeId',
+                dir: 'asc'
+            };
 
-            var statusChartInstance = null;
-            var libVersionChartInstance = null;
+            let statusChartInstance = null;
+            let libVersionChartInstance = null;
 
             // =========================================================================
-            // UTILITÁRIOS E TOAST
+            // UTILITÁRIOS DE SEGURANÇA, MODAL E TOAST (EXPOSTOS EM window)
             // =========================================================================
             function escapeHtml(str) {
                 return String(str == null ? '' : str)
@@ -616,112 +690,61 @@
                     .replace(/'/g, '&#39;');
             }
 
-            window.showToast = function (message, type) {
-                var container = document.getElementById('toastContainer');
-                if (!container) return;
-                var bg = '#0F172A';
-                if (type === 'success') bg = '#047857';
-                else if (type === 'warning') bg = '#d97706';
-                else if (type === 'error') bg = '#DC2626';
-
-                var div = document.createElement('div');
-                div.style.background = bg;
-                div.style.color = '#ffffff';
-                div.style.padding = '12px 16px';
-                div.style.borderRadius = '12px';
-                div.style.fontSize = '12px';
-                div.style.fontWeight = '600';
-                div.style.boxShadow = '0 10px 25px rgba(0,0,0,0.2)';
-                div.textContent = message;
-                container.appendChild(div);
-
-                setTimeout(function () {
-                    if (div.parentNode) div.parentNode.removeChild(div);
-                }, 5000);
+            window.openModal = function (modalId) {
+                const el = document.getElementById(modalId);
+                if (!el) return;
+                el.classList.remove('hidden');
+                el.classList.add('flex');
+                document.body.classList.add('overflow-hidden');
             };
 
-            function downloadFile(content, filename, mimeType) {
-                var blob = new Blob([content], { type: mimeType });
-                var url = URL.createObjectURL(blob);
-                var a = document.createElement('a');
-                a.href = url;
-                a.download = filename;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-            }
-
-            // =========================================================================
-            // CONTROLES DE MODAL E ABAS (EXPOSTOS EM window)
-            // =========================================================================
-            window.abrirModalAlimentar = function () {
-                var el = document.getElementById('importModal');
-                if (el) {
-                    el.classList.remove('hidden');
-                    el.classList.add('flex');
-                }
-            };
-
-            window.fecharModalAlimentar = function () {
-                var el = document.getElementById('importModal');
-                if (el) {
-                    el.classList.add('hidden');
-                    el.classList.remove('flex');
-                }
-            };
-
-            window.abrirModalReset = function () {
-                var el = document.getElementById('confirmResetModal');
-                var input = document.getElementById('resetPasswordInput');
-                var err = document.getElementById('resetPasswordError');
-                if (input) input.value = '';
-                if (err) err.classList.add('hidden');
-                if (el) {
-                    el.classList.remove('hidden');
-                    el.classList.add('flex');
-                }
-                setTimeout(function () { if (input) input.focus(); }, 60);
-            };
-
-            window.fecharModalReset = function () {
-                var el = document.getElementById('confirmResetModal');
-                if (el) {
-                    el.classList.add('hidden');
-                    el.classList.remove('flex');
-                }
+            window.closeModal = function (modalId) {
+                const el = document.getElementById(modalId);
+                if (!el) return;
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+                document.body.classList.remove('overflow-hidden');
             };
 
             window.switchImportTab = function (tab) {
-                var panels = document.querySelectorAll('.import-tab-panel');
-                for (var i = 0; i < panels.length; i++) {
-                    panels[i].classList.add('hidden');
-                }
-                var target = document.getElementById('tabPanel' + tab);
-                if (target) target.classList.remove('hidden');
+                document.querySelectorAll('.import-tab-panel').forEach(p => p.classList.add('hidden'));
+                const targetPanel = document.getElementById('tabPanel' + tab);
+                if (targetPanel) targetPanel.classList.remove('hidden');
 
-                var btns = document.querySelectorAll('.import-tab-btn');
-                for (var j = 0; j < btns.length; j++) {
-                    btns[j].className = 'import-tab-btn p-3 rounded-xl border border-slate-200 bg-white text-left cursor-pointer';
-                    if (btns[j].getAttribute('data-tab') === tab) {
-                        if (tab === 'LIBS') btns[j].className = 'import-tab-btn p-3 rounded-xl border-2 border-blue-600 bg-blue-50/70 text-left cursor-pointer';
-                        else if (tab === 'CODFON') btns[j].className = 'import-tab-btn p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50/70 text-left cursor-pointer';
-                        else if (tab === 'PENDING') btns[j].className = 'import-tab-btn p-3 rounded-xl border-2 border-amber-500 bg-amber-50/70 text-left cursor-pointer';
-                        else if (tab === 'TABLOJA') btns[j].className = 'import-tab-btn p-3 rounded-xl border-2 border-[#DC2626] bg-red-50/70 text-left cursor-pointer';
+                const activeClasses = {
+                    LIBS: ['border-2', 'border-blue-600', 'bg-blue-50/70'],
+                    CODFON: ['border-2', 'border-emerald-600', 'bg-emerald-50/70'],
+                    PENDING: ['border-2', 'border-amber-500', 'bg-amber-50/70'],
+                    TABLOJA: ['border-2', 'border-[#DC2626]', 'bg-red-50/70']
+                };
+
+                document.querySelectorAll('.import-tab-btn').forEach(btn => {
+                    btn.classList.remove(
+                        'border-2', 'border-blue-600', 'bg-blue-50/70',
+                        'border-emerald-600', 'bg-emerald-50/70',
+                        'border-amber-500', 'bg-amber-50/70',
+                        'border-[#DC2626]', 'bg-red-50/70'
+                    );
+                    btn.classList.add('border', 'border-slate-200', 'bg-white');
+
+                    if (btn.getAttribute('data-tab') === tab && activeClasses[tab]) {
+                        btn.classList.remove('border', 'border-slate-200', 'bg-white');
+                        btn.classList.add(...activeClasses[tab]);
                     }
-                }
+                });
             };
 
             window.switchMainTab = function (tab) {
-                var activeView = document.getElementById('viewActiveDashboard');
-                var inactiveView = document.getElementById('viewInactiveStores');
-                var activeBtn = document.getElementById('mainTabActiveBtn');
-                var inactiveBtn = document.getElementById('mainTabInactiveBtn');
+                activeMainTab = tab;
+                const activeView = document.getElementById('viewActiveDashboard');
+                const inactiveView = document.getElementById('viewInactiveStores');
+                const activeBtn = document.getElementById('mainTabActiveBtn');
+                const inactiveBtn = document.getElementById('mainTabInactiveBtn');
 
                 if (tab === 'ACTIVE') {
                     activeView.classList.remove('hidden');
                     inactiveView.classList.add('hidden');
-                    activeBtn.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#0F172A] text-white shadow-sm transition-all cursor-pointer';
+                    activeBtn.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm transition-all cursor-pointer';
                     inactiveBtn.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-red-50 hover:text-red-700 transition-all cursor-pointer';
                 } else {
                     activeView.classList.add('hidden');
@@ -731,536 +754,821 @@
                 }
             };
 
-            // =========================================================================
-            // IMPORTAR JSON DO COMPUTADOR
-            // =========================================================================
-            window.triggerImportarJSON = function () {
-                var fileInput = document.getElementById('inputImportJsonFile');
-                if (fileInput) {
-                    fileInput.value = '';
-                    fileInput.click();
-                }
-            };
+            function showToast(message, type) {
+                const container = document.getElementById('toastContainer');
+                if (!container) return;
 
-            window.handleImportJsonFile = function (event) {
-                var file = event && event.target && event.target.files ? event.target.files[0] : null;
-                if (!file) return;
-
-                var reader = new FileReader();
-                reader.onload = function (e) {
-                    try {
-                        var parsed = JSON.parse(String(e.target.result || ''));
-                        var importedStores = [];
-                        var importedTabLoja = [];
-                        var updatedAt = new Date().toLocaleString('pt-BR');
-
-                        if (Array.isArray(parsed)) {
-                            importedStores = parsed;
-                        } else if (parsed && typeof parsed === 'object') {
-                            if (Array.isArray(parsed.stores)) importedStores = parsed.stores;
-                            else if (Array.isArray(parsed.records)) importedStores = parsed.records;
-                            if (Array.isArray(parsed.tabLoja)) importedTabLoja = parsed.tabLoja;
-                            if (parsed.updatedAt) updatedAt = parsed.updatedAt;
-                        }
-
-                        // Atualiza mapa TAB_LOJA
-                        if (importedTabLoja.length > 0) {
-                            tabLojaMap = {};
-                            for (var t = 0; t < importedTabLoja.length; t++) {
-                                var tl = importedTabLoja[t];
-                                if (tl && tl.storeId != null) tabLojaMap[String(tl.storeId)] = tl;
-                            }
-                        }
-
-                        // Normaliza registros de PDV com chave composta id-pdv
-                        var normalized = [];
-                        var seen = {};
-                        for (var i = 0; i < importedStores.length; i++) {
-                            var s = importedStores[i];
-                            if (!s) continue;
-                            var id = parseInt(s.storeId != null ? s.storeId : s.id, 10);
-                            if (isNaN(id)) continue;
-                            var pdv = String(s.pdv != null ? s.pdv : '1');
-                            var key = id + '-' + pdv;
-                            if (seen[key]) continue;
-                            seen[key] = true;
-
-                            if (isStoreInactive(id)) continue;
-
-                            normalized.push({
-                                key: key,
-                                storeId: id,
-                                pdv: pdv,
-                                company: s.company || 'OXXO',
-                                systemVersion: s.systemVersion || s.versao || '-',
-                                libVersion: s.libVersion || s.lib || '-',
-                                interfaceVersion: s.interfaceVersion || s.interface || '-',
-                                phpModule: s.phpModule || s.modulo || '-',
-                                pendingTags: Array.isArray(s.pendingTags) ? s.pendingTags : [],
-                                status: s.status || 'PENDING',
-                                statusOrder: s.status === 'COMPLETE' ? 1 : (s.status === 'IN_PROGRESS' ? 2 : 3),
-                                hasLib: typeof s.hasLib === 'boolean' ? s.hasLib : (s.status === 'COMPLETE' || s.status === 'IN_PROGRESS'),
-                                hasCodfon: typeof s.hasCodfon === 'boolean' ? s.hasCodfon : (s.status === 'COMPLETE'),
-                                prevPendingTags: Array.isArray(s.prevPendingTags) ? s.prevPendingTags : null
-                            });
-                        }
-
-                        storesList = normalized;
-                        window.SAVED_STATE = null;
-                        saveToLocalStorage(updatedAt);
-                        updateHeaderMetadata('JSON importado em ' + updatedAt, 'JSON Importado (' + storesList.length + ')');
-                        renderAll();
-                        window.showToast('JSON importado com sucesso! ' + storesList.length + ' PDVs ativos carregados.', 'success');
-                    } catch (err) {
-                        console.error(err);
-                        window.showToast('Erro ao ler o arquivo JSON. Verifique se o formato é válido.', 'error');
-                    }
-                };
-                reader.readAsText(file);
-            };
-
-            // =========================================================================
-            // TOGGLE MANUAL DE LOJA ATUALIZADA (CHECKBOX NA COLUNA 'ATUALIZADA')
-            // =========================================================================
-            window.toggleManualStatus = function (recordKey, isChecked) {
-                var target = null;
-                for (var i = 0; i < storesList.length; i++) {
-                    if (storesList[i].key === recordKey) {
-                        target = storesList[i];
-                        break;
-                    }
-                }
-                if (!target) return;
-
-                if (isChecked) {
-                    // Salva pendências anteriores caso o usuário deseje desmarcar depois
-                    if (!target.prevPendingTags && Array.isArray(target.pendingTags) && target.pendingTags.indexOf('OK (Manual)') === -1) {
-                        target.prevPendingTags = target.pendingTags.slice();
-                    }
-                    target.status = 'COMPLETE';
-                    target.statusOrder = 1;
-                    target.hasLib = true;
-                    target.hasCodfon = true;
-                    target.pendingTags = ['OK (Manual)'];
-                } else {
-                    // Reverte o status de acordo com a presença de Lib
-                    var hasLib = Boolean(target.hasLib || (target.libVersion && target.libVersion !== '-' && String(target.libVersion).toUpperCase().indexOf('ZLIB_1_0_161') !== -1));
-                    target.hasCodfon = false;
-                    target.hasLib = hasLib;
-                    target.status = hasLib ? 'IN_PROGRESS' : 'PENDING';
-                    target.statusOrder = hasLib ? 2 : 3;
-                    if (Array.isArray(target.prevPendingTags) && target.prevPendingTags.length > 0) {
-                        target.pendingTags = target.prevPendingTags.slice();
-                    } else {
-                        target.pendingTags = (target.pendingTags || []).filter(function (t) { return t !== 'OK (Manual)'; });
-                    }
-                }
-
-                window.SAVED_STATE = null;
-                var nowStr = new Date().toLocaleString('pt-BR');
-                saveToLocalStorage(nowStr);
-                updateHeaderMetadata('Atualizado manualmente em ' + nowStr, 'Base Ativa (' + storesList.length + ' PDVs)');
-                renderAll();
-
-                window.showToast(
-                    isChecked
-                        ? 'Loja ' + target.storeId + ' (PDV 0' + target.pdv + ') marcada como Concluída (100% OK)!'
-                        : 'Loja ' + target.storeId + ' (PDV 0' + target.pdv + ') revertida para ' + (target.status === 'IN_PROGRESS' ? 'Em Andamento (Lib OK)' : 'Pendente Geral') + '.',
-                    isChecked ? 'success' : 'info'
-                );
-            };
-
-            // =========================================================================
-            // EXPORTAÇÕES & RESET COM SENHA (995000)
-            // =========================================================================
-            window.exportarDadosJSON = function () {
-                var payload = {
-                    updatedAt: new Date().toLocaleString('pt-BR'),
-                    stores: storesList,
-                    tabLoja: Object.keys(tabLojaMap).map(function (k) { return tabLojaMap[k]; })
-                };
-                downloadFile(JSON.stringify(payload, null, 2), 'dados.json', 'application/json;charset=utf-8;');
-                window.showToast('dados.json baixado! Suba no GitHub na mesma pasta do index.html.', 'success');
-            };
-
-            window.exportarCSVAtivas = function () {
-                if (storesList.length === 0) {
-                    window.showToast('Não há PDVs ativos para exportar.', 'warning');
-                    return;
-                }
-                var header = ['Loja', 'PDV', 'Status', 'Versao_Sistema', 'Versao_Lib', 'Interface_PDV', 'Modulo_PHP', 'Pendencias', 'Flag_Atualizada'];
-                var labels = { COMPLETE: 'Concluida', IN_PROGRESS: 'Em Andamento (Lib OK)', PENDING: 'Pendente Geral' };
-                var lines = storesList.map(function (r) {
-                    return [r.storeId, r.pdv, labels[r.status] || r.status, r.systemVersion, r.libVersion, r.interfaceVersion, r.phpModule, '"' + (r.pendingTags || []).join(' | ') + '"', r.status === 'COMPLETE' ? 'Sim' : 'Não'].join(';');
-                });
-                downloadFile('\uFEFF' + [header.join(';')].concat(lines).join('\n'), 'monitoramento_lojas_oxxo_ativas.csv', 'text/csv;charset=utf-8;');
-                window.showToast('CSV de lojas ativas exportado (' + storesList.length + ' registros)!', 'success');
-            };
-
-            window.exportarCSVPorStatus = function (status, event) {
-                if (event && typeof event.stopPropagation === 'function') {
-                    event.stopPropagation();
-                }
-
-                var targetStatus = status === 'LIB_OK' ? 'IN_PROGRESS' : status;
-                var scoped = getScopedRecords().filter(function (r) {
-                    return r.status === targetStatus;
-                });
-
-                var fileMap = {
-                    COMPLETE: 'lojas_concluidas_oxxo.csv',
-                    IN_PROGRESS: 'lojas_em_andamento_oxxo.csv',
-                    PENDING: 'lojas_pendentes_oxxo.csv'
-                };
-                var labelMap = {
-                    COMPLETE: 'Concluídas (100% OK)',
-                    IN_PROGRESS: 'Em Andamento (Lib OK)',
-                    PENDING: 'Pendentes Gerais'
+                const palette = {
+                    success: 'bg-emerald-700 border-emerald-500 text-white',
+                    warning: 'bg-amber-600 border-amber-400 text-white',
+                    error: 'bg-[#DC2626] border-red-400 text-white',
+                    info: 'bg-slate-900 border-slate-700 text-white'
                 };
 
-                if (scoped.length === 0) {
-                    window.showToast('Nenhum registro em "' + (labelMap[targetStatus] || targetStatus) + '" para exportar.', 'warning');
-                    return;
-                }
+                const toast = document.createElement('div');
+                toast.className = `px-4 py-3 rounded-xl shadow-xl border text-xs font-semibold flex items-center gap-2.5 transition-all duration-300 ${palette[type] || palette.info}`;
+                toast.textContent = message;
+                container.appendChild(toast);
 
-                var header = ['Loja', 'PDV', 'Status', 'Versao_Sistema', 'Versao_Lib', 'Interface_PDV', 'Modulo_PHP', 'Pendencias', 'Flag_Atualizada'];
-                var lines = scoped.map(function (r) {
-                    return [
-                        r.storeId,
-                        r.pdv,
-                        labelMap[r.status] || r.status,
-                        r.systemVersion,
-                        r.libVersion,
-                        r.interfaceVersion,
-                        r.phpModule,
-                        '"' + (r.pendingTags || []).join(' | ') + '"',
-                        r.status === 'COMPLETE' ? 'Sim' : 'Não'
-                    ].join(';');
-                });
+                setTimeout(() => {
+                    toast.classList.add('opacity-0', 'translate-y-2');
+                    setTimeout(() => toast.remove(), 300);
+                }, 4500);
+            }
+            window.showToast = showToast;
 
-                var filename = fileMap[targetStatus] || 'lojas_oxxo.csv';
-                downloadFile('\uFEFF' + [header.join(';')].concat(lines).join('\n'), filename, 'text/csv;charset=utf-8;');
-                window.showToast('CSV exportado: ' + filename + ' (' + scoped.length + ' registros).', 'success');
-            };
-
-            window.exportarCSVInativas = function () {
-                var list = getInactiveStoresList();
-                if (list.length === 0) {
-                    window.showToast('Não há lojas inativas para exportar.', 'warning');
-                    return;
-                }
-                var header = ['Codigo_Loja', 'Nome_Loja', 'CNPJ', 'Flg_Ativo', 'Data_Alteracao'];
-                var lines = list.map(function (r) {
-                    return [r.storeId, '"' + String(r.name || '').replace(/"/g, '""') + '"', r.cnpj || '', 'N', r.updatedAt || ''].join(';');
-                });
-                downloadFile('\uFEFF' + [header.join(';')].concat(lines).join('\n'), 'lojas_inativas_oxxo.csv', 'text/csv;charset=utf-8;');
-                window.showToast('CSV de lojas inativas exportado!', 'success');
-            };
-
-            window.salvarHTMLOffline = function () {
-                var payload = {
-                    updatedAt: new Date().toLocaleString('pt-BR'),
-                    stores: storesList,
-                    tabLoja: Object.keys(tabLojaMap).map(function (k) { return tabLojaMap[k]; })
-                };
-                var html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-                var safeJson = JSON.stringify(payload).replace(/<\/script/gi, '<\\/script');
-                var updated = html.replace(
-                    /<script id="embedded-data-script">[\s\S]*?<\/script>/,
-                    '<script id="embedded-data-script">\n        window.SAVED_STATE = ' + safeJson + ';\n    <\/script>'
-                );
-                downloadFile(updated, 'index.html', 'text/html;charset=utf-8;');
-                window.showToast('HTML offline salvo com todos os dados embutidos!', 'success');
-            };
-
-            window.confirmarResetComSenha = function () {
-                var input = document.getElementById('resetPasswordInput');
-                var err = document.getElementById('resetPasswordError');
-                if (!input || input.value.trim() !== RESET_SECRET) {
-                    if (err) err.classList.remove('hidden');
-                    if (input) { input.focus(); input.select(); }
-                    return;
-                }
-                storesList = [];
-                window.SAVED_STATE = null;
-                try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-                window.limparFiltros();
-                updateHeaderMetadata('Base zerada — pronta para nova carga', 'Base Zerada (0)');
-                renderAll();
-                window.fecharModalReset();
-                window.showToast('Senha confirmada! Dados zerados (0).', 'info');
-            };
-
-            // =========================================================================
-            // FILTROS E RENDERIZAÇÃO
-            // =========================================================================
-            function getScopedRecords() {
-                if (filters.pdv === 'ALL') return storesList;
-                return storesList.filter(function (r) { return String(r.pdv) === String(filters.pdv); });
+            function downloadFile(content, filename, mimeType) {
+                const blob = new Blob([content], { type: mimeType });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
             }
 
-            window.setStatusFilter = function (status) {
-                filters.status = status;
-                var pills = document.querySelectorAll('.status-pill');
-                for (var i = 0; i < pills.length; i++) {
-                    var active = pills[i].getAttribute('data-status') === status;
-                    pills[i].className = active
-                        ? 'status-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#0F172A] text-white shadow-sm transition-all cursor-pointer'
-                        : 'status-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-all cursor-pointer';
+            // =========================================================================
+            // PARSERS (SQL / EXCEL SEPARADO POR TAB OU ESPAÇOS MÚLTIPLOS)
+            // =========================================================================
+            function parseRawLines(rawText) {
+                if (!rawText || typeof rawText !== 'string') return [];
+                const lines = rawText.split(/\r?\n/);
+                const parsed = [];
+
+                for (const line of lines) {
+                    const trimmed = line.trim();
+                    if (!trimmed) continue;
+
+                    const cols = trimmed.includes('\t')
+                        ? trimmed.split('\t').map(c => c.trim())
+                        : trimmed.split(/\s{2,}/).map(c => c.trim());
+
+                    const storeId = parseInt(cols[0], 10);
+                    if (isNaN(storeId)) continue;
+
+                    let pdv = '1';
+                    let systemVersion = '-';
+                    let libVersion = '-';
+                    let interfaceVersion = '-';
+                    let phpModule = '-';
+                    let pendingStr = '';
+
+                    if (cols.length >= 6) {
+                        const possiblePdv = parseInt(cols[2], 10);
+                        if (!isNaN(possiblePdv)) {
+                            pdv = String(possiblePdv);
+                            systemVersion = cols[3] || '-';
+                            libVersion = cols[4] || '-';
+                            interfaceVersion = cols[5] || '-';
+                            phpModule = cols[6] || '-';
+                            pendingStr = cols.slice(7).join(' | ');
+                        } else {
+                            systemVersion = cols[2] || '-';
+                            libVersion = cols[3] || '-';
+                            interfaceVersion = cols[4] || '-';
+                            phpModule = cols[5] || '-';
+                            pendingStr = cols.slice(6).join(' | ');
+                        }
+                    } else if (cols.length >= 2) {
+                        const possiblePdv = parseInt(cols[2], 10);
+                        if (!isNaN(possiblePdv)) pdv = String(possiblePdv);
+                        systemVersion = cols[3] || cols[1] || '-';
+                    }
+
+                    const pendingTags = pendingStr
+                        ? pendingStr.split('|').map(t => t.trim()).filter(Boolean)
+                        : [];
+
+                    parsed.push({
+                        key: `${storeId}-${pdv}`,
+                        storeId,
+                        pdv,
+                        company: cols[1] || 'OXXO',
+                        systemVersion,
+                        libVersion,
+                        interfaceVersion,
+                        phpModule,
+                        pendingTags
+                    });
                 }
-                renderTable();
-            };
 
-            window.limparFiltros = function () {
-                filters = { status: 'ALL', pdv: 'ALL', pendingTag: 'ALL', search: '' };
-                if (document.getElementById('searchInput')) document.getElementById('searchInput').value = '';
-                if (document.getElementById('filterPdv')) document.getElementById('filterPdv').value = 'ALL';
-                if (document.getElementById('filterPendingTag')) document.getElementById('filterPendingTag').value = 'ALL';
-                window.setStatusFilter('ALL');
+                return parsed;
+            }
+
+            function parseTabLojaLines(rawText) {
+                if (!rawText || typeof rawText !== 'string') return [];
+                const lines = rawText.split(/\r?\n/);
+                const parsed = [];
+
+                for (const line of lines) {
+                    const trimmed = line.trim();
+                    if (!trimmed) continue;
+
+                    const cols = trimmed.includes('\t')
+                        ? trimmed.split('\t').map(c => c.trim())
+                        : trimmed.split(/\s{2,}/).map(c => c.trim());
+
+                    const storeId = parseInt(cols[0], 10);
+                    if (isNaN(storeId)) continue;
+
+                    const flgIdx = cols.findIndex((c, i) => i >= 2 && (c.toUpperCase() === 'S' || c.toUpperCase() === 'N'));
+                    if (flgIdx === -1) continue;
+
+                    parsed.push({
+                        storeId,
+                        company: cols[1] || '',
+                        name: cols[2] || '',
+                        cnpj: flgIdx > 3 ? (cols[3] || '') : '',
+                        flgAtivo: cols[flgIdx].toUpperCase(),
+                        updatedAt: cols[flgIdx + 1] || ''
+                    });
+                }
+
+                return parsed;
+            }
+
+            function isStoreInactive(storeId) {
+                const info = tabLojaMap.get(storeId);
+                return Boolean(info && info.flgAtivo === 'N');
+            }
+
+            function getInactiveStoresList() {
+                return Array.from(tabLojaMap.values())
+                    .filter(item => item.flgAtivo === 'N')
+                    .sort((a, b) => a.storeId - b.storeId);
+            }
+
+            function applyBatchData(existingRecords, libsText, codfonText, pendingText, tabLojaText) {
+                let tabLojaUpdated = 0;
+                if (tabLojaText && tabLojaText.trim()) {
+                    const parsedTab = parseTabLojaLines(tabLojaText);
+                    for (const item of parsedTab) {
+                        tabLojaMap.set(item.storeId, item);
+                        tabLojaUpdated++;
+                    }
+                }
+
+                const map = new Map();
+                existingRecords.forEach(item => {
+                    if (!isStoreInactive(item.storeId)) {
+                        map.set(item.key, { ...item });
+                    }
+                });
+
+                let addedCount = 0;
+                let promotedCount = 0;
+                let ignoredDuplicates = 0;
+                let ignoredInactive = 0;
+
+                // 1. Pendentes Gerais
+                const seenPending = new Set();
+                for (const row of parseRawLines(pendingText)) {
+                    if (isStoreInactive(row.storeId)) { ignoredInactive++; continue; }
+                    if (seenPending.has(row.key)) { ignoredDuplicates++; continue; }
+                    seenPending.add(row.key);
+
+                    if (map.has(row.key)) {
+                        ignoredDuplicates++;
+                    } else {
+                        map.set(row.key, { ...row, status: 'PENDING', statusOrder: 3 });
+                        addedCount++;
+                    }
+                }
+
+                // 2. Libs Atualizadas
+                const seenLibs = new Set();
+                for (const row of parseRawLines(libsText)) {
+                    if (isStoreInactive(row.storeId)) { ignoredInactive++; continue; }
+                    if (seenLibs.has(row.key)) { ignoredDuplicates++; continue; }
+                    seenLibs.add(row.key);
+
+                    const current = map.get(row.key);
+                    if (!current) {
+                        map.set(row.key, { ...row, status: 'IN_PROGRESS', statusOrder: 2 });
+                        addedCount++;
+                    } else if (current.status === 'PENDING') {
+                        map.set(row.key, { ...row, status: 'IN_PROGRESS', statusOrder: 2 });
+                        promotedCount++;
+                    } else {
+                        ignoredDuplicates++;
+                    }
+                }
+
+                // 3. Codfon & Módulo OK
+                const seenCodfon = new Set();
+                for (const row of parseRawLines(codfonText)) {
+                    if (isStoreInactive(row.storeId)) { ignoredInactive++; continue; }
+                    if (seenCodfon.has(row.key)) { ignoredDuplicates++; continue; }
+                    seenCodfon.add(row.key);
+
+                    const current = map.get(row.key);
+                    if (!current) {
+                        map.set(row.key, { ...row, status: 'COMPLETE', statusOrder: 1 });
+                        addedCount++;
+                    } else if (current.status !== 'COMPLETE') {
+                        map.set(row.key, { ...row, status: 'COMPLETE', statusOrder: 1 });
+                        promotedCount++;
+                    } else {
+                        ignoredDuplicates++;
+                    }
+                }
+
+                return {
+                    records: Array.from(map.values()),
+                    addedCount,
+                    promotedCount,
+                    ignoredDuplicates,
+                    ignoredInactive,
+                    tabLojaUpdated
+                };
+            }
+
+            // =========================================================================
+            // PERSISTÊNCIA (GitHub Pages ./dados.json -> SAVED_STATE -> localStorage)
+            // =========================================================================
+            function saveToLocalStorage() {
+                try {
+                    const payload = {
+                        updatedAt: new Date().toLocaleString('pt-BR'),
+                        records: recordsList,
+                        tabLoja: Array.from(tabLojaMap.values())
+                    };
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+                } catch (e) {
+                    console.warn('Erro ao salvar no localStorage:', e);
+                }
+            }
+
+            function updateHeaderMetadata(timestampText, badgeLabel) {
+                const lastUpdateEl = document.getElementById('lastUpdateText');
+                const badgeEl = document.getElementById('dataSourceBadge');
+                if (lastUpdateEl && timestampText) lastUpdateEl.textContent = timestampText;
+                if (badgeEl && badgeLabel) badgeEl.textContent = badgeLabel;
+            }
+
+            async function fetchGithubJsonData(silent) {
+                try {
+                    const response = await fetch('./dados.json?t=' + Date.now(), { cache: 'no-store' });
+                    if (!response.ok) return false;
+                    const data = await response.json();
+                    if (data && Array.isArray(data.records)) {
+                        if (Array.isArray(data.tabLoja)) {
+                            tabLojaMap.clear();
+                            data.tabLoja.forEach(item => tabLojaMap.set(item.storeId, item));
+                        }
+                        recordsList = data.records.filter(r => !isStoreInactive(r.storeId));
+                        saveToLocalStorage();
+                        updateHeaderMetadata(
+                            `Sincronizado via GitHub (dados.json) em ${data.updatedAt || new Date().toLocaleString('pt-BR')}`,
+                            `GitHub JSON (${recordsList.length})`
+                        );
+                        renderAll();
+                        if (!silent) showToast(`Sincronizado com ./dados.json (${recordsList.length} PDVs ativos).`, 'success');
+                        return true;
+                    }
+                } catch (e) {
+                    if (!silent) showToast('Arquivo ./dados.json não encontrado neste diretório.', 'info');
+                }
+                return false;
+            }
+
+            async function loadInitialData() {
+                // 1. Estado embutido via Salvar HTML
+                if (window.SAVED_STATE && Array.isArray(window.SAVED_STATE.records)) {
+                    if (Array.isArray(window.SAVED_STATE.tabLoja)) {
+                        tabLojaMap.clear();
+                        window.SAVED_STATE.tabLoja.forEach(item => tabLojaMap.set(item.storeId, item));
+                    }
+                    recordsList = window.SAVED_STATE.records.filter(r => !isStoreInactive(r.storeId));
+                    updateHeaderMetadata(
+                        `Atualizado em ${window.SAVED_STATE.updatedAt || 'HTML Offline'}`,
+                        `HTML Offline (${recordsList.length})`
+                    );
+                    renderAll();
+                    return;
+                }
+
+                // 2. GitHub Pages ./dados.json
+                const loadedFromGithub = await fetchGithubJsonData(true);
+                if (loadedFromGithub) return;
+
+                // 3. localStorage
+                try {
+                    const savedRaw = localStorage.getItem(STORAGE_KEY);
+                    if (savedRaw) {
+                        const parsed = JSON.parse(savedRaw);
+                        if (parsed && Array.isArray(parsed.records)) {
+                            if (Array.isArray(parsed.tabLoja)) {
+                                tabLojaMap.clear();
+                                parsed.tabLoja.forEach(item => tabLojaMap.set(item.storeId, item));
+                            }
+                            recordsList = parsed.records.filter(r => !isStoreInactive(r.storeId));
+                            updateHeaderMetadata(
+                                recordsList.length > 0 ? `Salvo localmente em ${parsed.updatedAt}` : 'Base zerada — pronta para carga',
+                                recordsList.length > 0 ? `Cache Local (${recordsList.length})` : 'Base Zerada (0)'
+                            );
+                            renderAll();
+                            return;
+                        }
+                    }
+                } catch (e) {
+                    console.warn('Erro ao ler localStorage:', e);
+                }
+
+                // 4. Inicia zerado
+                recordsList = [];
+                updateHeaderMetadata('Base zerada — clique em "Alimentar / Atualizar Dados" para começar', 'Base Zerada (0)');
                 renderAll();
-            };
+            }
 
-            function renderKPIs() {
-                var scoped = getScopedRecords();
-                var total = scoped.length;
-                var complete = scoped.filter(function (r) { return r.status === 'COMPLETE'; }).length;
-                var inProgress = scoped.filter(function (r) { return r.status === 'IN_PROGRESS'; }).length;
-                var pending = scoped.filter(function (r) { return r.status === 'PENDING'; }).length;
+            // =========================================================================
+            // EXPORTAÇÕES (dados.json, CSV, Salvar HTML)
+            // =========================================================================
+            function exportGithubJson() {
+                const payload = {
+                    updatedAt: new Date().toLocaleString('pt-BR'),
+                    records: recordsList,
+                    tabLoja: Array.from(tabLojaMap.values())
+                };
+                downloadFile(JSON.stringify(payload, null, 2), 'dados.json', 'application/json;charset=utf-8;');
+                showToast('dados.json baixado! Suba no GitHub na mesma pasta do index.html.', 'success');
+            }
 
-                var pctC = total ? (complete / total) * 100 : 0;
-                var pctI = total ? (inProgress / total) * 100 : 0;
-                var pctP = total ? (pending / total) * 100 : 0;
+            function exportCsv() {
+                if (recordsList.length === 0) {
+                    showToast('Não há PDVs ativos para exportar.', 'warning');
+                    return;
+                }
+                const header = ['Loja', 'PDV', 'Status', 'Versao_Sistema', 'Versao_Lib', 'Interface_PDV', 'Modulo_PHP', 'Pendencias'];
+                const statusNames = { COMPLETE: 'Concluida', IN_PROGRESS: 'Em Andamento (Lib OK)', PENDING: 'Pendente Geral' };
+                const lines = recordsList.map(r => [
+                    r.storeId,
+                    r.pdv,
+                    statusNames[r.status] || r.status,
+                    r.systemVersion,
+                    r.libVersion,
+                    r.interfaceVersion,
+                    r.phpModule,
+                    `"${(r.pendingTags || []).join(' | ')}"`
+                ].join(';'));
+                downloadFile('\uFEFF' + [header.join(';'), ...lines].join('\n'), 'monitoramento_lojas_oxxo_ativas.csv', 'text/csv;charset=utf-8;');
+                showToast('Relatório CSV de lojas ativas exportado!', 'success');
+            }
 
-                var pdv1 = storesList.filter(function (r) { return String(r.pdv) === '1'; }).length;
-                var pdv2 = storesList.filter(function (r) { return String(r.pdv) === '2'; }).length;
+            function exportInactiveCsv() {
+                const list = getInactiveStoresList();
+                if (list.length === 0) {
+                    showToast('Não há lojas inativas para exportar.', 'warning');
+                    return;
+                }
+                const header = ['Codigo_Loja', 'Nome_Fantasia', 'Razao_Social', 'CNPJ', 'Flg_Ativo', 'Data_Alteracao'];
+                const lines = list.map(r => [
+                    r.storeId,
+                    `"${(r.name || '').replace(/"/g, '""')}"`,
+                    `"${(r.company || '').replace(/"/g, '""')}"`,
+                    r.cnpj || '',
+                    'N',
+                    r.updatedAt || ''
+                ].join(';'));
+                downloadFile('\uFEFF' + [header.join(';'), ...lines].join('\n'), 'lojas_inativas_oxxo.csv', 'text/csv;charset=utf-8;');
+                showToast('Relatório CSV de lojas inativas exportado!', 'success');
+            }
 
-                document.getElementById('progressScopeLabel').textContent = filters.pdv === 'ALL' ? 'Todos os PDVs' : 'PDV 0' + filters.pdv;
-                document.getElementById('progressPercentage').textContent = pctC.toFixed(1) + '%';
-                document.getElementById('progressFraction').textContent = complete + ' de ' + total + ' PDVs concluídos';
-                document.getElementById('progressBarComplete').style.width = pctC + '%';
-                document.getElementById('progressBarInProgress').style.width = pctI + '%';
-                document.getElementById('progressBarPending').style.width = pctP + '%';
-                document.getElementById('pdvSplitSummary').textContent = 'PDV 01: ' + pdv1 + ' • PDV 02: ' + pdv2;
+            function saveStandaloneHtml() {
+                const payload = {
+                    updatedAt: new Date().toLocaleString('pt-BR'),
+                    records: recordsList,
+                    tabLoja: Array.from(tabLojaMap.values())
+                };
+                const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const safeJson = JSON.stringify(payload).replace(/<\/script/gi, '<\\/script');
+                const updatedHtml = html.replace(
+                    /<script id="embedded-data-script">[\s\S]*?<\/script>/,
+                    `<script id="embedded-data-script">\n        window.SAVED_STATE = ${safeJson};\n    <\/script>`
+                );
+                downloadFile(updatedHtml, 'index.html', 'text/html;charset=utf-8;');
+                showToast('HTML offline salvo com todos os dados atuais embutidos!', 'success');
+            }
+
+            // =========================================================================
+            // FILTROS E RENDERIZAÇÃO (KPIs, GRÁFICOS, TABELAS)
+            // =========================================================================
+            function getScopedRecordsByPdv() {
+                if (filters.pdv === 'ALL') return recordsList;
+                return recordsList.filter(r => String(r.pdv) === String(filters.pdv));
+            }
+
+            function setStatusFilter(status) {
+                filters.status = status;
+                document.querySelectorAll('.status-pill').forEach(btn => {
+                    const isActive = btn.getAttribute('data-status') === status;
+                    if (isActive) {
+                        btn.className = 'status-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white shadow-sm transition-all cursor-pointer';
+                    } else {
+                        btn.className = 'status-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-all cursor-pointer';
+                    }
+                });
+                renderTable();
+            }
+
+            function renderKPIsAndProgress() {
+                const scoped = getScopedRecordsByPdv();
+                const total = scoped.length;
+                const complete = scoped.filter(r => r.status === 'COMPLETE').length;
+                const inProgress = scoped.filter(r => r.status === 'IN_PROGRESS').length;
+                const pending = scoped.filter(r => r.status === 'PENDING').length;
+
+                const pctComplete = total ? (complete / total) * 100 : 0;
+                const pctInProgress = total ? (inProgress / total) * 100 : 0;
+                const pctPending = total ? (pending / total) * 100 : 0;
+
+                const pdv1Count = recordsList.filter(r => String(r.pdv) === '1').length;
+                const pdv2Count = recordsList.filter(r => String(r.pdv) === '2').length;
+
+                document.getElementById('progressScopeLabel').textContent = filters.pdv === 'ALL' ? 'Todos os PDVs' : `PDV 0${filters.pdv}`;
+                document.getElementById('progressPercentage').textContent = `${pctComplete.toFixed(1)}%`;
+                document.getElementById('progressFraction').textContent = `${complete} de ${total} PDVs concluídos`;
+                document.getElementById('progressBarComplete').style.width = `${pctComplete}%`;
+                document.getElementById('progressBarInProgress').style.width = `${pctInProgress}%`;
+                document.getElementById('progressBarPending').style.width = `${pctPending}%`;
+                document.getElementById('pdvSplitSummary').textContent = `PDV 01: ${pdv1Count} • PDV 02: ${pdv2Count}`;
 
                 document.getElementById('kpiTotalPdvs').textContent = total;
-                document.getElementById('kpiTotalSubtitle').textContent = pdv1 + ' PDV 01 + ' + pdv2 + ' PDV 02';
+                document.getElementById('kpiTotalSubtitle').textContent = `${pdv1Count} PDV 01 + ${pdv2Count} PDV 02`;
                 document.getElementById('kpiCompleteCount').textContent = complete;
-                document.getElementById('kpiCompletePct').textContent = pctC.toFixed(1) + '%';
+                document.getElementById('kpiCompletePct').textContent = `${pctComplete.toFixed(1)}%`;
                 document.getElementById('kpiInProgressCount').textContent = inProgress;
-                document.getElementById('kpiInProgressPct').textContent = pctI.toFixed(1) + '%';
+                document.getElementById('kpiInProgressPct').textContent = `${pctInProgress.toFixed(1)}%`;
                 document.getElementById('kpiPendingCount').textContent = pending;
-                document.getElementById('kpiPendingPct').textContent = pctP.toFixed(1) + '%';
-                document.getElementById('chartStatusBadge').textContent = total + ' PDVs';
+                document.getElementById('kpiPendingPct').textContent = `${pctPending.toFixed(1)}%`;
 
-                var counts = { ALL: total, COMPLETE: complete, IN_PROGRESS: inProgress, PENDING: pending };
-                var names = { ALL: 'Todos', COMPLETE: 'Concluída', IN_PROGRESS: 'Em Andamento', PENDING: 'Pendente Geral' };
-                var pills = document.querySelectorAll('.status-pill');
-                for (var i = 0; i < pills.length; i++) {
-                    var st = pills[i].getAttribute('data-status');
-                    pills[i].textContent = names[st] + ' (' + counts[st] + ')';
-                }
+                // Atualiza contadores nas pills
+                const statusCounts = { ALL: total, COMPLETE: complete, IN_PROGRESS: inProgress, PENDING: pending };
+                const statusLabels = { ALL: 'Todos', COMPLETE: 'Concluída', IN_PROGRESS: 'Em Andamento', PENDING: 'Pendente Geral' };
+                document.querySelectorAll('.status-pill').forEach(btn => {
+                    const st = btn.getAttribute('data-status');
+                    btn.textContent = `${statusLabels[st]} (${statusCounts[st]})`;
+                });
+
+                document.getElementById('chartStatusBadge').textContent = `${total} PDVs`;
             }
 
             function renderCharts() {
-                try {
-                    if (typeof Chart === 'undefined') {
-                        document.getElementById('statusChartFallback').classList.remove('hidden');
-                        document.getElementById('libChartFallback').classList.remove('hidden');
-                        return;
-                    }
-                    document.getElementById('statusChartFallback').classList.add('hidden');
-                    document.getElementById('libChartFallback').classList.add('hidden');
+                if (typeof Chart === 'undefined') return;
+                const scoped = getScopedRecordsByPdv();
+                const complete = scoped.filter(r => r.status === 'COMPLETE').length;
+                const inProgress = scoped.filter(r => r.status === 'IN_PROGRESS').length;
+                const pending = scoped.filter(r => r.status === 'PENDING').length;
 
-                    var scoped = getScopedRecords();
-                    var complete = scoped.filter(function (r) { return r.status === 'COMPLETE'; }).length;
-                    var inProgress = scoped.filter(function (r) { return r.status === 'IN_PROGRESS'; }).length;
-                    var pending = scoped.filter(function (r) { return r.status === 'PENDING'; }).length;
-
-                    var sCtx = document.getElementById('statusChart');
-                    if (sCtx) {
-                        if (statusChartInstance) statusChartInstance.destroy();
-                        statusChartInstance = new Chart(sCtx, {
-                            type: 'doughnut',
-                            data: {
-                                labels: ['Concluída (100% OK)', 'Em Andamento (Lib OK)', 'Pendente Geral'],
-                                datasets: [{ data: [complete, inProgress, pending], backgroundColor: ['#10b981', '#3b82f6', '#f59e0b'], borderColor: '#fff', borderWidth: 3 }]
-                            },
-                            options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom' } } }
-                        });
-                    }
-
-                    var lCtx = document.getElementById('libVersionChart');
-                    if (lCtx) {
-                        var libCounts = {};
-                        for (var i = 0; i < scoped.length; i++) {
-                            var lib = scoped[i].libVersion && scoped[i].libVersion !== '-' ? scoped[i].libVersion : 'Sem info';
-                            libCounts[lib] = (libCounts[lib] || 0) + 1;
+                // Gráfico 1: Rosca por Status
+                const statusCtx = document.getElementById('statusChart');
+                if (statusCtx) {
+                    if (statusChartInstance) statusChartInstance.destroy();
+                    statusChartInstance = new Chart(statusCtx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['Concluída (100% OK)', 'Em Andamento (Lib OK)', 'Pendente Geral'],
+                            datasets: [{
+                                data: [complete, inProgress, pending],
+                                backgroundColor: ['#10b981', '#3b82f6', '#f59e0b'],
+                                borderColor: '#ffffff',
+                                borderWidth: 3
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            cutout: '62%',
+                            plugins: {
+                                legend: { position: 'bottom', labels: { font: { family: 'Inter', size: 11 } } }
+                            }
                         }
-                        var sorted = Object.keys(libCounts).map(function (k) { return [k, libCounts[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 8);
-                        if (libVersionChartInstance) libVersionChartInstance.destroy();
-                        libVersionChartInstance = new Chart(lCtx, {
-                            type: 'bar',
-                            data: {
-                                labels: sorted.map(function (x) { return x[0]; }),
-                                datasets: [{ label: 'PDVs', data: sorted.map(function (x) { return x[1]; }), backgroundColor: '#DC2626', borderRadius: 6 }]
+                    });
+                }
+
+                // Gráfico 2: Barras por Versão de Lib
+                const libCtx = document.getElementById('libVersionChart');
+                if (libCtx) {
+                    const libCounts = {};
+                    scoped.forEach(r => {
+                        const lib = (r.libVersion && r.libVersion !== '-') ? r.libVersion : 'Sem info';
+                        libCounts[lib] = (libCounts[lib] || 0) + 1;
+                    });
+                    const sortedLibs = Object.entries(libCounts)
+                        .sort((a, b) => b[1] - a[1])
+                        .slice(0, 8);
+
+                    if (libVersionChartInstance) libVersionChartInstance.destroy();
+                    libVersionChartInstance = new Chart(libCtx, {
+                        type: 'bar',
+                        data: {
+                            labels: sortedLibs.map(i => i[0]),
+                            datasets: [{
+                                label: 'Qtd. PDVs',
+                                data: sortedLibs.map(i => i[1]),
+                                backgroundColor: '#DC2626',
+                                borderRadius: 6
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: { display: false }
                             },
-                            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
-                        });
-                    }
-                } catch (err) {
-                    console.warn('Falha ao renderizar Chart.js (seguindo sem gráficos):', err);
+                            scales: {
+                                x: { ticks: { font: { family: 'Inter', size: 10 } } },
+                                y: { beginAtZero: true, ticks: { precision: 0, font: { family: 'Inter', size: 10 } } }
+                            }
+                        }
+                    });
                 }
             }
 
             function renderTable() {
-                var emptyState = document.getElementById('emptyStateContainer');
-                var tableWrapper = document.getElementById('tableWrapper');
-                var tbody = document.getElementById('storesTableBody');
-                var countInfo = document.getElementById('tableCountInfo');
+                const emptyState = document.getElementById('emptyStateContainer');
+                const tableWrapper = document.getElementById('tableWrapper');
+                const tbody = document.getElementById('storesTableBody');
+                const countInfo = document.getElementById('tableCountInfo');
 
-                if (storesList.length === 0) {
+                if (recordsList.length === 0) {
                     emptyState.classList.remove('hidden');
                     tableWrapper.classList.add('hidden');
                     countInfo.textContent = 'Exibindo 0 de 0 registros';
                     return;
                 }
+
                 emptyState.classList.add('hidden');
                 tableWrapper.classList.remove('hidden');
 
-                var q = (filters.search || '').trim().toLowerCase();
-                var list = getScopedRecords().filter(function (r) {
+                const q = (filters.search || '').trim().toLowerCase();
+                let list = getScopedRecordsByPdv().filter(r => {
                     if (filters.status !== 'ALL' && r.status !== filters.status) return false;
-                    if (filters.pendingTag !== 'ALL' && (r.pendingTags || []).indexOf(filters.pendingTag) === -1) return false;
-                    if (q && String(r.storeId).indexOf(q) === -1 && String(r.libVersion).toLowerCase().indexOf(q) === -1) return false;
+                    if (filters.pendingTag !== 'ALL' && !(r.pendingTags || []).includes(filters.pendingTag)) return false;
+                    if (q && !String(r.storeId).includes(q) && !String(r.libVersion).toLowerCase().includes(q) && !String(r.systemVersion).toLowerCase().includes(q)) {
+                        return false;
+                    }
                     return true;
                 });
 
-                var dir = sortConfig.dir === 'asc' ? 1 : -1;
-                list.sort(function (a, b) {
-                    var va = a[sortConfig.key], vb = b[sortConfig.key];
+                // Ordenação
+                const dir = sortConfig.dir === 'asc' ? 1 : -1;
+                list.sort((a, b) => {
+                    const va = a[sortConfig.key];
+                    const vb = b[sortConfig.key];
                     if (typeof va === 'number' && typeof vb === 'number') return (va - vb) * dir;
                     return String(va || '').localeCompare(String(vb || '')) * dir;
                 });
 
-                countInfo.textContent = 'Exibindo ' + list.length + ' de ' + storesList.length + ' registros';
-                var badges = {
-                    COMPLETE: '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 border border-emerald-200">Concluída 100% OK</span>',
-                    IN_PROGRESS: '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-700 border border-blue-200">Em Andamento (Lib OK)</span>',
-                    PENDING: '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">Pendente Geral</span>'
+                countInfo.textContent = `Exibindo ${list.length} de ${recordsList.length} registros`;
+
+                const statusBadgeMap = {
+                    COMPLETE: '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 border border-emerald-200">Concluída 100% OK</span>',
+                    IN_PROGRESS: '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-700 border border-blue-200">Em Andamento (Lib OK)</span>',
+                    PENDING: '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">Pendente Geral</span>'
                 };
 
-                tbody.innerHTML = list.map(function (r) {
-                    var tags = (r.pendingTags || []).map(function (t) {
-                        return '<span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-mono border border-slate-200 mr-1 mb-0.5">' + escapeHtml(t) + '</span>';
-                    }).join('');
-                    var isDone = r.status === 'COMPLETE';
-                    var safeKey = escapeHtml(r.key);
-                    var checkboxHtml = '<label class="inline-flex items-center justify-center cursor-pointer p-1.5 rounded-lg hover:bg-emerald-50 transition-colors" title="' + (isDone ? 'Desmarcar para reverter status' : 'Marcar como Concluída (100% OK)') + '">' +
-                        '<input type="checkbox" ' + (isDone ? 'checked' : '') + ' onchange="window.toggleManualStatus(\'' + safeKey + '\', this.checked)" class="w-4 h-4 rounded border-slate-300 text-emerald-600 accent-emerald-600 focus:ring-emerald-500 cursor-pointer">' +
-                        '</label>';
-                    return '<tr class="hover:bg-slate-50">' +
-                        '<td class="py-3 px-4 font-bold font-mono text-slate-900">' + escapeHtml(r.storeId) + '</td>' +
-                        '<td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded-md bg-slate-100 font-bold text-slate-700 text-[11px]">PDV 0' + escapeHtml(r.pdv) + '</span></td>' +
-                        '<td class="py-3 px-4">' + (badges[r.status] || escapeHtml(r.status)) + '</td>' +
-                        '<td class="py-3 px-4 font-mono text-slate-700">' + escapeHtml(r.systemVersion) + '</td>' +
-                        '<td class="py-3 px-4 font-mono font-semibold text-slate-800">' + escapeHtml(r.libVersion) + '</td>' +
-                        '<td class="py-3 px-4 font-mono text-slate-600">' + escapeHtml(r.interfaceVersion) + '</td>' +
-                        '<td class="py-3 px-4 font-mono text-slate-600">' + escapeHtml(r.phpModule) + '</td>' +
-                        '<td class="py-3 px-4">' + (tags || '-') + '</td>' +
-                        '<td class="py-3 px-4 text-center">' + checkboxHtml + '</td></tr>';
+                tbody.innerHTML = list.map(r => {
+                    const tagsHtml = (r.pendingTags || []).map(tag =>
+                        `<span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-mono border border-slate-200 mr-1 mb-0.5">${escapeHtml(tag)}</span>`
+                    ).join('');
+                    return `
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="py-3 px-4 font-bold font-mono text-slate-900">${escapeHtml(r.storeId)}</td>
+                            <td class="py-3 px-4 text-center"><span class="inline-flex px-2 py-0.5 rounded-md bg-slate-100 font-bold text-slate-700 text-[11px]">PDV 0${escapeHtml(r.pdv)}</span></td>
+                            <td class="py-3 px-4">${statusBadgeMap[r.status] || escapeHtml(r.status)}</td>
+                            <td class="py-3 px-4 font-mono text-slate-700">${escapeHtml(r.systemVersion)}</td>
+                            <td class="py-3 px-4 font-mono font-semibold text-slate-800">${escapeHtml(r.libVersion)}</td>
+                            <td class="py-3 px-4 font-mono text-slate-600">${escapeHtml(r.interfaceVersion)}</td>
+                            <td class="py-3 px-4 font-mono text-slate-600">${escapeHtml(r.phpModule)}</td>
+                            <td class="py-3 px-4">${tagsHtml || '<span class="text-slate-400">-</span>'}</td>
+                        </tr>
+                    `;
                 }).join('');
             }
 
             function renderInactiveTable() {
-                var all = getInactiveStoresList();
-                document.getElementById('inactiveTabBadge').textContent = all.length;
-                document.getElementById('inactiveHeaderCount').textContent = all.length;
-                document.getElementById('kpiInactiveCount').textContent = all.length;
+                const allInactive = getInactiveStoresList();
+                document.getElementById('inactiveTabBadge').textContent = allInactive.length;
+                document.getElementById('inactiveHeaderCount').textContent = allInactive.length;
+                document.getElementById('kpiInactiveCount').textContent = allInactive.length;
 
-                var q = (inactiveSearchQuery || '').trim().toLowerCase();
-                var filtered = all.filter(function (i) {
+                const q = (inactiveSearchQuery || '').trim().toLowerCase();
+                const filtered = allInactive.filter(item => {
                     if (!q) return true;
-                    return String(i.storeId).indexOf(q) !== -1 || (i.name || '').toLowerCase().indexOf(q) !== -1 || (i.cnpj || '').toLowerCase().indexOf(q) !== -1;
+                    return String(item.storeId).includes(q)
+                        || (item.name || '').toLowerCase().includes(q)
+                        || (item.company || '').toLowerCase().includes(q)
+                        || (item.cnpj || '').toLowerCase().includes(q);
                 });
 
-                document.getElementById('inactiveTableCountInfo').textContent = 'Exibindo ' + filtered.length + ' de ' + all.length + ' lojas inativas';
-                var tbody = document.getElementById('inactiveTableBody');
+                document.getElementById('inactiveTableCountInfo').textContent = `Exibindo ${filtered.length} de ${allInactive.length} lojas inativas`;
+
+                const tbody = document.getElementById('inactiveTableBody');
                 if (filtered.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="5" class="py-10 text-center text-slate-500 text-xs">Nenhuma loja inativa carregada. Use a aba <strong>4. Cadastro TAB_LOJA</strong> ou <strong>Importar JSON</strong>.</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="5" class="py-10 text-center text-slate-500 text-xs">Nenhuma loja inativa carregada. Use a aba <strong>4. Cadastro TAB_LOJA</strong> no botão <strong>Alimentar / Atualizar Dados</strong>.</td></tr>';
                     return;
                 }
-                tbody.innerHTML = filtered.map(function (i) {
-                    return '<tr class="hover:bg-red-50/40">' +
-                        '<td class="py-3 px-4 font-bold font-mono text-slate-900">' + escapeHtml(i.storeId) + '</td>' +
-                        '<td class="py-3 px-4 font-semibold text-slate-800">' + (i.name ? escapeHtml(i.name) : '<span class="text-slate-400 italic">Sem nome</span>') + '</td>' +
-                        '<td class="py-3 px-4 font-mono text-slate-600">' + (i.cnpj && i.cnpj !== 'NULL' ? escapeHtml(i.cnpj) : '-') + '</td>' +
-                        '<td class="py-3 px-4 text-center"><span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700 border border-red-200">N</span></td>' +
-                        '<td class="py-3 px-4 font-mono text-slate-500">' + escapeHtml(i.updatedAt || '-') + '</td></tr>';
-                }).join('');
+
+                tbody.innerHTML = filtered.map(item => `
+                    <tr class="hover:bg-red-50/40 transition-colors">
+                        <td class="py-3 px-4 font-bold font-mono text-slate-900">${escapeHtml(item.storeId)}</td>
+                        <td class="py-3 px-4">
+                            <span class="block font-semibold text-slate-800">${item.name ? escapeHtml(item.name) : '<span class="text-slate-400 italic">Sem nome</span>'}</span>
+                            ${item.company ? `<span class="block text-[11px] text-slate-500">${escapeHtml(item.company)}</span>` : ''}
+                        </td>
+                        <td class="py-3 px-4 font-mono text-slate-600">${item.cnpj && item.cnpj !== 'NULL' ? escapeHtml(item.cnpj) : '-'}</td>
+                        <td class="py-3 px-4 text-center"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700 border border-red-200">N (Inativa)</span></td>
+                        <td class="py-3 px-4 font-mono text-slate-500">${escapeHtml(item.updatedAt || '-')}</td>
+                    </tr>
+                `).join('');
             }
 
             function renderAll() {
-                renderKPIs();
+                renderKPIsAndProgress();
                 renderCharts();
                 renderTable();
                 renderInactiveTable();
             }
 
+            function updateModalLineCounter() {
+                const cLibs = parseRawLines(document.getElementById('inputLibs').value).length;
+                const cCodfon = parseRawLines(document.getElementById('inputCodfon').value).length;
+                const cPending = parseRawLines(document.getElementById('inputPending').value).length;
+                const cTabLoja = parseTabLojaLines(document.getElementById('inputTabLoja').value).length;
+                const total = cLibs + cCodfon + cPending + cTabLoja;
+
+                document.getElementById('modalFilledBadge').textContent = total === 0
+                    ? 'Nenhuma linha detectada ainda'
+                    : `Detectadas: ${cLibs} Libs • ${cCodfon} Codfon • ${cPending} Pendentes • ${cTabLoja} TAB_LOJA`;
+            }
+
             // =========================================================================
-            // INICIALIZAÇÃO
+            // INICIALIZAÇÃO E VÍNCULO DE EVENTOS
             // =========================================================================
-            document.addEventListener('DOMContentLoaded', function () {
+            document.addEventListener('DOMContentLoaded', () => {
                 loadInitialData();
 
-                ['inputLibs', 'inputCodfon', 'inputPending', 'inputTabLoja'].forEach(function (id) {
-                    var el = document.getElementById(id);
-                    if (el) el.addEventListener('input', updateModalLineCounter);
+                // Contadores do modal
+                ['inputLibs', 'inputCodfon', 'inputPending', 'inputTabLoja'].forEach(id => {
+                    document.getElementById(id).addEventListener('input', updateModalLineCounter);
                 });
 
-                var searchEl = document.getElementById('searchInput');
-                if (searchEl) searchEl.addEventListener('input', function (e) { filters.search = e.target.value; renderTable(); });
+                // Processar importação
+                document.getElementById('btnProcessImport').addEventListener('click', () => {
+                    const libsVal = document.getElementById('inputLibs').value;
+                    const codfonVal = document.getElementById('inputCodfon').value;
+                    const pendingVal = document.getElementById('inputPending').value;
+                    const tabLojaVal = document.getElementById('inputTabLoja').value;
 
-                var pdvEl = document.getElementById('filterPdv');
-                if (pdvEl) pdvEl.addEventListener('change', function (e) { filters.pdv = e.target.value; renderAll(); });
+                    if (!libsVal.trim() && !codfonVal.trim() && !pendingVal.trim() && !tabLojaVal.trim()) {
+                        showToast('Cole pelo menos uma lista antes de processar.', 'warning');
+                        return;
+                    }
 
-                var tagEl = document.getElementById('filterPendingTag');
-                if (tagEl) tagEl.addEventListener('change', function (e) { filters.pendingTag = e.target.value; renderTable(); });
+                    const result = applyBatchData(recordsList, libsVal, codfonVal, pendingVal, tabLojaVal);
+                    recordsList = result.records;
+                    window.SAVED_STATE = null;
+                    saveToLocalStorage();
 
-                var inactSearchEl = document.getElementById('inactiveSearchInput');
-                if (inactSearchEl) inactSearchEl.addEventListener('input', function (e) { inactiveSearchQuery = e.target.value; renderInactiveTable(); });
+                    updateHeaderMetadata(`Atualizado em ${new Date().toLocaleString('pt-BR')}`, `Base Ativa (${recordsList.length} PDVs)`);
 
-                var pwdEl = document.getElementById('resetPasswordInput');
-                if (pwdEl) {
-                    pwdEl.addEventListener('keydown', function (e) {
-                        if (e.key === 'Enter') { e.preventDefault(); window.confirmarResetComSenha(); }
+                    ['inputLibs', 'inputCodfon', 'inputPending', 'inputTabLoja'].forEach(id => {
+                        document.getElementById(id).value = '';
                     });
+                    updateModalLineCounter();
+                    window.closeModal('importModal');
+                    renderAll();
+
+                    const inativasMsg = result.ignoredInactive > 0 ? `, ${result.ignoredInactive} inativas ignoradas` : '';
+                    const tabMsg = result.tabLojaUpdated > 0 ? `, ${result.tabLojaUpdated} cadastros TAB_LOJA` : '';
+                    showToast(
+                        `Concluído! +${result.addedCount} adicionados, ${result.promotedCount} promovidos, ${result.ignoredDuplicates} repetidos ignorados${inativasMsg}${tabMsg}.`,
+                        'success'
+                    );
+                });
+
+                // Exportações e sincronização
+                document.getElementById('btnExportJson').addEventListener('click', exportGithubJson);
+                document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
+                document.getElementById('btnExportInactiveCsv').addEventListener('click', exportInactiveCsv);
+                document.getElementById('btnSaveHtml').addEventListener('click', saveStandaloneHtml);
+                document.getElementById('btnReloadGithubJson').addEventListener('click', () => fetchGithubJsonData(false));
+
+                // Busca na aba de inativas
+                document.getElementById('inactiveSearchInput').addEventListener('input', (e) => {
+                    inactiveSearchQuery = e.target.value;
+                    renderInactiveTable();
+                });
+
+                // Zerar Tudo (0) protegido por senha (995000)
+                const resetPwdInput = document.getElementById('resetPasswordInput');
+                const resetPwdError = document.getElementById('resetPasswordError');
+
+                function executeProtectedReset() {
+                    if ((resetPwdInput.value || '').trim() !== RESET_SECRET) {
+                        resetPwdError.classList.remove('hidden');
+                        resetPwdInput.classList.add('border-[#DC2626]', 'bg-red-50/40');
+                        resetPwdInput.focus();
+                        resetPwdInput.select();
+                        return;
+                    }
+
+                    recordsList = [];
+                    window.SAVED_STATE = null;
+                    localStorage.removeItem(STORAGE_KEY);
+                    filters = { status: 'ALL', pdv: 'ALL', pendingTag: 'ALL', search: '' };
+                    document.getElementById('searchInput').value = '';
+                    document.getElementById('filterPdv').value = 'ALL';
+                    document.getElementById('filterPendingTag').value = 'ALL';
+                    setStatusFilter('ALL');
+                    updateHeaderMetadata('Base zerada — pronta para nova carga', 'Base Zerada (0)');
+                    renderAll();
+                    window.closeModal('confirmResetModal');
+                    showToast('Senha confirmada! Dados de atualização zerados (0).', 'info');
                 }
 
-                var headers = document.querySelectorAll('.sort-header');
-                for (var h = 0; h < headers.length; h++) {
-                    headers[h].addEventListener('click', function () {
-                        var k = this.getAttribute('data-sort');
-                        if (sortConfig.key === k) sortConfig.dir = sortConfig.dir === 'asc' ? 'desc' : 'asc';
-                        else { sortConfig.key = k; sortConfig.dir = 'asc'; }
+                document.getElementById('btnResetAll').addEventListener('click', () => {
+                    resetPwdInput.value = '';
+                    resetPwdError.classList.add('hidden');
+                    resetPwdInput.classList.remove('border-[#DC2626]', 'bg-red-50/40');
+                    window.openModal('confirmResetModal');
+                    setTimeout(() => resetPwdInput.focus(), 50);
+                });
+
+                resetPwdInput.addEventListener('input', () => {
+                    resetPwdError.classList.add('hidden');
+                    resetPwdInput.classList.remove('border-[#DC2626]', 'bg-red-50/40');
+                });
+
+                resetPwdInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        executeProtectedReset();
+                    }
+                });
+
+                document.getElementById('btnConfirmReset').addEventListener('click', executeProtectedReset);
+
+                // Filtros e KPIs clicáveis
+                document.querySelectorAll('.status-pill').forEach(btn => {
+                    btn.addEventListener('click', () => setStatusFilter(btn.getAttribute('data-status')));
+                });
+                document.getElementById('kpiCardAll').addEventListener('click', () => setStatusFilter('ALL'));
+                document.getElementById('kpiCardComplete').addEventListener('click', () => setStatusFilter('COMPLETE'));
+                document.getElementById('kpiCardInProgress').addEventListener('click', () => setStatusFilter('IN_PROGRESS'));
+                document.getElementById('kpiCardPending').addEventListener('click', () => setStatusFilter('PENDING'));
+
+                document.getElementById('searchInput').addEventListener('input', (e) => {
+                    filters.search = e.target.value;
+                    renderTable();
+                });
+                document.getElementById('filterPdv').addEventListener('change', (e) => {
+                    filters.pdv = e.target.value;
+                    renderAll();
+                });
+                document.getElementById('filterPendingTag').addEventListener('change', (e) => {
+                    filters.pendingTag = e.target.value;
+                    renderTable();
+                });
+                document.getElementById('btnClearFilters').addEventListener('click', () => {
+                    filters = { status: 'ALL', pdv: 'ALL', pendingTag: 'ALL', search: '' };
+                    document.getElementById('searchInput').value = '';
+                    document.getElementById('filterPdv').value = 'ALL';
+                    document.getElementById('filterPendingTag').value = 'ALL';
+                    setStatusFilter('ALL');
+                    renderAll();
+                });
+
+                // Ordenação da tabela
+                document.querySelectorAll('.sort-header').forEach(th => {
+                    th.addEventListener('click', () => {
+                        const key = th.getAttribute('data-sort');
+                        if (sortConfig.key === key) {
+                            sortConfig.dir = sortConfig.dir === 'asc' ? 'desc' : 'asc';
+                        } else {
+                            sortConfig.key = key;
+                            sortConfig.dir = 'asc';
+                        }
                         renderTable();
                     });
-                }
+                });
 
                 // Fechar modais clicando fora ou pressionando ESC
-                ['importModal', 'confirmResetModal'].forEach(function (id) {
-                    var m = document.getElementById(id);
-                    if (m) m.addEventListener('click', function (e) {
-                        if (e.target === m) {
-                            if (id === 'importModal') window.fecharModalAlimentar();
-                            else window.fecharModalReset();
-                        }
+                ['importModal', 'githubGuideModal', 'confirmResetModal'].forEach(modalId => {
+                    const el = document.getElementById(modalId);
+                    el.addEventListener('click', (e) => {
+                        if (e.target === el) window.closeModal(modalId);
                     });
                 });
 
-                document.addEventListener('keydown', function (e) {
+                document.addEventListener('keydown', (e) => {
                     if (e.key === 'Escape') {
-                        window.fecharModalAlimentar();
-                        window.fecharModalReset();
+                        window.closeModal('importModal');
+                        window.closeModal('githubGuideModal');
+                        window.closeModal('confirmResetModal');
                     }
                 });
             });
