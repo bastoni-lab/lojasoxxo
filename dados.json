@@ -1,5 +1,5 @@
 {
-  "updatedAt": "22/12/2026, 14:41:29",
+  "updatedAt": "22/12/2026, 15:11:26",
   "records": [
     {
       "key": "1-1",
@@ -3955,37 +3955,6 @@
       ],
       "status": "PENDING",
       "statusOrder": 3
-    },
-    {
-      "key": "249-1",
-      "storeId": 249,
-      "pdv": "1",
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
-      "modulePhp": "2_14_182_158_25337",
-      "pendingTags": [
-        "VERSAO",
-        "VERSAO_LIB",
-        "VERSAO_INTERFACE_PDV",
-        "MODULOPHP"
-      ],
-      "status": "PENDING",
-      "statusOrder": 3
-    },
-    {
-      "key": "249-2",
-      "storeId": 249,
-      "pdv": "2",
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_161",
-      "interfaceVersion": "1.14.189.159-26258-oxxo-v1.1",
-      "phpModule": "2_14_190_162c_26258",
-      "pendingTags": [],
-      "status": "COMPLETE",
-      "statusOrder": 1
     },
     {
       "key": "250-2",
@@ -8550,39 +8519,6 @@
     {
       "key": "513-2",
       "storeId": 513,
-      "pdv": "2",
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "systemVersion": "TZMN_1_X_X_822c",
-      "libVersion": "ZLIB_1_0_149",
-      "interfacePdv": "1.14.179.150-25303",
-      "modulePhp": "2_14_182_158_25337",
-      "pendingTags": [
-        "VERSAO",
-        "VERSAO_LIB",
-        "VERSAO_INTERFACE_PDV",
-        "MODULOPHP"
-      ],
-      "status": "PENDING",
-      "statusOrder": 3
-    },
-    {
-      "key": "514-1",
-      "storeId": 514,
-      "pdv": "1",
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "systemVersion": "ZMAN_1_X_X_834g",
-      "libVersion": "ZLIB_1_0_161",
-      "interfacePdv": "1.14.189.159-26258-oxxo-v1.1",
-      "modulePhp": "2_14_190_162c_26258",
-      "pendingTags": [
-        "VERSAO_INTERFACE_PDV"
-      ],
-      "status": "COMPLETE",
-      "statusOrder": 1
-    },
-    {
-      "key": "514-2",
-      "storeId": 514,
       "pdv": "2",
       "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
       "systemVersion": "TZMN_1_X_X_822c",
@@ -20460,11 +20396,11 @@
     },
     {
       "storeId": 735,
-      "company": "",
-      "name": "",
+      "company": "OXXO",
+      "name": "LOJA 735 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2025-02-06 00:00:00.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 723,
@@ -20988,11 +20924,11 @@
     },
     {
       "storeId": 76,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1089310 OXXO ALBUQUERQUE",
-      "cnpj": "26563652005863",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 76 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 171,
@@ -21392,7 +21328,7 @@
       "name": "LOJA 649 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 239,
@@ -21496,7 +21432,7 @@
       "name": "LOJA 154 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 461,
@@ -21776,7 +21712,7 @@
       "name": "LOJA 145 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 82,
@@ -21828,11 +21764,11 @@
     },
     {
       "storeId": 156,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1094005 OXXO FRANCISCO ARRUDA",
-      "cnpj": "26563652015583",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 156 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 247,
@@ -21940,11 +21876,11 @@
     },
     {
       "storeId": 330,
-      "company": "",
-      "name": "1104515 OXXO CHICO NOBRE",
+      "company": "OXXO",
+      "name": "LOJA 330 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2023-01-16 00:00:00.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 628,
@@ -22280,7 +22216,7 @@
       "name": "LOJA 140 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 266,
@@ -22652,11 +22588,11 @@
     },
     {
       "storeId": 192,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1094932 OXXO ASIA",
-      "cnpj": "26563652022369",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 192 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 633,
@@ -22680,7 +22616,7 @@
       "name": "LOJA 137 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 485,
@@ -22700,11 +22636,11 @@
     },
     {
       "storeId": 514,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1104831 OXXO BRAMO",
-      "cnpj": "26563652056425",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 514 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 773,
@@ -22772,11 +22708,11 @@
     },
     {
       "storeId": 24,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1086169 OXXO TIRADENTES",
-      "cnpj": "26563652000802",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 24 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 87,
@@ -22912,7 +22848,7 @@
       "name": "LOJA 73 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 829,
@@ -23064,7 +23000,7 @@
       "name": "LOJA 158 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 760,
@@ -23112,7 +23048,7 @@
       "name": "LOJA 22 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 3,
@@ -23692,11 +23628,11 @@
     },
     {
       "storeId": 160,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1094137 OXXO ANTONIO AGU",
-      "cnpj": "26563652016393",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 160 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 661,
@@ -24268,11 +24204,11 @@
     },
     {
       "storeId": 707,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1110217 OXXO DJALMA SODRE",
-      "cnpj": "26563652075993",
-      "flgAtivo": "S",
-      "updatedAt": "2026-05-27 11:36:31.000"
+      "company": "OXXO",
+      "name": "LOJA 707 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 862,
@@ -24428,11 +24364,11 @@
     },
     {
       "storeId": 101,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1090321 SELECT GASPARINI",
-      "cnpj": "26563652009001",
+      "company": "OXXO",
+      "name": "LOJA 101 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-01-30 16:33:51.925"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 837,
@@ -25228,11 +25164,11 @@
     },
     {
       "storeId": 175,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1094439 OXXO ROCHA RAMALHO",
-      "cnpj": "26563652016806",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 175 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 642,
@@ -25252,11 +25188,11 @@
     },
     {
       "storeId": 4,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1049279 SELECT JAU",
-      "cnpj": "26563652003496",
+      "company": "OXXO",
+      "name": "LOJA 4 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-03-12 13:06:01.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 672,
@@ -25292,11 +25228,11 @@
     },
     {
       "storeId": 249,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1096626 OXXO IPANEMA",
-      "cnpj": "26563652025031",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 249 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 683,
@@ -25340,11 +25276,11 @@
     },
     {
       "storeId": 6,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1061701 SELECT VO JOAO",
-      "cnpj": "26563652000209",
+      "company": "OXXO",
+      "name": "LOJA 6 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-06-08 11:58:25.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 357,
@@ -25924,11 +25860,11 @@
     },
     {
       "storeId": 731,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1112722 OXXO FUTS",
-      "cnpj": "NULL",
+      "company": "OXXO",
+      "name": "LOJA 731 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2025-02-26 00:00:00.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 386,
@@ -25976,7 +25912,7 @@
       "name": "LOJA 684 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 390,
@@ -25988,11 +25924,11 @@
     },
     {
       "storeId": 713,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1110857 OXXO CALACHE",
-      "cnpj": "26563652076701",
-      "flgAtivo": "S",
-      "updatedAt": "2026-05-27 11:19:39.000"
+      "company": "OXXO",
+      "name": "LOJA 713 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 408,
@@ -26004,11 +25940,11 @@
     },
     {
       "storeId": 19,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1086060 SELECT ELOY CHAVES",
-      "cnpj": "26563652001795",
+      "company": "OXXO",
+      "name": "LOJA 19 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-03-12 13:07:41.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 391,
@@ -26020,75 +25956,75 @@
     },
     {
       "storeId": 31,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1086561 SELECT PAIS GALEGO",
-      "cnpj": "26563652002252",
+      "company": "OXXO",
+      "name": "LOJA 31 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2025-05-20 00:00:00.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 733,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1109585 OXXO BANBUCO",
-      "cnpj": "26563652060457",
-      "flgAtivo": "S",
-      "updatedAt": "2026-06-03 14:48:35.000"
+      "company": "OXXO",
+      "name": "LOJA 733 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 12,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1085660 SELECT MONTEMOS",
-      "cnpj": "26563652002171",
+      "company": "OXXO",
+      "name": "LOJA 12 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-01-30 16:33:51.925"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 9,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1085655 SELECT SAO LONGUINHO",
-      "cnpj": "26563652001442",
+      "company": "OXXO",
+      "name": "LOJA 9 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-05-15 08:33:43.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 10,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1085656 SELECT RR CAMPINAS",
-      "cnpj": "26563652005278",
+      "company": "OXXO",
+      "name": "LOJA 10 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-03-12 13:07:11.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 11,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1085657 SELECT MADIA",
-      "cnpj": "26563652001523",
+      "company": "OXXO",
+      "name": "LOJA 11 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-05-27 11:17:50.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 33,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1086563 SELECT RODICAR",
-      "cnpj": "26563652009184",
+      "company": "OXXO",
+      "name": "LOJA 33 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-01-30 16:33:51.925"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 58,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1087872 SELECT ITALIA",
-      "cnpj": "26563652005782",
+      "company": "OXXO",
+      "name": "LOJA 58 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-03-12 13:06:31.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 45,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1087455 SELECT ESTONIA 3",
-      "cnpj": "26563652004620",
+      "company": "OXXO",
+      "name": "LOJA 45 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-03-12 13:04:32.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 39,
@@ -26096,119 +26032,119 @@
       "name": "LOJA 39 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 106,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1090603 SELECT ECO VERGUEIRO",
-      "cnpj": "26563652009346",
+      "company": "OXXO",
+      "name": "LOJA 106 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2025-05-20 00:00:00.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 18,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1085940 OXXO LUZITANIA",
-      "cnpj": "26563652002333",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 18 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 214,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1095518 SELECT ITAHYE",
-      "cnpj": "26563652021710",
+      "company": "OXXO",
+      "name": "LOJA 214 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-03-12 13:05:11.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 67,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1088725 SELECT JARDIM SHOPPING",
-      "cnpj": "26563652003577",
+      "company": "OXXO",
+      "name": "LOJA 67 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-03-12 13:05:51.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 25,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1086266 OXXO JOSE PAULINO",
-      "cnpj": "26563652002686",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 25 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 55,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1087816 SELECT COLINAS VERDES",
-      "cnpj": "26563652014773",
+      "company": "OXXO",
+      "name": "LOJA 55 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-01-30 16:33:51.925"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 26,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1086267 OXXO CATEDRAL",
-      "cnpj": "26563652003810",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 26 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 42,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1087435 SELECT ESTONIA 4",
-      "cnpj": "26563652003062",
+      "company": "OXXO",
+      "name": "LOJA 42 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-03-12 13:08:11.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 46,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1087466 SELECT TOA TOA",
-      "cnpj": "26563652003658",
+      "company": "OXXO",
+      "name": "LOJA 46 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-01-30 16:33:51.925"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 187,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1094871 DARK STORE CONSOLACAO",
-      "cnpj": "26563652020749",
+      "company": "OXXO",
+      "name": "LOJA 187 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2025-03-28 00:00:00.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 5,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1055094 SELECT TRE FRATELLI",
-      "cnpj": "26563652020404",
+      "company": "OXXO",
+      "name": "LOJA 5 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2025-07-14 00:00:00.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 634,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1114887 OXXO SILVIA",
-      "cnpj": "0",
+      "company": "OXXO",
+      "name": "LOJA 634 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2025-07-15 14:37:18.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 603,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1107198 OXXO TANQUEJAPAO",
+      "company": "OXXO",
+      "name": "LOJA 603 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2025-02-26 00:00:00.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 44,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1087454 SELECT JORDANOPOLIS",
-      "cnpj": "26563652003739",
+      "company": "OXXO",
+      "name": "LOJA 44 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-09-25 21:35:53.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 257,
@@ -26216,7 +26152,7 @@
       "name": "LOJA 257 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 255,
@@ -26224,15 +26160,15 @@
       "name": "LOJA 255 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 27,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1086365 SELECT VM RODRIGUES",
-      "cnpj": "26563652001876",
+      "company": "OXXO",
+      "name": "LOJA 27 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2025-05-20 00:00:00.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 129,
@@ -26240,7 +26176,7 @@
       "name": "LOJA 129 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 64,
@@ -26248,31 +26184,31 @@
       "name": "LOJA 64 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 50,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1087725 SELECT ESTONIA 2",
-      "cnpj": "43447044000410",
+      "company": "OXXO",
+      "name": "LOJA 50 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-01-30 16:33:51.925"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 177,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1094475 SELECT CARDEAL",
-      "cnpj": "26563652017799",
+      "company": "OXXO",
+      "name": "LOJA 177 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2025-03-28 00:00:00.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 556,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1106546 OXXO MARQUESA REAL",
+      "company": "OXXO",
+      "name": "LOJA 556 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2025-02-26 00:00:00.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 240,
@@ -26280,15 +26216,15 @@
       "name": "LOJA 240 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 709,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1110443 OXXO BEIJAMIN NOVEMBRO",
-      "cnpj": "26563652075055",
-      "flgAtivo": "S",
-      "updatedAt": "2026-05-27 11:24:19.000"
+      "company": "OXXO",
+      "name": "LOJA 709 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 313,
@@ -26296,7 +26232,7 @@
       "name": "LOJA 313 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 843,
@@ -26312,7 +26248,7 @@
       "name": "LOJA 128 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 746,
@@ -26324,19 +26260,19 @@
     },
     {
       "storeId": 518,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "999990 LOJA VIRTUAL CD CAJAMAR",
-      "cnpj": "26563652001604",
-      "flgAtivo": "S",
-      "updatedAt": "2026-07-13 11:31:34.000"
+      "company": "OXXO",
+      "name": "LOJA 518 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 43,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1087449 SELECT MARINA",
-      "cnpj": "26563652003305",
+      "company": "OXXO",
+      "name": "LOJA 43 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-01-30 16:33:51.925"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 854,
@@ -26348,19 +26284,19 @@
     },
     {
       "storeId": 732,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1112732 OXXO GENERAL MARTINS",
-      "cnpj": "09344301000107",
+      "company": "OXXO",
+      "name": "LOJA 732 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2025-10-17 08:17:22.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 34,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1086742 SELECT ESTONIA 1",
-      "cnpj": "26563652003143",
+      "company": "OXXO",
+      "name": "LOJA 34 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-03-12 13:08:01.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 432,
@@ -26368,15 +26304,15 @@
       "name": "LOJA 432 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 730,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1112023 OXXO POMPA",
-      "cnpj": "26563652078666",
-      "flgAtivo": "S",
-      "updatedAt": "2026-06-03 14:48:53.000"
+      "company": "OXXO",
+      "name": "LOJA 730 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 868,
@@ -26396,11 +26332,11 @@
     },
     {
       "storeId": 648,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1109055 OXXO TRAJANO",
-      "cnpj": "26563652070924",
-      "flgAtivo": "S",
-      "updatedAt": "2026-05-27 11:28:55.000"
+      "company": "OXXO",
+      "name": "LOJA 648 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 853,
@@ -26412,323 +26348,323 @@
     },
     {
       "storeId": 473,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1103783 OXXO FAUSTOLO",
-      "cnpj": "26563652049216",
+      "company": "OXXO",
+      "name": "LOJA 473 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2025-04-17 00:00:00.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 870,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1121784 OXXO ESTACAO ESTUDANTES",
-      "cnpj": "26563652097377",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 870 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 871,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1121786 OXXO ESTACAO AEROPORTO GUAR",
-      "cnpj": "26563652096990",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 871 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 184,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1094817 DARK STORE ARTESIANA",
-      "cnpj": "26563652020234",
+      "company": "OXXO",
+      "name": "LOJA 184 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2025-03-28 00:00:00.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 133,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1093509 SELECT PET A1",
-      "cnpj": "26563652019813",
+      "company": "OXXO",
+      "name": "LOJA 133 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-05-27 11:17:47.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 459,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1104105 SELECT NOVA PROGRESSO",
-      "cnpj": "26563652047191",
+      "company": "OXXO",
+      "name": "LOJA 459 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-03-12 13:08:40.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 36,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1086745 SELECT VOLPE HV SANTO ANTON",
-      "cnpj": "26563652002503",
+      "company": "OXXO",
+      "name": "LOJA 36 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-01-30 16:33:51.925"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 52,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1087739 SELECT ESTONIA 5",
-      "cnpj": "26563652004891",
+      "company": "OXXO",
+      "name": "LOJA 52 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-03-12 13:08:20.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 63,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1088286 SELECT CANTINHO DO CEU",
-      "cnpj": "26563652006169",
+      "company": "OXXO",
+      "name": "LOJA 63 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-01-30 16:33:51.925"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 35,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1086744 SELECT MURAKI",
-      "cnpj": "26563652004700",
+      "company": "OXXO",
+      "name": "LOJA 35 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-01-30 16:33:51.925"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 61,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1088270 SELECT GRANDE SP",
-      "cnpj": "26563652009931",
+      "company": "OXXO",
+      "name": "LOJA 61 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-03-12 13:08:30.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 60,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1088249 SELECT PORTAL DO PARQUE",
-      "cnpj": "26563652006320",
+      "company": "OXXO",
+      "name": "LOJA 60 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-03-12 13:06:11.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 83,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1089538 SELECT REDE N",
-      "cnpj": "26563652009699",
+      "company": "OXXO",
+      "name": "LOJA 83 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-03-12 13:07:31.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 111,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1092188 SELECT MALTA 07",
-      "cnpj": "26563652010514",
+      "company": "OXXO",
+      "name": "LOJA 111 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-01-30 16:33:51.925"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 94,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1090046 SELECT AZZOLINI",
-      "cnpj": "26563652005510",
+      "company": "OXXO",
+      "name": "LOJA 94 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2025-05-20 00:00:00.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 7,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1085528 SELECT LINC SOROCABA",
-      "cnpj": "02089358000168",
+      "company": "OXXO",
+      "name": "LOJA 7 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2024-08-21 00:00:00.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 153,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1093943 SELECT ITALIANOS",
-      "cnpj": "26563652016121",
+      "company": "OXXO",
+      "name": "LOJA 153 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-03-12 13:05:31.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 245,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1096606 DARK STORE LUZITANIA",
-      "cnpj": "26563652024493",
+      "company": "OXXO",
+      "name": "LOJA 245 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2025-03-28 00:00:00.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 134,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1093516 SELECT REIVILO",
-      "cnpj": "26563652014854",
+      "company": "OXXO",
+      "name": "LOJA 134 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2025-05-20 00:00:00.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 490,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1105084 OXXO ALPINA",
+      "company": "OXXO",
+      "name": "LOJA 490 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2023-10-31 00:00:00.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 337,
-      "company": "",
-      "name": "",
+      "company": "OXXO",
+      "name": "LOJA 337 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2023-01-18 00:00:00.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 53,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1087809 SELECT LUMA",
-      "cnpj": "26563652006401",
+      "company": "OXXO",
+      "name": "LOJA 53 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-03-12 13:06:41.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 120,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1092582 SELECT RECREIO OURO",
-      "cnpj": "26563652008889",
+      "company": "OXXO",
+      "name": "LOJA 120 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-03-12 13:06:51.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 95,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1090047 SELECT AVATAR",
-      "cnpj": "26563652013882",
+      "company": "OXXO",
+      "name": "LOJA 95 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-01-30 16:33:51.925"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 169,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1094376 SELECT INVICTO",
-      "cnpj": "26563652015079",
+      "company": "OXXO",
+      "name": "LOJA 169 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-07-13 11:31:36.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 601,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1107168 OXXO GUAIBE",
-      "cnpj": "11111111111111",
+      "company": "OXXO",
+      "name": "LOJA 601 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2025-09-25 10:24:38.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 458,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1102796 OXXO CANECA VITA",
-      "cnpj": "23853516000184",
-      "flgAtivo": "S",
-      "updatedAt": "2026-06-03 14:44:51.000"
+      "company": "OXXO",
+      "name": "LOJA 458 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 412,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1101936 OXXO OPALA",
-      "cnpj": "00000000000000",
+      "company": "OXXO",
+      "name": "LOJA 412 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2024-04-23 00:00:00.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 311,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1100378 OXXO SARAH VELOSO",
-      "cnpj": "26563652032917",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 311 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 13,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1085718 SELECT A6",
-      "cnpj": "26563652000470",
+      "company": "OXXO",
+      "name": "LOJA 13 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2025-05-20 00:00:00.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 28,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1086366 SELECT VARZEA PAULISTA",
-      "cnpj": "26563652001957",
+      "company": "OXXO",
+      "name": "LOJA 28 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2025-07-14 00:00:00.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 91,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1089871 SELECT MARQUES DE POMBAL",
-      "cnpj": "26563652007300",
+      "company": "OXXO",
+      "name": "LOJA 91 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2025-05-20 00:00:00.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 49,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1087714 SELECT HELENA HYAKOYA",
-      "cnpj": "26563652005006",
+      "company": "OXXO",
+      "name": "LOJA 49 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2025-05-20 00:00:00.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 8,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1085654 SELECT PROGRESSO",
-      "cnpj": "26563652001019",
+      "company": "OXXO",
+      "name": "LOJA 8 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2025-05-20 00:00:00.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 554,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1106533 OXXO FELIXBRAS",
+      "company": "OXXO",
+      "name": "LOJA 554 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2024-06-17 00:00:00.000"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 17,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1085864 SELECT GRUMARI",
-      "cnpj": "26563652001361",
+      "company": "OXXO",
+      "name": "LOJA 17 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-01-30 16:33:51.925"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 30,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1086555 SELECT PONTE SECA",
-      "cnpj": "26563652002414",
+      "company": "OXXO",
+      "name": "LOJA 30 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-01-30 16:33:51.925"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 32,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE SA",
-      "name": "1086562 SELECT EMIGRANTES",
-      "cnpj": "26563652008617",
+      "company": "OXXO",
+      "name": "LOJA 32 (INATIVA)",
+      "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "2026-01-30 16:33:51.925"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 51,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1087738 OXXO RANGEL PESTANA",
-      "cnpj": "26563652004034",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 51 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 75,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1089116 OXXO PARIS",
-      "cnpj": "26563652025384",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 75 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 69,
@@ -26736,7 +26672,7 @@
       "name": "LOJA 69 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 80,
@@ -26744,7 +26680,7 @@
       "name": "LOJA 80 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 84,
@@ -26752,15 +26688,15 @@
       "name": "LOJA 84 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 174,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1094428 OXXO ARTHUR PRADO",
-      "cnpj": "26563652008293",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 174 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 180,
@@ -26768,7 +26704,7 @@
       "name": "LOJA 180 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 181,
@@ -26776,23 +26712,23 @@
       "name": "LOJA 181 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 188,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1094874 OXXO DARZAN",
-      "cnpj": "26563652020153",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 188 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 206,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1095381 OXXO ARTESANAL",
-      "cnpj": "26563652018256",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 206 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 202,
@@ -26800,15 +26736,15 @@
       "name": "LOJA 202 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 204,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1095248 OXXO CONSELHEIRO CRISPINIAN",
-      "cnpj": "26563652021478",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 204 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 211,
@@ -26816,15 +26752,15 @@
       "name": "LOJA 211 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 218,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1095586 OXXO ANTONIO CANTAGALO",
-      "cnpj": "26563652017284",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 218 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 228,
@@ -26832,23 +26768,23 @@
       "name": "LOJA 228 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 236,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1096359 OXXO RUDGE",
-      "cnpj": "26563652024302",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 236 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 237,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1096368 OXXO AGOSTINHO GOMES",
-      "cnpj": "26563652023500",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 237 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 251,
@@ -26856,7 +26792,7 @@
       "name": "LOJA 251 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 285,
@@ -26864,15 +26800,15 @@
       "name": "LOJA 285 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 281,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1098823 OXXO SADAO",
-      "cnpj": "26563652029533",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 281 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 296,
@@ -26880,47 +26816,47 @@
       "name": "LOJA 296 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 303,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1099184 OXXO ESQUINA VILA EMA",
-      "cnpj": "26563652030035",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 303 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 318,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1100328 OXXO CORONEL PRESTES",
-      "cnpj": "26563652035002",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 318 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 321,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1100139 OXXO BARAO DOCE",
-      "cnpj": "26563652034618",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 321 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 322,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1100129 OXXO ARAPOCAS",
-      "cnpj": "26563652034707",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 322 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 323,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1099012 OXXO MIOLINHO KIDS",
-      "cnpj": "26563652030388",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 323 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 332,
@@ -26928,7 +26864,7 @@
       "name": "LOJA 332 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 340,
@@ -26936,7 +26872,7 @@
       "name": "LOJA 340 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 344,
@@ -26944,7 +26880,7 @@
       "name": "LOJA 344 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 345,
@@ -26952,23 +26888,23 @@
       "name": "LOJA 345 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 368,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1100714 OXXO OLHAR",
-      "cnpj": "26563652034537",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 368 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 366,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1100679 OXXO ITALO CACHOEIRA",
-      "cnpj": "26563652040260",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 366 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 370,
@@ -26976,15 +26912,15 @@
       "name": "LOJA 370 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 373,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1100736 OXXO PORTEIRAS",
-      "cnpj": "26563652041312",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 373 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 375,
@@ -26992,7 +26928,7 @@
       "name": "LOJA 375 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 378,
@@ -27000,15 +26936,15 @@
       "name": "LOJA 378 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 379,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1101278 OXXO MERSU",
-      "cnpj": "26563652033808",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 379 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 384,
@@ -27016,7 +26952,7 @@
       "name": "LOJA 384 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 388,
@@ -27024,7 +26960,7 @@
       "name": "LOJA 388 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 394,
@@ -27032,31 +26968,31 @@
       "name": "LOJA 394 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 417,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1102417 OXXO LESTE ROSARIO",
-      "cnpj": "26563652044257",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 417 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 449,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1104255 OXXO ATLANTICO",
-      "cnpj": "26563652048678",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 449 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 457,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1100132 OXXO POSTO BUONO",
-      "cnpj": "26563652035690",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 457 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 467,
@@ -27064,15 +27000,15 @@
       "name": "LOJA 467 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 508,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1105198 OXXO BASILEIA",
-      "cnpj": "26563652055372",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 508 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 527,
@@ -27080,7 +27016,7 @@
       "name": "LOJA 527 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 535,
@@ -27088,15 +27024,15 @@
       "name": "LOJA 535 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 551,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1106096 OXXO SOLER",
-      "cnpj": "26563652059874",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 551 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 563,
@@ -27104,15 +27040,15 @@
       "name": "LOJA 563 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 588,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1107219 OXXO BARTOLOMEU GUSMAO",
-      "cnpj": "26563652064363",
-      "flgAtivo": "S",
-      "updatedAt": "2026-12-02 23:01:10.000"
+      "company": "OXXO",
+      "name": "LOJA 588 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 590,
@@ -27120,7 +27056,7 @@
       "name": "LOJA 590 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 594,
@@ -27128,7 +27064,7 @@
       "name": "LOJA 594 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 626,
@@ -27136,23 +27072,23 @@
       "name": "LOJA 626 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 681,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1110192 OXXO LINC SOROCABA",
-      "cnpj": "26563652019490",
-      "flgAtivo": "S",
-      "updatedAt": "2026-07-13 11:31:43.000"
+      "company": "OXXO",
+      "name": "LOJA 681 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 682,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1110231 OXXO ESTONIA 2",
-      "cnpj": "26563652004972",
-      "flgAtivo": "S",
-      "updatedAt": "2026-07-13 11:31:42.000"
+      "company": "OXXO",
+      "name": "LOJA 682 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 687,
@@ -27160,15 +27096,15 @@
       "name": "LOJA 687 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 692,
-      "company": "REDE INTEGRADA DE LOJAS DE CONVENIENCIA E PROXIMIDADE S.A.",
-      "name": "1110224 OXXO VISCONDE INDAIA",
-      "cnpj": "26563652073273",
-      "flgAtivo": "S",
-      "updatedAt": "2026-06-03 14:48:27.000"
+      "company": "OXXO",
+      "name": "LOJA 692 (INATIVA)",
+      "cnpj": "",
+      "flgAtivo": "N",
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 715,
@@ -27176,7 +27112,7 @@
       "name": "LOJA 715 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 529,
@@ -27184,7 +27120,7 @@
       "name": "LOJA 529 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 576,
@@ -27192,7 +27128,7 @@
       "name": "LOJA 576 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 538,
@@ -27200,7 +27136,7 @@
       "name": "LOJA 538 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 578,
@@ -27208,7 +27144,7 @@
       "name": "LOJA 578 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 580,
@@ -27216,7 +27152,7 @@
       "name": "LOJA 580 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 637,
@@ -27224,7 +27160,7 @@
       "name": "LOJA 637 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 727,
@@ -27232,7 +27168,7 @@
       "name": "LOJA 727 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 38,
@@ -27240,7 +27176,7 @@
       "name": "LOJA 38 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 68,
@@ -27248,7 +27184,7 @@
       "name": "LOJA 68 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 54,
@@ -27256,7 +27192,7 @@
       "name": "LOJA 54 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 81,
@@ -27264,7 +27200,7 @@
       "name": "LOJA 81 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 105,
@@ -27272,7 +27208,7 @@
       "name": "LOJA 105 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 121,
@@ -27280,7 +27216,7 @@
       "name": "LOJA 121 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 132,
@@ -27288,7 +27224,7 @@
       "name": "LOJA 132 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 185,
@@ -27296,7 +27232,7 @@
       "name": "LOJA 185 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 196,
@@ -27304,7 +27240,7 @@
       "name": "LOJA 196 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 233,
@@ -27312,7 +27248,7 @@
       "name": "LOJA 233 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 232,
@@ -27320,7 +27256,7 @@
       "name": "LOJA 232 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 238,
@@ -27328,7 +27264,7 @@
       "name": "LOJA 238 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 267,
@@ -27336,7 +27272,7 @@
       "name": "LOJA 267 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 274,
@@ -27344,7 +27280,7 @@
       "name": "LOJA 274 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 308,
@@ -27352,7 +27288,7 @@
       "name": "LOJA 308 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 317,
@@ -27360,7 +27296,7 @@
       "name": "LOJA 317 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 327,
@@ -27368,7 +27304,7 @@
       "name": "LOJA 327 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 363,
@@ -27376,7 +27312,7 @@
       "name": "LOJA 363 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 383,
@@ -27384,7 +27320,7 @@
       "name": "LOJA 383 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 380,
@@ -27392,7 +27328,7 @@
       "name": "LOJA 380 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 400,
@@ -27400,7 +27336,7 @@
       "name": "LOJA 400 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 403,
@@ -27408,7 +27344,7 @@
       "name": "LOJA 403 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 414,
@@ -27416,7 +27352,7 @@
       "name": "LOJA 414 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 419,
@@ -27424,7 +27360,7 @@
       "name": "LOJA 419 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     },
     {
       "storeId": 431,
@@ -27432,7 +27368,7 @@
       "name": "LOJA 431 (INATIVA)",
       "cnpj": "",
       "flgAtivo": "N",
-      "updatedAt": "18/12/2026"
+      "updatedAt": "22/12/2026"
     }
   ]
 }
